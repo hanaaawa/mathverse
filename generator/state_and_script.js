@@ -369,6 +369,9 @@ function refreshAllUI() {
     const topAvatar = document.getElementById('student-topbar-avatar');
     if (topAvatar) topAvatar.textContent = state.student.avatar;
 
+    const stdWelcomeName = document.getElementById('student-welcome-name');
+    if (stdWelcomeName) stdWelcomeName.textContent = state.student.name;
+
     const planTag = document.getElementById('student-plan-badge-tag');
     if (planTag) {
         if (state.student.plan === 'premium') {
@@ -481,6 +484,7 @@ function goOnboardStep2() {
 }
 
 function finishOnboardingAndGoStudent() {
+    saveToStorage();
     switchView('student');
     showToast('🎉 Selamat datang di ' + state.student.world + '! Ayo mulai misi pertamamu!');
 }
@@ -489,15 +493,41 @@ function finishOnboardingAndGoStudent() {
 /* =========================================================================
    AUTH HANDLERS (REGISTRASI ORANG TUA & LOGIN)
    ========================================================================= */
+function loadFromStorage() {
+    try {
+        const savedStudent = localStorage.getItem('mv_student');
+        if (savedStudent) {
+            const parsed = JSON.parse(savedStudent);
+            Object.assign(state.student, parsed);
+        }
+        const savedUsers = localStorage.getItem('mv_users');
+        if (savedUsers) {
+            state.users = JSON.parse(savedUsers);
+        }
+    } catch(e) {}
+}
+
+function saveToStorage() {
+    try {
+        localStorage.setItem('mv_student', JSON.stringify(state.student));
+        localStorage.setItem('mv_users', JSON.stringify(state.users));
+    } catch(e) {}
+}
+
 function selectPlanAndRegister(plan) {
     state.student.plan = plan;
-    switchView('register');
-    showToast(plan === 'premium' ? 'Paket Premium dipilih!' : 'Paket Free dipilih!');
+    if (plan === 'premium') {
+        openPaymentGatewayModal();
+    } else {
+        switchView('register');
+        showToast('Paket Free dipilih!');
+    }
 }
 
 function handleGoogleRegisterMock() {
     state.student.name = 'Alya Putri';
     state.student.parentEmail = 'bunda.sinta@gmail.com';
+    saveToStorage();
     showToast('Berhasil terhubung dengan Google! Silakan pilih kelas.');
     switchView('onboard-1');
 }
@@ -507,16 +537,18 @@ function handleRegisterSubmit(event) {
 
     const name = document.getElementById('reg-child-name').value.trim() || 'Alya Putri';
     const parentEmail = document.getElementById('reg-parent-email').value.trim() || 'sinta.dewi@gmail.com';
+    const username = name.toLowerCase().replace(/\s+/g, '_');
 
     state.student.name = name;
+    state.student.username = username;
     state.student.parentEmail = parentEmail;
 
     // Tambah ke data users
-    const existing = state.users.find(u => u.name === name);
+    const existing = state.users.find(u => u.username === username || u.parentEmail === parentEmail);
     if (!existing) {
         state.users.unshift({
             name: name,
-            username: name.toLowerCase().replace(/\\s+/g, '_'),
+            username: username,
             grade: state.student.grade,
             parentEmail: parentEmail,
             plan: state.student.plan,
@@ -525,6 +557,7 @@ function handleRegisterSubmit(event) {
         });
     }
 
+    saveToStorage();
     showToast('Akun berhasil dibuat! Lanjutkan ke pemilihan kelas.');
     switchView('onboard-1');
 }
@@ -533,6 +566,20 @@ function handleLoginSubmit(event) {
     if (event) event.preventDefault();
     const ident = document.getElementById('login-identifier').value.trim();
     if (ident) {
+        const found = state.users.find(u => u.username === ident || u.parentEmail === ident || u.name.toLowerCase() === ident.toLowerCase());
+        if (found) {
+            state.student.name = found.name;
+            state.student.username = found.username;
+            state.student.parentEmail = found.parentEmail;
+            state.student.grade = found.grade;
+            state.student.plan = found.plan;
+            state.student.xp = found.xp;
+            state.student.streak = found.streak;
+        } else {
+            state.student.name = ident.includes('@') ? ident.split('@')[0] : ident;
+            state.student.parentEmail = ident.includes('@') ? ident : ident + '@gmail.com';
+        }
+        saveToStorage();
         showToast('👋 Selamat datang kembali, ' + state.student.name + '!');
         switchView('student');
     }
@@ -739,6 +786,7 @@ function selectQuizAnswer(idx) {
 function claimQuizRewardAndClose() {
     state.student.xp += 50;
     state.student.coins += 20;
+    saveToStorage();
     closeModal('modal-quiz');
     refreshAllUI();
     showToast('✨ Hadiah +50 XP & +20 Koin berhasil ditambahkan!');
@@ -746,21 +794,123 @@ function claimQuizRewardAndClose() {
 
 
 /* =========================================================================
-   PREMIUM UPGRADE & AKSES LIVE ZOOM / VIDEO
+   PREMIUM UPGRADE & PAYMENT GATEWAY (MIDTRANS / XENDIT STYLE)
    ========================================================================= */
 function openUpgradeModal() {
     const modal = document.getElementById('modal-upgrade');
     if (modal) modal.style.display = 'flex';
 }
 
-function handleConfirmUpgrade() {
-    state.student.plan = 'premium';
-    const u = state.users.find(x => x.username === state.student.username);
-    if (u) u.plan = 'premium';
+let pgTimer = null;
+function openPaymentGatewayModal() {
+    const modal = document.getElementById('modal-payment-gateway');
+    if (!modal) return;
 
-    closeModal('modal-upgrade');
+    modal.style.display = 'flex';
+    document.getElementById('pg-checkout-view').style.display = 'block';
+    document.getElementById('pg-loading-view').style.display = 'none';
+    document.getElementById('pg-success-view').style.display = 'none';
+
+    switchPaymentMethod('qris');
+
+    let secondsLeft = 15 * 60;
+    const timerEl = document.getElementById('pg-countdown-timer');
+    if (pgTimer) clearInterval(pgTimer);
+    pgTimer = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+            clearInterval(pgTimer);
+            if (timerEl) timerEl.textContent = '00:00 (Kedaluwarsa)';
+            return;
+        }
+        const m = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
+        const s = (secondsLeft % 60).toString().padStart(2, '0');
+        if (timerEl) timerEl.textContent = m + ':' + s;
+    }, 1000);
+}
+
+function switchPaymentMethod(method) {
+    const btnQris = document.getElementById('btn-pm-qris');
+    const btnVa = document.getElementById('btn-pm-va');
+    const btnCard = document.getElementById('btn-pm-card');
+    const boxQris = document.getElementById('pg-method-qris');
+    const boxVa = document.getElementById('pg-method-va');
+    const boxCard = document.getElementById('pg-method-card');
+
+    [btnQris, btnVa, btnCard].forEach(b => {
+        if (b) {
+            b.style.borderColor = 'var(--border-light)';
+            b.style.background = '#FFFFFF';
+            b.style.color = 'var(--text-dark)';
+        }
+    });
+
+    if (boxQris) boxQris.style.display = 'none';
+    if (boxVa) boxVa.style.display = 'none';
+    if (boxCard) boxCard.style.display = 'none';
+
+    if (method === 'qris') {
+        if (btnQris) {
+            btnQris.style.borderColor = 'var(--primary)';
+            btnQris.style.background = '#FAF5FF';
+            btnQris.style.color = 'var(--primary)';
+        }
+        if (boxQris) boxQris.style.display = 'block';
+    } else if (method === 'va') {
+        if (btnVa) {
+            btnVa.style.borderColor = 'var(--primary)';
+            btnVa.style.background = '#FAF5FF';
+            btnVa.style.color = 'var(--primary)';
+        }
+        if (boxVa) boxVa.style.display = 'block';
+    } else if (method === 'card') {
+        if (btnCard) {
+            btnCard.style.borderColor = 'var(--primary)';
+            btnCard.style.background = '#FAF5FF';
+            btnCard.style.color = 'var(--primary)';
+        }
+        if (boxCard) boxCard.style.display = 'block';
+    }
+}
+
+function processPaymentSimulation(methodName) {
+    document.getElementById('pg-checkout-view').style.display = 'none';
+    document.getElementById('pg-loading-view').style.display = 'block';
+
+    setTimeout(() => {
+        document.getElementById('pg-loading-view').style.display = 'none';
+        document.getElementById('pg-success-view').style.display = 'block';
+
+        state.student.plan = 'premium';
+        const u = state.users.find(x => x.username === state.student.username || x.parentEmail === state.student.parentEmail);
+        if (u) u.plan = 'premium';
+
+        saveToStorage();
+
+        const trxCode = 'TRX-' + new Date().toISOString().slice(0,10).replace(/-/g, '') + '-' + Math.floor(10000 + Math.random() * 90000);
+        const receiptTrx = document.getElementById('pg-receipt-trx');
+        const receiptMethod = document.getElementById('pg-receipt-method');
+        const receiptEmail = document.getElementById('pg-receipt-email');
+
+        if (receiptTrx) receiptTrx.textContent = trxCode;
+        if (receiptMethod) receiptMethod.textContent = methodName;
+        if (receiptEmail) receiptEmail.textContent = state.student.parentEmail || 'sinta.dewi@gmail.com';
+
+        refreshAllUI();
+    }, 1200);
+}
+
+function finishPaymentAndEnjoy() {
+    closeModal('modal-payment-gateway');
     refreshAllUI();
-    showToast('🎉 Selamat! Akun Anda kini berstatus PREMIUM! Akses Zoom dan Video telah dibuka!');
+    showToast('🎉 Selamat! Paket Premium Aktif! Akses Zoom dan Video Terbuka!');
+    if (state.currentView !== 'student') {
+        switchView('student');
+    }
+}
+
+function handleConfirmUpgrade() {
+    openPaymentGatewayModal();
 }
 
 function handleStudentZoomClick() {
@@ -834,6 +984,7 @@ function renderCostumes() {
 
 function equipCostume(icon) {
     state.student.avatar = icon;
+    saveToStorage();
     refreshAllUI();
     showToast('Avatar berhasil diganti menjadi ' + icon + '!');
 }
@@ -850,6 +1001,7 @@ function buyCostume(id) {
     state.student.coins -= item.price;
     state.student.ownedAvatars.push(item.icon);
     state.student.avatar = item.icon;
+    saveToStorage();
     refreshAllUI();
     showToast('🎉 Berhasil membeli ' + item.name + ' seharga ' + item.price + ' Koin!');
 }
@@ -1199,6 +1351,7 @@ function showToast(msg, icon) {
    INITIALIZATION UPON DOM LOAD
    ========================================================================= */
 document.addEventListener('DOMContentLoaded', () => {
+    loadFromStorage();
     let initialView = 'landing';
     const hash = window.location.hash.replace('#/', '').replace('#', '');
     const pathname = window.location.pathname.toLowerCase();

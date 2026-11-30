@@ -1955,7 +1955,7 @@
                 <div class="dunia-lavender-hero">
                     <div>
                         <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 6px; color: var(--text-dark);">
-                            Siap menjelajah hari ini?
+                            Siap menjelajah hari ini, <span id="student-welcome-name">Alya</span>?
                         </h1>
                         <div id="dunia-sub-world" style="font-size: 13.5px; font-weight: 800; color: var(--primary); margin-bottom: 12px;">
                             Dunia 2 · Zona Petualang
@@ -3288,8 +3288,195 @@
                 <button type="button" onclick="closeModal('modal-upgrade')" class="btn btn-outline" style="flex:1; padding: 12px; font-weight:700;">
                     Nanti Saja
                 </button>
-                <button type="button" onclick="handleConfirmUpgrade()" class="btn btn-primary" style="flex:2; padding: 12px; font-weight:800; box-shadow: 0 6px 18px rgba(112,79,230,0.35);">
-                    Aktifkan Premium Sekarang 🚀
+                <button type="button" onclick="closeModal('modal-upgrade'); openPaymentGatewayModal();" class="btn btn-primary" style="flex:2; padding: 12px; font-weight:800; box-shadow: 0 6px 18px rgba(112,79,230,0.35);">
+                    Pilih Metode Pembayaran 💳 ↗
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL 6B: PAYMENT GATEWAY (MIDTRANS / XENDIT STYLE CHECKOUT) -->
+    <div id="modal-payment-gateway" class="modal-backdrop" style="display:none;">
+        <div class="mv-card" style="width: 100%; max-width: 620px; padding: 0; overflow:hidden; border-radius: 24px; border: 2px solid var(--primary-border); background:#FFFFFF; box-shadow: 0 20px 50px rgba(0,0,0,0.25);">
+            <!-- Gateway Header Bar -->
+            <div style="background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); color: #FFFFFF; padding: 18px 24px; display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; align-items:center; gap: 12px;">
+                    <div style="width: 38px; height: 38px; border-radius: 50%; background: #FFCE47; color: #18181B; display:flex; align-items:center; justify-content:center; font-size: 20px;">
+                        💳
+                    </div>
+                    <div>
+                        <div style="font-size: 15px; font-weight: 800;">Mathverse Payment Gateway</div>
+                        <div style="font-size: 11.5px; color: #C7D2FE;">Enkripsi SSL 256-Bit · Aman &amp; Terverifikasi</div>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-payment-gateway')" style="background:none; border:none; color:#FFFFFF; font-size:22px; cursor:pointer;">✕</button>
+            </div>
+
+            <!-- Body Checkout -->
+            <div style="padding: 24px;" id="pg-checkout-view">
+                <!-- Ringkasan Tagihan Order -->
+                <div style="background: #F8FAFC; border: 1.5px solid var(--border-light); border-radius: 16px; padding: 16px 20px; margin-bottom: 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <span class="badge-pill badge-yellow" style="font-size:10px; margin-bottom:2px;">Order #MV-9024</span>
+                        <div style="font-size: 15px; font-weight: 800; color:var(--text-dark);">Paket Langganan Mathverse Premium (1 Bulan)</div>
+                        <div style="font-size: 11.5px; color:var(--text-muted);">Akses penuh Live Class Zoom &amp; Video Pembahasan</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size: 11px; color:var(--text-muted);">Total Tagihan</div>
+                        <div style="font-size: 24px; font-weight: 800; color:var(--primary);">Rp 50.000</div>
+                    </div>
+                </div>
+
+                <!-- Tab Pemilihan Metode Pembayaran -->
+                <div style="margin-bottom: 14px;">
+                    <label class="form-label" style="font-size:12.5px; font-weight:800; margin-bottom:8px;">Pilih Metode Pembayaran:</label>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+                        <button type="button" onclick="switchPaymentMethod('qris')" id="btn-pm-qris" class="btn btn-outline" style="padding: 10px 8px; font-size: 12px; font-weight: 800; border-radius: 12px; border-color: var(--primary); background: #FAF5FF; color: var(--primary);">
+                            📱 QRIS (Instant)
+                        </button>
+                        <button type="button" onclick="switchPaymentMethod('va')" id="btn-pm-va" class="btn btn-outline" style="padding: 10px 8px; font-size: 12px; font-weight: 800; border-radius: 12px;">
+                            🏦 Virtual Account
+                        </button>
+                        <button type="button" onclick="switchPaymentMethod('card')" id="btn-pm-card" class="btn btn-outline" style="padding: 10px 8px; font-size: 12px; font-weight: 800; border-radius: 12px;">
+                            💳 Kartu Kredit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Konten 1: QRIS -->
+                <div id="pg-method-qris" style="background:#FAF5FF; border:1.5px solid #E9D5FF; border-radius:18px; padding:20px; text-align:center; margin-bottom:20px;">
+                    <div style="font-size: 12.5px; font-weight: 800; color: var(--primary); margin-bottom: 4px;">
+                        Pindai Kode QRIS dengan E-Wallet atau M-Banking:
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">
+                        Mendukung: GoPay, OVO, Dana, ShopeePay, LinkAja, BCA, Mandiri, BRI
+                    </div>
+
+                    <!-- Kode QR SVG Realistis -->
+                    <div style="display:inline-block; background:#FFFFFF; padding:14px; border-radius:14px; border:2px solid #DDD6FE; box-shadow: 0 4px 14px rgba(0,0,0,0.06); margin-bottom:12px;">
+                        <svg width="150" height="150" viewBox="0 0 100 100" fill="none">
+                            <rect width="100" height="100" fill="#FFFFFF"/>
+                            <!-- Pojok Kiri Atas -->
+                            <rect x="10" y="10" width="24" height="24" rx="4" stroke="#1E1B4B" stroke-width="4"/>
+                            <rect x="16" y="16" width="12" height="12" fill="#6344E8"/>
+                            <!-- Pojok Kanan Atas -->
+                            <rect x="66" y="10" width="24" height="24" rx="4" stroke="#1E1B4B" stroke-width="4"/>
+                            <rect x="72" y="16" width="12" height="12" fill="#6344E8"/>
+                            <!-- Pojok Kiri Bawah -->
+                            <rect x="10" y="66" width="24" height="24" rx="4" stroke="#1E1B4B" stroke-width="4"/>
+                            <rect x="16" y="72" width="12" height="12" fill="#6344E8"/>
+                            <!-- Pola QR Tengah -->
+                            <rect x="42" y="14" width="6" height="6" fill="#1E1B4B"/>
+                            <rect x="52" y="24" width="6" height="6" fill="#1E1B4B"/>
+                            <rect x="42" y="38" width="16" height="16" rx="2" fill="#FFCE47"/>
+                            <rect x="20" y="44" width="6" height="6" fill="#1E1B4B"/>
+                            <rect x="74" y="44" width="8" height="6" fill="#1E1B4B"/>
+                            <rect x="42" y="66" width="8" height="8" fill="#1E1B4B"/>
+                            <rect x="66" y="66" width="6" height="12" fill="#1E1B4B"/>
+                            <rect x="80" y="76" width="8" height="8" fill="#1E1B4B"/>
+                        </svg>
+                        <div style="font-size: 11px; font-weight: 800; color: #1E1B4B; margin-top: 4px;">NMID: ID10248839201</div>
+                    </div>
+
+                    <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
+                        Batas waktu pembayaran: <strong style="color:#EF4444;" id="pg-countdown-timer">14:59</strong>
+                    </div>
+
+                    <button type="button" onclick="processPaymentSimulation('QRIS Instant')" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(112,79,230,0.35);">
+                        ⚡ Konfirmasi Pembayaran QRIS (Simulasi Bayar)
+                    </button>
+                </div>
+
+                <!-- Konten 2: Virtual Account -->
+                <div id="pg-method-va" style="display:none; background:#F8FAFC; border:1.5px solid var(--border-light); border-radius:18px; padding:20px; margin-bottom:20px;">
+                    <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Nomor Virtual Account (BCA / Mandiri / BRI):</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:12px; padding:12px 16px; margin-bottom:12px;">
+                        <span style="font-size: 20px; font-weight: 800; letter-spacing: 1.5px; color:#1E1B4B;">8808 2026 8924 0122</span>
+                        <button type="button" onclick="navigator.clipboard.writeText('8808202689240122'); showToast('Nomor VA berhasil disalin!');" class="btn btn-outline" style="padding: 5px 12px; font-size:11.5px;">
+                            Salin 📋
+                        </button>
+                    </div>
+                    <div style="font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 18px;">
+                        Atas Nama: <strong>MATHVERSE - KURSUS SD</strong><br>
+                        Transfer dari ATM, Internet Banking, atau Mobile Banking sesuai nominal Rp 50.000.
+                    </div>
+
+                    <button type="button" onclick="processPaymentSimulation('Virtual Account')" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 14px;">
+                        🏦 Konfirmasi Transfer Virtual Account (Simulasi)
+                    </button>
+                </div>
+
+                <!-- Konten 3: Kartu Kredit / Debit -->
+                <div id="pg-method-card" style="display:none; background:#F8FAFC; border:1.5px solid var(--border-light); border-radius:18px; padding:20px; margin-bottom:20px;">
+                    <div class="form-group">
+                        <label class="form-label" style="font-size:12px;">Nomor Kartu (Visa / Mastercard)</label>
+                        <input type="text" class="form-input pill-input" value="4122 8901 2345 6789" placeholder="4xxx xxxx xxxx xxxx">
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" style="font-size:12px;">Berlaku Hingga</label>
+                            <input type="text" class="form-input pill-input" value="12/28" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" style="font-size:12px;">CVV / CVC</label>
+                            <input type="password" class="form-input pill-input" value="882" placeholder="3 digit">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="processPaymentSimulation('Kartu Kredit/Debit')" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 14px;">
+                        💳 Bayar Sekarang Rp 50.000 (Simulasi)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tampilan Loading Verifikasi Gateway -->
+            <div id="pg-loading-view" style="display:none; padding: 50px 24px; text-align:center;">
+                <div style="font-size: 48px; margin-bottom: 16px;">⏳</div>
+                <h3 style="font-size: 18px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px;">
+                    Menghubungkan ke Gateway Pembayaran...
+                </h3>
+                <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
+                    Memverifikasi status transfer dan mengaktifkan akun Premium Anda.
+                </p>
+            </div>
+
+            <!-- Tampilan Berhasil / Kwitansi Lunas -->
+            <div id="pg-success-view" style="display:none; padding: 36px 28px; text-align:center;">
+                <div style="width: 72px; height: 72px; border-radius: 50%; background: #ECFDF5; border: 3px solid #10B981; color: #10B981; font-size: 38px; display:flex; align-items:center; justify-content:center; margin: 0 auto 16px;">
+                    ✓
+                </div>
+
+                <span class="badge-pill badge-success" style="font-size:11px; margin-bottom:8px;">Transaksi Berhasil · LUNAS</span>
+                <h2 style="font-size: 24px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px;">
+                    Selamat! Akun Anda Telah Premium ⭐
+                </h2>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+                    Pembayaran sebesar <strong>Rp 50.000</strong> berhasil diverifikasi. Seluruh fitur bimbingan Live Zoom dan Video Pembahasan kini aktif!
+                </p>
+
+                <!-- Kwitansi / Bukti Pembayaran -->
+                <div style="background: #F8FAFC; border: 1.5px dashed #CBD5E1; border-radius: 16px; padding: 16px 20px; text-align:left; font-size:12.5px; margin-bottom: 24px; line-height: 1.6;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                        <span style="color:var(--text-muted);">No. Referensi:</span>
+                        <strong id="pg-receipt-trx">TRX-20261130-98421</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                        <span style="color:var(--text-muted);">Metode Bayar:</span>
+                        <strong id="pg-receipt-method">QRIS Instant</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                        <span style="color:var(--text-muted);">Status Langganan:</span>
+                        <span style="color:#10B981; font-weight:800;">AKTIF (1 Bulan)</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between;">
+                        <span style="color:var(--text-muted);">Email Siswa / Ortu:</span>
+                        <strong id="pg-receipt-email">sinta.dewi@gmail.com</strong>
+                    </div>
+                </div>
+
+                <button type="button" onclick="finishPaymentAndEnjoy()" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(112,79,230,0.35);">
+                    Buka Akses Belajar Premium Sekarang 🚀
                 </button>
             </div>
         </div>
@@ -3779,6 +3966,9 @@ function refreshAllUI() {
     const topAvatar = document.getElementById('student-topbar-avatar');
     if (topAvatar) topAvatar.textContent = state.student.avatar;
 
+    const stdWelcomeName = document.getElementById('student-welcome-name');
+    if (stdWelcomeName) stdWelcomeName.textContent = state.student.name;
+
     const planTag = document.getElementById('student-plan-badge-tag');
     if (planTag) {
         if (state.student.plan === 'premium') {
@@ -3891,6 +4081,7 @@ function goOnboardStep2() {
 }
 
 function finishOnboardingAndGoStudent() {
+    saveToStorage();
     switchView('student');
     showToast('🎉 Selamat datang di ' + state.student.world + '! Ayo mulai misi pertamamu!');
 }
@@ -3899,15 +4090,41 @@ function finishOnboardingAndGoStudent() {
 /* =========================================================================
    AUTH HANDLERS (REGISTRASI ORANG TUA & LOGIN)
    ========================================================================= */
+function loadFromStorage() {
+    try {
+        const savedStudent = localStorage.getItem('mv_student');
+        if (savedStudent) {
+            const parsed = JSON.parse(savedStudent);
+            Object.assign(state.student, parsed);
+        }
+        const savedUsers = localStorage.getItem('mv_users');
+        if (savedUsers) {
+            state.users = JSON.parse(savedUsers);
+        }
+    } catch(e) {}
+}
+
+function saveToStorage() {
+    try {
+        localStorage.setItem('mv_student', JSON.stringify(state.student));
+        localStorage.setItem('mv_users', JSON.stringify(state.users));
+    } catch(e) {}
+}
+
 function selectPlanAndRegister(plan) {
     state.student.plan = plan;
-    switchView('register');
-    showToast(plan === 'premium' ? 'Paket Premium dipilih!' : 'Paket Free dipilih!');
+    if (plan === 'premium') {
+        openPaymentGatewayModal();
+    } else {
+        switchView('register');
+        showToast('Paket Free dipilih!');
+    }
 }
 
 function handleGoogleRegisterMock() {
     state.student.name = 'Alya Putri';
     state.student.parentEmail = 'bunda.sinta@gmail.com';
+    saveToStorage();
     showToast('Berhasil terhubung dengan Google! Silakan pilih kelas.');
     switchView('onboard-1');
 }
@@ -3917,16 +4134,18 @@ function handleRegisterSubmit(event) {
 
     const name = document.getElementById('reg-child-name').value.trim() || 'Alya Putri';
     const parentEmail = document.getElementById('reg-parent-email').value.trim() || 'sinta.dewi@gmail.com';
+    const username = name.toLowerCase().replace(/s+/g, '_');
 
     state.student.name = name;
+    state.student.username = username;
     state.student.parentEmail = parentEmail;
 
     // Tambah ke data users
-    const existing = state.users.find(u => u.name === name);
+    const existing = state.users.find(u => u.username === username || u.parentEmail === parentEmail);
     if (!existing) {
         state.users.unshift({
             name: name,
-            username: name.toLowerCase().replace(/\s+/g, '_'),
+            username: username,
             grade: state.student.grade,
             parentEmail: parentEmail,
             plan: state.student.plan,
@@ -3935,6 +4154,7 @@ function handleRegisterSubmit(event) {
         });
     }
 
+    saveToStorage();
     showToast('Akun berhasil dibuat! Lanjutkan ke pemilihan kelas.');
     switchView('onboard-1');
 }
@@ -3943,6 +4163,20 @@ function handleLoginSubmit(event) {
     if (event) event.preventDefault();
     const ident = document.getElementById('login-identifier').value.trim();
     if (ident) {
+        const found = state.users.find(u => u.username === ident || u.parentEmail === ident || u.name.toLowerCase() === ident.toLowerCase());
+        if (found) {
+            state.student.name = found.name;
+            state.student.username = found.username;
+            state.student.parentEmail = found.parentEmail;
+            state.student.grade = found.grade;
+            state.student.plan = found.plan;
+            state.student.xp = found.xp;
+            state.student.streak = found.streak;
+        } else {
+            state.student.name = ident.includes('@') ? ident.split('@')[0] : ident;
+            state.student.parentEmail = ident.includes('@') ? ident : ident + '@gmail.com';
+        }
+        saveToStorage();
         showToast('👋 Selamat datang kembali, ' + state.student.name + '!');
         switchView('student');
     }
@@ -4149,6 +4383,7 @@ function selectQuizAnswer(idx) {
 function claimQuizRewardAndClose() {
     state.student.xp += 50;
     state.student.coins += 20;
+    saveToStorage();
     closeModal('modal-quiz');
     refreshAllUI();
     showToast('✨ Hadiah +50 XP & +20 Koin berhasil ditambahkan!');
@@ -4156,21 +4391,123 @@ function claimQuizRewardAndClose() {
 
 
 /* =========================================================================
-   PREMIUM UPGRADE & AKSES LIVE ZOOM / VIDEO
+   PREMIUM UPGRADE & PAYMENT GATEWAY (MIDTRANS / XENDIT STYLE)
    ========================================================================= */
 function openUpgradeModal() {
     const modal = document.getElementById('modal-upgrade');
     if (modal) modal.style.display = 'flex';
 }
 
-function handleConfirmUpgrade() {
-    state.student.plan = 'premium';
-    const u = state.users.find(x => x.username === state.student.username);
-    if (u) u.plan = 'premium';
+let pgTimer = null;
+function openPaymentGatewayModal() {
+    const modal = document.getElementById('modal-payment-gateway');
+    if (!modal) return;
 
-    closeModal('modal-upgrade');
+    modal.style.display = 'flex';
+    document.getElementById('pg-checkout-view').style.display = 'block';
+    document.getElementById('pg-loading-view').style.display = 'none';
+    document.getElementById('pg-success-view').style.display = 'none';
+
+    switchPaymentMethod('qris');
+
+    let secondsLeft = 15 * 60;
+    const timerEl = document.getElementById('pg-countdown-timer');
+    if (pgTimer) clearInterval(pgTimer);
+    pgTimer = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+            clearInterval(pgTimer);
+            if (timerEl) timerEl.textContent = '00:00 (Kedaluwarsa)';
+            return;
+        }
+        const m = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
+        const s = (secondsLeft % 60).toString().padStart(2, '0');
+        if (timerEl) timerEl.textContent = m + ':' + s;
+    }, 1000);
+}
+
+function switchPaymentMethod(method) {
+    const btnQris = document.getElementById('btn-pm-qris');
+    const btnVa = document.getElementById('btn-pm-va');
+    const btnCard = document.getElementById('btn-pm-card');
+    const boxQris = document.getElementById('pg-method-qris');
+    const boxVa = document.getElementById('pg-method-va');
+    const boxCard = document.getElementById('pg-method-card');
+
+    [btnQris, btnVa, btnCard].forEach(b => {
+        if (b) {
+            b.style.borderColor = 'var(--border-light)';
+            b.style.background = '#FFFFFF';
+            b.style.color = 'var(--text-dark)';
+        }
+    });
+
+    if (boxQris) boxQris.style.display = 'none';
+    if (boxVa) boxVa.style.display = 'none';
+    if (boxCard) boxCard.style.display = 'none';
+
+    if (method === 'qris') {
+        if (btnQris) {
+            btnQris.style.borderColor = 'var(--primary)';
+            btnQris.style.background = '#FAF5FF';
+            btnQris.style.color = 'var(--primary)';
+        }
+        if (boxQris) boxQris.style.display = 'block';
+    } else if (method === 'va') {
+        if (btnVa) {
+            btnVa.style.borderColor = 'var(--primary)';
+            btnVa.style.background = '#FAF5FF';
+            btnVa.style.color = 'var(--primary)';
+        }
+        if (boxVa) boxVa.style.display = 'block';
+    } else if (method === 'card') {
+        if (btnCard) {
+            btnCard.style.borderColor = 'var(--primary)';
+            btnCard.style.background = '#FAF5FF';
+            btnCard.style.color = 'var(--primary)';
+        }
+        if (boxCard) boxCard.style.display = 'block';
+    }
+}
+
+function processPaymentSimulation(methodName) {
+    document.getElementById('pg-checkout-view').style.display = 'none';
+    document.getElementById('pg-loading-view').style.display = 'block';
+
+    setTimeout(() => {
+        document.getElementById('pg-loading-view').style.display = 'none';
+        document.getElementById('pg-success-view').style.display = 'block';
+
+        state.student.plan = 'premium';
+        const u = state.users.find(x => x.username === state.student.username || x.parentEmail === state.student.parentEmail);
+        if (u) u.plan = 'premium';
+
+        saveToStorage();
+
+        const trxCode = 'TRX-' + new Date().toISOString().slice(0,10).replace(/-/g, '') + '-' + Math.floor(10000 + Math.random() * 90000);
+        const receiptTrx = document.getElementById('pg-receipt-trx');
+        const receiptMethod = document.getElementById('pg-receipt-method');
+        const receiptEmail = document.getElementById('pg-receipt-email');
+
+        if (receiptTrx) receiptTrx.textContent = trxCode;
+        if (receiptMethod) receiptMethod.textContent = methodName;
+        if (receiptEmail) receiptEmail.textContent = state.student.parentEmail || 'sinta.dewi@gmail.com';
+
+        refreshAllUI();
+    }, 1200);
+}
+
+function finishPaymentAndEnjoy() {
+    closeModal('modal-payment-gateway');
     refreshAllUI();
-    showToast('🎉 Selamat! Akun Anda kini berstatus PREMIUM! Akses Zoom dan Video telah dibuka!');
+    showToast('🎉 Selamat! Paket Premium Aktif! Akses Zoom dan Video Terbuka!');
+    if (state.currentView !== 'student') {
+        switchView('student');
+    }
+}
+
+function handleConfirmUpgrade() {
+    openPaymentGatewayModal();
 }
 
 function handleStudentZoomClick() {
@@ -4244,6 +4581,7 @@ function renderCostumes() {
 
 function equipCostume(icon) {
     state.student.avatar = icon;
+    saveToStorage();
     refreshAllUI();
     showToast('Avatar berhasil diganti menjadi ' + icon + '!');
 }
@@ -4260,6 +4598,7 @@ function buyCostume(id) {
     state.student.coins -= item.price;
     state.student.ownedAvatars.push(item.icon);
     state.student.avatar = item.icon;
+    saveToStorage();
     refreshAllUI();
     showToast('🎉 Berhasil membeli ' + item.name + ' seharga ' + item.price + ' Koin!');
 }
@@ -4609,6 +4948,7 @@ function showToast(msg, icon) {
    INITIALIZATION UPON DOM LOAD
    ========================================================================= */
 document.addEventListener('DOMContentLoaded', () => {
+    loadFromStorage();
     let initialView = 'landing';
     const hash = window.location.hash.replace('#/', '').replace('#', '');
     const pathname = window.location.pathname.toLowerCase();

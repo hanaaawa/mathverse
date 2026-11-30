@@ -100,7 +100,7 @@ module.exports = `
                 <div class="dunia-lavender-hero">
                     <div>
                         <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 6px; color: var(--text-dark);">
-                            Siap menjelajah hari ini?
+                            Siap menjelajah hari ini, <span id="student-welcome-name">Alya</span>?
                         </h1>
                         <div id="dunia-sub-world" style="font-size: 13.5px; font-weight: 800; color: var(--primary); margin-bottom: 12px;">
                             Dunia 2 · Zona Petualang
