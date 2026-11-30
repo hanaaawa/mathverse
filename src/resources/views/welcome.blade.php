@@ -1,223 +1,4629 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathverse — Petualangan Belajar Matematika SD</title>
+    <style>
+        
+        @import url('https://fonts.googleapis.com/css2?family=Courgette&family=Quicksand:wght@400;500;600;700&display=swap');
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        /* =====================================================================
+           1. DESIGN TOKENS (KIGEN DESIGN SYSTEM & MATHVERSE PALETTE)
+           ===================================================================== */
+        :root {
+            /* --- Kigen Primary (Purple Palette) --- */
+            --color-primary: #704fe6;        /* paint-purple-300 */
+            --color-primary-hover: #9b84ee;  /* paint-purple-200 */
+            --color-primary-soft: #dec8fe;   /* paint-purple-100 */
+            --color-primary-tint: #f5f0ff;
+            --color-primary-dark: #5838cc;
 
-        @fonts
+            /* --- Kigen Secondary (Yellow Palette) --- */
+            --color-secondary: #ffb802;      /* paint-yellow-300 */
+            --color-secondary-hover: #ffbe17;/* paint-yellow-200 */
+            --color-secondary-soft: #ffd25d; /* paint-yellow-100 */
+            --color-secondary-tint: #fff9e6;
+            --color-secondary-dark: #d99a00;
 
-        <!-- Styles / Scripts -->
-        @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-            @vite(['resources/css/app.css', 'resources/js/app.js'])
-        @else
-            <style>
-                /*! tailwindcss v4.0.7 | MIT License | https://tailwindcss.com */ @layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-x-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial;--tw-duration:initial;--tw-ease:initial;--tw-content:""}}}@layer theme{:root,:host{--font-sans:"Instrument Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-serif:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-red-50:oklch(97.1% .013 17.38);--color-red-100:oklch(93.6% .032 17.717);--color-red-200:oklch(88.5% .062 18.334);--color-red-300:oklch(80.8% .114 19.571);--color-red-400:oklch(70.4% .191 22.216);--color-red-500:oklch(63.7% .237 25.331);--color-red-600:oklch(57.7% .245 27.325);--color-red-700:oklch(50.5% .213 27.518);--color-red-800:oklch(44.4% .177 26.899);--color-red-900:oklch(39.6% .141 25.723);--color-red-950:oklch(25.8% .092 26.042);--color-orange-50:oklch(98% .016 73.684);--color-orange-100:oklch(95.4% .038 75.164);--color-orange-200:oklch(90.1% .076 70.697);--color-orange-300:oklch(83.7% .128 66.29);--color-orange-400:oklch(75% .183 55.934);--color-orange-500:oklch(70.5% .213 47.604);--color-orange-600:oklch(64.6% .222 41.116);--color-orange-700:oklch(55.3% .195 38.402);--color-orange-800:oklch(47% .157 37.304);--color-orange-900:oklch(40.8% .123 38.172);--color-orange-950:oklch(26.6% .079 36.259);--color-amber-50:oklch(98.7% .022 95.277);--color-amber-100:oklch(96.2% .059 95.617);--color-amber-200:oklch(92.4% .12 95.746);--color-amber-300:oklch(87.9% .169 91.605);--color-amber-400:oklch(82.8% .189 84.429);--color-amber-500:oklch(76.9% .188 70.08);--color-amber-600:oklch(66.6% .179 58.318);--color-amber-700:oklch(55.5% .163 48.998);--color-amber-800:oklch(47.3% .137 46.201);--color-amber-900:oklch(41.4% .112 45.904);--color-amber-950:oklch(27.9% .077 45.635);--color-yellow-50:oklch(98.7% .026 102.212);--color-yellow-100:oklch(97.3% .071 103.193);--color-yellow-200:oklch(94.5% .129 101.54);--color-yellow-300:oklch(90.5% .182 98.111);--color-yellow-400:oklch(85.2% .199 91.936);--color-yellow-500:oklch(79.5% .184 86.047);--color-yellow-600:oklch(68.1% .162 75.834);--color-yellow-700:oklch(55.4% .135 66.442);--color-yellow-800:oklch(47.6% .114 61.907);--color-yellow-900:oklch(42.1% .095 57.708);--color-yellow-950:oklch(28.6% .066 53.813);--color-lime-50:oklch(98.6% .031 120.757);--color-lime-100:oklch(96.7% .067 122.328);--color-lime-200:oklch(93.8% .127 124.321);--color-lime-300:oklch(89.7% .196 126.665);--color-lime-400:oklch(84.1% .238 128.85);--color-lime-500:oklch(76.8% .233 130.85);--color-lime-600:oklch(64.8% .2 131.684);--color-lime-700:oklch(53.2% .157 131.589);--color-lime-800:oklch(45.3% .124 130.933);--color-lime-900:oklch(40.5% .101 131.063);--color-lime-950:oklch(27.4% .072 132.109);--color-green-50:oklch(98.2% .018 155.826);--color-green-100:oklch(96.2% .044 156.743);--color-green-200:oklch(92.5% .084 155.995);--color-green-300:oklch(87.1% .15 154.449);--color-green-400:oklch(79.2% .209 151.711);--color-green-500:oklch(72.3% .219 149.579);--color-green-600:oklch(62.7% .194 149.214);--color-green-700:oklch(52.7% .154 150.069);--color-green-800:oklch(44.8% .119 151.328);--color-green-900:oklch(39.3% .095 152.535);--color-green-950:oklch(26.6% .065 152.934);--color-emerald-50:oklch(97.9% .021 166.113);--color-emerald-100:oklch(95% .052 163.051);--color-emerald-200:oklch(90.5% .093 164.15);--color-emerald-300:oklch(84.5% .143 164.978);--color-emerald-400:oklch(76.5% .177 163.223);--color-emerald-500:oklch(69.6% .17 162.48);--color-emerald-600:oklch(59.6% .145 163.225);--color-emerald-700:oklch(50.8% .118 165.612);--color-emerald-800:oklch(43.2% .095 166.913);--color-emerald-900:oklch(37.8% .077 168.94);--color-emerald-950:oklch(26.2% .051 172.552);--color-teal-50:oklch(98.4% .014 180.72);--color-teal-100:oklch(95.3% .051 180.801);--color-teal-200:oklch(91% .096 180.426);--color-teal-300:oklch(85.5% .138 181.071);--color-teal-400:oklch(77.7% .152 181.912);--color-teal-500:oklch(70.4% .14 182.503);--color-teal-600:oklch(60% .118 184.704);--color-teal-700:oklch(51.1% .096 186.391);--color-teal-800:oklch(43.7% .078 188.216);--color-teal-900:oklch(38.6% .063 188.416);--color-teal-950:oklch(27.7% .046 192.524);--color-cyan-50:oklch(98.4% .019 200.873);--color-cyan-100:oklch(95.6% .045 203.388);--color-cyan-200:oklch(91.7% .08 205.041);--color-cyan-300:oklch(86.5% .127 207.078);--color-cyan-400:oklch(78.9% .154 211.53);--color-cyan-500:oklch(71.5% .143 215.221);--color-cyan-600:oklch(60.9% .126 221.723);--color-cyan-700:oklch(52% .105 223.128);--color-cyan-800:oklch(45% .085 224.283);--color-cyan-900:oklch(39.8% .07 227.392);--color-cyan-950:oklch(30.2% .056 229.695);--color-sky-50:oklch(97.7% .013 236.62);--color-sky-100:oklch(95.1% .026 236.824);--color-sky-200:oklch(90.1% .058 230.902);--color-sky-300:oklch(82.8% .111 230.318);--color-sky-400:oklch(74.6% .16 232.661);--color-sky-500:oklch(68.5% .169 237.323);--color-sky-600:oklch(58.8% .158 241.966);--color-sky-700:oklch(50% .134 242.749);--color-sky-800:oklch(44.3% .11 240.79);--color-sky-900:oklch(39.1% .09 240.876);--color-sky-950:oklch(29.3% .066 243.157);--color-blue-50:oklch(97% .014 254.604);--color-blue-100:oklch(93.2% .032 255.585);--color-blue-200:oklch(88.2% .059 254.128);--color-blue-300:oklch(80.9% .105 251.813);--color-blue-400:oklch(70.7% .165 254.624);--color-blue-500:oklch(62.3% .214 259.815);--color-blue-600:oklch(54.6% .245 262.881);--color-blue-700:oklch(48.8% .243 264.376);--color-blue-800:oklch(42.4% .199 265.638);--color-blue-900:oklch(37.9% .146 265.522);--color-blue-950:oklch(28.2% .091 267.935);--color-indigo-50:oklch(96.2% .018 272.314);--color-indigo-100:oklch(93% .034 272.788);--color-indigo-200:oklch(87% .065 274.039);--color-indigo-300:oklch(78.5% .115 274.713);--color-indigo-400:oklch(67.3% .182 276.935);--color-indigo-500:oklch(58.5% .233 277.117);--color-indigo-600:oklch(51.1% .262 276.966);--color-indigo-700:oklch(45.7% .24 277.023);--color-indigo-800:oklch(39.8% .195 277.366);--color-indigo-900:oklch(35.9% .144 278.697);--color-indigo-950:oklch(25.7% .09 281.288);--color-violet-50:oklch(96.9% .016 293.756);--color-violet-100:oklch(94.3% .029 294.588);--color-violet-200:oklch(89.4% .057 293.283);--color-violet-300:oklch(81.1% .111 293.571);--color-violet-400:oklch(70.2% .183 293.541);--color-violet-500:oklch(60.6% .25 292.717);--color-violet-600:oklch(54.1% .281 293.009);--color-violet-700:oklch(49.1% .27 292.581);--color-violet-800:oklch(43.2% .232 292.759);--color-violet-900:oklch(38% .189 293.745);--color-violet-950:oklch(28.3% .141 291.089);--color-purple-50:oklch(97.7% .014 308.299);--color-purple-100:oklch(94.6% .033 307.174);--color-purple-200:oklch(90.2% .063 306.703);--color-purple-300:oklch(82.7% .119 306.383);--color-purple-400:oklch(71.4% .203 305.504);--color-purple-500:oklch(62.7% .265 303.9);--color-purple-600:oklch(55.8% .288 302.321);--color-purple-700:oklch(49.6% .265 301.924);--color-purple-800:oklch(43.8% .218 303.724);--color-purple-900:oklch(38.1% .176 304.987);--color-purple-950:oklch(29.1% .149 302.717);--color-fuchsia-50:oklch(97.7% .017 320.058);--color-fuchsia-100:oklch(95.2% .037 318.852);--color-fuchsia-200:oklch(90.3% .076 319.62);--color-fuchsia-300:oklch(83.3% .145 321.434);--color-fuchsia-400:oklch(74% .238 322.16);--color-fuchsia-500:oklch(66.7% .295 322.15);--color-fuchsia-600:oklch(59.1% .293 322.896);--color-fuchsia-700:oklch(51.8% .253 323.949);--color-fuchsia-800:oklch(45.2% .211 324.591);--color-fuchsia-900:oklch(40.1% .17 325.612);--color-fuchsia-950:oklch(29.3% .136 325.661);--color-pink-50:oklch(97.1% .014 343.198);--color-pink-100:oklch(94.8% .028 342.258);--color-pink-200:oklch(89.9% .061 343.231);--color-pink-300:oklch(82.3% .12 346.018);--color-pink-400:oklch(71.8% .202 349.761);--color-pink-500:oklch(65.6% .241 354.308);--color-pink-600:oklch(59.2% .249 .584);--color-pink-700:oklch(52.5% .223 3.958);--color-pink-800:oklch(45.9% .187 3.815);--color-pink-900:oklch(40.8% .153 2.432);--color-pink-950:oklch(28.4% .109 3.907);--color-rose-50:oklch(96.9% .015 12.422);--color-rose-100:oklch(94.1% .03 12.58);--color-rose-200:oklch(89.2% .058 10.001);--color-rose-300:oklch(81% .117 11.638);--color-rose-400:oklch(71.2% .194 13.428);--color-rose-500:oklch(64.5% .246 16.439);--color-rose-600:oklch(58.6% .253 17.585);--color-rose-700:oklch(51.4% .222 16.935);--color-rose-800:oklch(45.5% .188 13.697);--color-rose-900:oklch(41% .159 10.272);--color-rose-950:oklch(27.1% .105 12.094);--color-slate-50:oklch(98.4% .003 247.858);--color-slate-100:oklch(96.8% .007 247.896);--color-slate-200:oklch(92.9% .013 255.508);--color-slate-300:oklch(86.9% .022 252.894);--color-slate-400:oklch(70.4% .04 256.788);--color-slate-500:oklch(55.4% .046 257.417);--color-slate-600:oklch(44.6% .043 257.281);--color-slate-700:oklch(37.2% .044 257.287);--color-slate-800:oklch(27.9% .041 260.031);--color-slate-900:oklch(20.8% .042 265.755);--color-slate-950:oklch(12.9% .042 264.695);--color-gray-50:oklch(98.5% .002 247.839);--color-gray-100:oklch(96.7% .003 264.542);--color-gray-200:oklch(92.8% .006 264.531);--color-gray-300:oklch(87.2% .01 258.338);--color-gray-400:oklch(70.7% .022 261.325);--color-gray-500:oklch(55.1% .027 264.364);--color-gray-600:oklch(44.6% .03 256.802);--color-gray-700:oklch(37.3% .034 259.733);--color-gray-800:oklch(27.8% .033 256.848);--color-gray-900:oklch(21% .034 264.665);--color-gray-950:oklch(13% .028 261.692);--color-zinc-50:oklch(98.5% 0 0);--color-zinc-100:oklch(96.7% .001 286.375);--color-zinc-200:oklch(92% .004 286.32);--color-zinc-300:oklch(87.1% .006 286.286);--color-zinc-400:oklch(70.5% .015 286.067);--color-zinc-500:oklch(55.2% .016 285.938);--color-zinc-600:oklch(44.2% .017 285.786);--color-zinc-700:oklch(37% .013 285.805);--color-zinc-800:oklch(27.4% .006 286.033);--color-zinc-900:oklch(21% .006 285.885);--color-zinc-950:oklch(14.1% .005 285.823);--color-neutral-50:oklch(98.5% 0 0);--color-neutral-100:oklch(97% 0 0);--color-neutral-200:oklch(92.2% 0 0);--color-neutral-300:oklch(87% 0 0);--color-neutral-400:oklch(70.8% 0 0);--color-neutral-500:oklch(55.6% 0 0);--color-neutral-600:oklch(43.9% 0 0);--color-neutral-700:oklch(37.1% 0 0);--color-neutral-800:oklch(26.9% 0 0);--color-neutral-900:oklch(20.5% 0 0);--color-neutral-950:oklch(14.5% 0 0);--color-stone-50:oklch(98.5% .001 106.423);--color-stone-100:oklch(97% .001 106.424);--color-stone-200:oklch(92.3% .003 48.717);--color-stone-300:oklch(86.9% .005 56.366);--color-stone-400:oklch(70.9% .01 56.259);--color-stone-500:oklch(55.3% .013 58.071);--color-stone-600:oklch(44.4% .011 73.639);--color-stone-700:oklch(37.4% .01 67.558);--color-stone-800:oklch(26.8% .007 34.298);--color-stone-900:oklch(21.6% .006 56.043);--color-stone-950:oklch(14.7% .004 49.25);--color-black:#000;--color-white:#fff;--spacing:.25rem;--breakpoint-sm:40rem;--breakpoint-md:48rem;--breakpoint-lg:64rem;--breakpoint-xl:80rem;--breakpoint-2xl:96rem;--container-3xs:16rem;--container-2xs:18rem;--container-xs:20rem;--container-sm:24rem;--container-md:28rem;--container-lg:32rem;--container-xl:36rem;--container-2xl:42rem;--container-3xl:48rem;--container-4xl:56rem;--container-5xl:64rem;--container-6xl:72rem;--container-7xl:80rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height: 1.5 ;--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-3xl--line-height: 1.2 ;--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-6xl:3.75rem;--text-6xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--text-8xl:6rem;--text-8xl--line-height:1;--text-9xl:8rem;--text-9xl--line-height:1;--font-weight-thin:100;--font-weight-extralight:200;--font-weight-light:300;--font-weight-normal:400;--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;--font-weight-extrabold:800;--font-weight-black:900;--tracking-tighter:-.05em;--tracking-tight:-.025em;--tracking-normal:0em;--tracking-wide:.025em;--tracking-wider:.05em;--tracking-widest:.1em;--leading-tight:1.25;--leading-snug:1.375;--leading-normal:1.5;--leading-relaxed:1.625;--leading-loose:2;--radius-xs:.125rem;--radius-sm:.25rem;--radius-md:.375rem;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--radius-3xl:1.5rem;--radius-4xl:2rem;--shadow-2xs:0 1px #0000000d;--shadow-xs:0 1px 2px 0 #0000000d;--shadow-sm:0 1px 3px 0 #0000001a, 0 1px 2px -1px #0000001a;--shadow-md:0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;--shadow-lg:0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;--shadow-xl:0 20px 25px -5px #0000001a, 0 8px 10px -6px #0000001a;--shadow-2xl:0 25px 50px -12px #00000040;--inset-shadow-2xs:inset 0 1px #0000000d;--inset-shadow-xs:inset 0 1px 1px #0000000d;--inset-shadow-sm:inset 0 2px 4px #0000000d;--drop-shadow-xs:0 1px 1px #0000000d;--drop-shadow-sm:0 1px 2px #00000026;--drop-shadow-md:0 3px 3px #0000001f;--drop-shadow-lg:0 4px 4px #00000026;--drop-shadow-xl:0 9px 7px #0000001a;--drop-shadow-2xl:0 25px 25px #00000026;--ease-in:cubic-bezier(.4, 0, 1, 1);--ease-out:cubic-bezier(0, 0, .2, 1);--ease-in-out:cubic-bezier(.4, 0, .2, 1);--animate-spin:spin 1s linear infinite;--animate-ping:ping 1s cubic-bezier(0, 0, .2, 1) infinite;--animate-pulse:pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;--animate-bounce:bounce 1s infinite;--blur-xs:4px;--blur-sm:8px;--blur-md:12px;--blur-lg:16px;--blur-xl:24px;--blur-2xl:40px;--blur-3xl:64px;--perspective-dramatic:100px;--perspective-near:300px;--perspective-normal:500px;--perspective-midrange:800px;--perspective-distant:1200px;--aspect-video:16 / 9;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab,red,red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.static{position:static}.inset-0{inset:calc(var(--spacing) * 0)}.start{inset-inline-start:var(--spacing)}.top-0{top:calc(var(--spacing) * 0)}.right-0{right:calc(var(--spacing) * 0)}.container{width:100%}@media(min-width:40rem){.container{max-width:40rem}}@media(min-width:48rem){.container{max-width:48rem}}@media(min-width:64rem){.container{max-width:64rem}}@media(min-width:80rem){.container{max-width:80rem}}@media(min-width:96rem){.container{max-width:96rem}}.mx-auto{margin-inline:auto}.-mt-\[6\.6rem\]{margin-top:-6.6rem}.-mt-px{margin-top:-1px}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-6{margin-top:calc(var(--spacing) * 6)}.mt-8{margin-top:calc(var(--spacing) * 8)}.mr-2{margin-right:calc(var(--spacing) * 2)}.-mb-px{margin-bottom:-1px}.mb-1{margin-bottom:calc(var(--spacing) * 1)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.mb-4{margin-bottom:calc(var(--spacing) * 4)}.mb-6{margin-bottom:calc(var(--spacing) * 6)}.-ml-8{margin-left:calc(var(--spacing) * -8)}.-ml-px{margin-left:-1px}.ml-1{margin-left:calc(var(--spacing) * 1)}.ml-2{margin-left:calc(var(--spacing) * 2)}.ml-4{margin-left:calc(var(--spacing) * 4)}.ml-12{margin-left:calc(var(--spacing) * 12)}.contents{display:contents}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.table{display:table}.aspect-\[335\/364\]{aspect-ratio:335/364}.h-1{height:calc(var(--spacing) * 1)}.h-1\.5{height:calc(var(--spacing) * 1.5)}.h-2{height:calc(var(--spacing) * 2)}.h-2\.5{height:calc(var(--spacing) * 2.5)}.h-3{height:calc(var(--spacing) * 3)}.h-3\.5{height:calc(var(--spacing) * 3.5)}.h-5{height:calc(var(--spacing) * 5)}.h-8{height:calc(var(--spacing) * 8)}.h-14{height:calc(var(--spacing) * 14)}.h-14\.5{height:calc(var(--spacing) * 14.5)}.h-16{height:calc(var(--spacing) * 16)}.min-h-screen{min-height:100vh}.w-1{width:calc(var(--spacing) * 1)}.w-1\.5{width:calc(var(--spacing) * 1.5)}.w-2{width:calc(var(--spacing) * 2)}.w-2\.5{width:calc(var(--spacing) * 2.5)}.w-3{width:calc(var(--spacing) * 3)}.w-3\.5{width:calc(var(--spacing) * 3.5)}.w-5{width:calc(var(--spacing) * 5)}.w-8{width:calc(var(--spacing) * 8)}.w-\[438px\]{width:438px}.w-auto{width:auto}.w-full{width:100%}.max-w-6xl{max-width:var(--container-6xl)}.max-w-\[335px\]{max-width:335px}.max-w-none{max-width:none}.max-w-xl{max-width:var(--container-xl)}.flex-1{flex:1}.shrink-0{flex-shrink:0}.translate-y-0{--tw-translate-y:calc(var(--spacing) * 0);translate:var(--tw-translate-x) var(--tw-translate-y)}.transform{transform:var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)}.cursor-default{cursor:default}.cursor-not-allowed{cursor:not-allowed}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-col-reverse{flex-direction:column-reverse}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-end{justify-content:flex-end}.justify-items-center{justify-items:center}.gap-2{gap:calc(var(--spacing) * 2)}.gap-3{gap:calc(var(--spacing) * 3)}.gap-4{gap:calc(var(--spacing) * 4)}:where(.space-x-1>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing) * 1) * var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing) * 1) * calc(1 - var(--tw-space-x-reverse)))}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:3.40282e38px}.rounded-md{border-radius:var(--radius-md)}.rounded-sm{border-radius:var(--radius-sm)}.rounded-t-lg{border-top-left-radius:var(--radius-lg);border-top-right-radius:var(--radius-lg)}.rounded-l-md{border-top-left-radius:var(--radius-md);border-bottom-left-radius:var(--radius-md)}.rounded-r-md{border-top-right-radius:var(--radius-md);border-bottom-right-radius:var(--radius-md)}.rounded-br-lg{border-bottom-right-radius:var(--radius-lg)}.rounded-bl-lg{border-bottom-left-radius:var(--radius-lg)}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-r{border-right-style:var(--tw-border-style);border-right-width:1px}.border-\[\#19140035\]{border-color:#19140035}.border-\[\#e3e3e0\]{border-color:#e3e3e0}.border-black{border-color:var(--color-black)}.border-gray-200{border-color:var(--color-gray-200)}.border-gray-300{border-color:var(--color-gray-300)}.border-gray-400{border-color:var(--color-gray-400)}.border-transparent{border-color:#0000}.bg-\[\#1b1b18\]{background-color:#1b1b18}.bg-\[\#FDFDFC\]{background-color:#fdfdfc}.bg-\[\#dbdbd7\]{background-color:#dbdbd7}.bg-\[\#fff2f2\]{background-color:#fff2f2}.bg-gray-100{background-color:var(--color-gray-100)}.bg-gray-200{background-color:var(--color-gray-200)}.bg-white{background-color:var(--color-white)}.p-6{padding:calc(var(--spacing) * 6)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-5{padding-inline:calc(var(--spacing) * 5)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-1{padding-block:calc(var(--spacing) * 1)}.py-1\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-4{padding-block:calc(var(--spacing) * 4)}.pt-8{padding-top:calc(var(--spacing) * 8)}.pb-6{padding-bottom:calc(var(--spacing) * 6)}.pb-12{padding-bottom:calc(var(--spacing) * 12)}.text-center{text-align:center}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-\[13px\]{font-size:13px}.leading-5{--tw-leading:calc(var(--spacing) * 5);line-height:calc(var(--spacing) * 5)}.leading-7{--tw-leading:calc(var(--spacing) * 7);line-height:calc(var(--spacing) * 7)}.leading-\[20px\]{--tw-leading:20px;line-height:20px}.leading-normal{--tw-leading:var(--leading-normal);line-height:var(--leading-normal)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.text-\[\#1B1B18\],.text-\[\#1b1b18\]{color:#1b1b18}.text-\[\#706f6c\]{color:#706f6c}.text-\[\#F3BEC7\]{color:#f3bec7}.text-\[\#F8B803\]{color:#f8b803}.text-\[\#F53003\],.text-\[\#f53003\]{color:#f53003}.text-gray-200{color:var(--color-gray-200)}.text-gray-300{color:var(--color-gray-300)}.text-gray-400{color:var(--color-gray-400)}.text-gray-500{color:var(--color-gray-500)}.text-gray-600{color:var(--color-gray-600)}.text-gray-700{color:var(--color-gray-700)}.text-gray-800{color:var(--color-gray-800)}.text-gray-900{color:var(--color-gray-900)}.text-white{color:var(--color-white)}.uppercase{text-transform:uppercase}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-100{opacity:1}.mix-blend-color{mix-blend-mode:color}.mix-blend-darken{mix-blend-mode:darken}.mix-blend-hard-light{mix-blend-mode:hard-light}.mix-blend-multiply{mix-blend-mode:multiply}.shadow{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-\[0px_0px_1px_0px_rgba\(0\,0\,0\,0\.03\)\,0px_1px_2px_0px_rgba\(0\,0\,0\,0\.06\)\]{--tw-shadow:0px 0px 1px 0px var(--tw-shadow-color,#00000008), 0px 1px 2px 0px var(--tw-shadow-color,#0000000f);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-\[inset_0px_0px_0px_1px_rgba\(26\,26\,0\,0\.16\)\]{--tw-shadow:inset 0px 0px 0px 1px var(--tw-shadow-color,#1a1a0029);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.ring-gray-300{--tw-ring-color:var(--color-gray-300)}.filter{filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-all{transition-property:all;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-opacity{transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.delay-200{transition-delay:.2s}.delay-300{transition-delay:.3s}.delay-400{transition-delay:.4s}.duration-150{--tw-duration:.15s;transition-duration:.15s}.duration-750{--tw-duration:.75s;transition-duration:.75s}.ease-in-out{--tw-ease:var(--ease-in-out);transition-timing-function:var(--ease-in-out)}.\[--stroke-color\:\#1B1B18\]{--stroke-color:#1b1b18}.not-has-\[nav\]\:hidden:not(:has(:is(nav))){display:none}.before\:absolute:before{content:var(--tw-content);position:absolute}.before\:top-0:before{content:var(--tw-content);top:calc(var(--spacing) * 0)}.before\:top-1\/2:before{content:var(--tw-content);top:50%}.before\:bottom-0:before{content:var(--tw-content);bottom:calc(var(--spacing) * 0)}.before\:bottom-1\/2:before{content:var(--tw-content);bottom:50%}.before\:left-\[0\.4rem\]:before{content:var(--tw-content);left:.4rem}.before\:border-l:before{content:var(--tw-content);border-left-style:var(--tw-border-style);border-left-width:1px}.before\:border-\[\#e3e3e0\]:before{content:var(--tw-content);border-color:#e3e3e0}@media(hover:hover){.hover\:border-\[\#1915014a\]:hover{border-color:#1915014a}.hover\:border-\[\#19140035\]:hover{border-color:#19140035}.hover\:border-black:hover{border-color:var(--color-black)}.hover\:bg-black:hover{background-color:var(--color-black)}.hover\:bg-gray-100:hover{background-color:var(--color-gray-100)}.hover\:text-gray-400:hover{color:var(--color-gray-400)}.hover\:text-gray-700:hover{color:var(--color-gray-700)}}.focus\:border-blue-300:focus{border-color:var(--color-blue-300)}.focus\:ring:focus{--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.focus\:outline-none:focus{--tw-outline-style:none;outline-style:none}.active\:bg-gray-100:active{background-color:var(--color-gray-100)}.active\:text-gray-500:active{color:var(--color-gray-500)}.active\:text-gray-700:active{color:var(--color-gray-700)}.active\:text-gray-800:active{color:var(--color-gray-800)}@media(min-width:40rem){.sm\:flex{display:flex}.sm\:hidden{display:none}.sm\:flex-1{flex:1}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:justify-start{justify-content:flex-start}.sm\:gap-2{gap:calc(var(--spacing) * 2)}.sm\:px-6{padding-inline:calc(var(--spacing) * 6)}.sm\:pt-0{padding-top:calc(var(--spacing) * 0)}}@media(min-width:64rem){.lg\:mt-10{margin-top:calc(var(--spacing) * 10)}.lg\:mb-0{margin-bottom:calc(var(--spacing) * 0)}.lg\:mb-6{margin-bottom:calc(var(--spacing) * 6)}.lg\:-ml-px{margin-left:-1px}.lg\:ml-0{margin-left:calc(var(--spacing) * 0)}.lg\:block{display:block}.lg\:aspect-auto{aspect-ratio:auto}.lg\:w-\[438px\]{width:438px}.lg\:max-w-4xl{max-width:var(--container-4xl)}.lg\:grow{flex-grow:1}.lg\:flex-row{flex-direction:row}.lg\:justify-center{justify-content:center}.lg\:rounded-t-none{border-top-left-radius:0;border-top-right-radius:0}.lg\:rounded-tl-lg{border-top-left-radius:var(--radius-lg)}.lg\:rounded-r-lg{border-top-right-radius:var(--radius-lg);border-bottom-right-radius:var(--radius-lg)}.lg\:rounded-br-none{border-bottom-right-radius:0}.lg\:p-8{padding:calc(var(--spacing) * 8)}.lg\:p-20{padding:calc(var(--spacing) * 20)}.lg\:px-8{padding-inline:calc(var(--spacing) * 8)}.lg\:pb-10{padding-bottom:calc(var(--spacing) * 10)}}.rtl\:flex-row-reverse:where(:dir(rtl),[dir=rtl],[dir=rtl] *){flex-direction:row-reverse}@media(prefers-color-scheme:dark){.dark\:border-\[\#3E3E3A\]{border-color:#3e3e3a}.dark\:border-\[\#eeeeec\]{border-color:#eeeeec}.dark\:border-gray-600{border-color:var(--color-gray-600)}.dark\:bg-\[\#0a0a0a\]{background-color:#0a0a0a}.dark\:bg-\[\#1D0002\]{background-color:#1d0002}.dark\:bg-\[\#3E3E3A\]{background-color:#3e3e3a}.dark\:bg-\[\#161615\]{background-color:#161615}.dark\:bg-\[\#eeeeec\]{background-color:#eeeeec}.dark\:bg-gray-700{background-color:var(--color-gray-700)}.dark\:bg-gray-800{background-color:var(--color-gray-800)}.dark\:bg-gray-900{background-color:var(--color-gray-900)}.dark\:text-\[\#1C1C1A\]{color:#1c1c1a}.dark\:text-\[\#4B0600\]{color:#4b0600}.dark\:text-\[\#391800\]{color:#391800}.dark\:text-\[\#733000\]{color:#733000}.dark\:text-\[\#A1A09A\]{color:#a1a09a}.dark\:text-\[\#EDEDEC\]{color:#ededec}.dark\:text-\[\#F61500\]{color:#f61500}.dark\:text-\[\#FF4433\]{color:#f43}.dark\:text-black{color:var(--color-black)}.dark\:text-gray-200{color:var(--color-gray-200)}.dark\:text-gray-300{color:var(--color-gray-300)}.dark\:text-gray-400{color:var(--color-gray-400)}.dark\:text-gray-600{color:var(--color-gray-600)}.dark\:mix-blend-hard-light{mix-blend-mode:hard-light}.dark\:mix-blend-normal{mix-blend-mode:normal}.dark\:shadow-\[inset_0px_0px_0px_1px_\#fffaed2d\]{--tw-shadow:inset 0px 0px 0px 1px var(--tw-shadow-color,#fffaed2d);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.dark\:\[--stroke-color\:\#FF750F\]{--stroke-color:#ff750f}.dark\:before\:border-\[\#3E3E3A\]:before{content:var(--tw-content);border-color:#3e3e3a}@media(hover:hover){.dark\:hover\:border-\[\#3E3E3A\]:hover{border-color:#3e3e3a}.dark\:hover\:border-\[\#62605b\]:hover{border-color:#62605b}.dark\:hover\:border-white:hover{border-color:var(--color-white)}.dark\:hover\:bg-gray-900:hover{background-color:var(--color-gray-900)}.dark\:hover\:bg-white:hover{background-color:var(--color-white)}.dark\:hover\:text-gray-200:hover{color:var(--color-gray-200)}.dark\:hover\:text-gray-300:hover{color:var(--color-gray-300)}}.dark\:focus\:border-blue-700:focus{border-color:var(--color-blue-700)}.dark\:focus\:border-blue-800:focus{border-color:var(--color-blue-800)}.dark\:active\:bg-gray-700:active{background-color:var(--color-gray-700)}.dark\:active\:text-gray-300:active{color:var(--color-gray-300)}}@starting-style{.starting\:opacity-0{opacity:0}}@media(prefers-reduced-motion:no-preference){@starting-style{.motion-safe\:starting\:-translate-x-\[26px\]{--tw-translate-x: -26px ;translate:var(--tw-translate-x) var(--tw-translate-y)}}@starting-style{.motion-safe\:starting\:-translate-x-\[51px\]{--tw-translate-x: -51px ;translate:var(--tw-translate-x) var(--tw-translate-y)}}@starting-style{.motion-safe\:starting\:-translate-x-\[78px\]{--tw-translate-x: -78px ;translate:var(--tw-translate-x) var(--tw-translate-y)}}@starting-style{.motion-safe\:starting\:-translate-x-\[102px\]{--tw-translate-x: -102px ;translate:var(--tw-translate-x) var(--tw-translate-y)}}@starting-style{.motion-safe\:starting\:translate-y-6{--tw-translate-y:calc(var(--spacing) * 6);translate:var(--tw-translate-x) var(--tw-translate-y)}}}}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}@keyframes spin{to{transform:rotate(360deg)}}@keyframes ping{75%,to{opacity:0;transform:scale(2)}}@keyframes pulse{50%{opacity:.5}}@keyframes bounce{0%,to{animation-timing-function:cubic-bezier(.8,0,1,1);transform:translateY(-25%)}50%{animation-timing-function:cubic-bezier(0,0,.2,1);transform:none}}
-            </style>
-        @endif
-    </head>
-    <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
-        <header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
-            @if (Route::has('login'))
-                <nav class="flex items-center justify-end gap-4">
-                    @auth
-                        <a
-                            href="{{ url('/dashboard') }}"
-                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal"
-                        >
-                            Dashboard
-                        </a>
-                    @else
-                        <a
-                            href="{{ route('login') }}"
-                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
-                        >
-                            Log in
-                        </a>
+            /* --- Kigen Neutral & Surface Colors --- */
+            --color-black: #121212;          /* paint-black */
+            --color-white: #ffffff;          /* paint-white */
+            --color-grey: #636363;           /* paint-grey */
+            --color-grey-light: #f4f4f5;
 
-                        @if (Route::has('register'))
-                            <a
-                                href="{{ route('register') }}"
-                                class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal">
-                                Register
-                            </a>
-                        @endif
-                    @endauth
+            /* --- Aliases & Backward Compatibility Tokens --- */
+            --primary: var(--color-primary);
+            --primary-dark: var(--color-primary-dark);
+            --primary-soft: var(--color-primary-soft);
+            --primary-tint: var(--color-primary-tint);
+            --primary-border: #dec8fe;
+            --yellow: var(--color-secondary);
+            --yellow-dark: var(--color-secondary-dark);
+            --yellow-soft: var(--color-secondary-tint);
+            --bg-page: #FAF9FE;
+            --bg-card: #FFFFFF;
+            --text-main: var(--color-black);
+            --text-muted: var(--color-grey);
+            --success-bg: #DCFCE7;
+            --success-text: #15803D;
+            --danger-bg: #FEE2E2;
+            --danger-text: #B91C1C;
+            --radius-xl: 28px;
+            --radius-lg: 22px;
+            --radius-md: 16px;
+            --shadow-card: 0 6px 24px rgba(112, 79, 230, 0.06);
+            --shadow-float: 0 18px 40px rgba(112, 79, 230, 0.16);
+
+            /* --- Spacing Scale Tokens (4px base) --- */
+            --spacing-1: 4px;
+            --spacing-2: 8px;
+            --spacing-3: 12px;
+            --spacing-4: 16px;
+            --spacing-5: 20px;
+            --spacing-6: 24px;
+            --spacing-7: 28px;
+            --spacing-8: 32px;
+            --spacing-10: 40px;
+            --spacing-12: 48px;
+            --spacing-16: 64px;
+            --spacing-20: 80px;
+            --spacing-24: 96px;
+
+            /* --- Kigen Misc Base Tokens --- */
+            --kelas-4-dipilih: true;
+            --kelas-5-dipilih: false;
+            --kelas-6-dipilih: false;
+            --kelas-siswa: "Kelas 4 SD";
+            --dunia-siswa: "Dunia 1 · Zona Penjelajah";
+            --materi-awal: "Pecahan dan bilangan";
+            --pemulihan-formulir-terlihat: true;
+            --pemulihan-konfirmasi-terlihat: false;
+        }
+
+        /* Tema Dinamis dari Toko Reward */
+        body.theme-ocean {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --primary-soft: #DBEAFE;
+            --primary-tint: #EFF6FF;
+            --primary-border: #BFDBFE;
+            --bg-page: #F8FAFC;
+        }
+        body.theme-berry {
+            --primary: #DB2777;
+            --primary-dark: #BE185D;
+            --primary-soft: #FCE7F3;
+            --primary-tint: #FDF2F8;
+            --primary-border: #FBCFE8;
+            --bg-page: #FFF9FB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .hidden { display: none; }
+
+        .serif-accent {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        /* =====================================================================
+           2. TOP PROTOTYPE ROLE SWITCHER BAR
+           ===================================================================== */
+        .proto-bar {
+            background: #141226;
+            color: #FFFFFF;
+            padding: 8px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .proto-bar-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .proto-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #C4B5FD;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .proto-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--yellow);
+            display: inline-block;
+        }
+        .proto-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .proto-btn {
+            background: rgba(255,255,255,0.08);
+            color: #E5E7EB;
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .proto-btn:hover { background: rgba(255,255,255,0.18); }
+        .proto-btn.active {
+            background: var(--yellow);
+            color: #18181B;
+            border-color: var(--yellow);
+        }
+
+        /* =====================================================================
+           3. SHARED NAVBAR, BUTTONS, CARDS & FORM CONTROLS
+           ===================================================================== */
+        .topbar {
+            background: #FFFFFF;
+            border-bottom: 1px solid #F1EFFB;
+            padding: 14px 20px;
+        }
+        .topbar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .mv-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 19px;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .mv-logo-grid {
+            width: 26px;
+            height: 26px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3px;
+        }
+        .mv-logo-grid span {
+            border-radius: 4px;
+            background: var(--primary);
+        }
+        .mv-logo-grid span:nth-child(2) {
+            background: var(--yellow);
+        }
+
+        .nav-pills {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .nav-pill {
+            background: transparent;
+            border: 1px solid #E5E7EB;
+            color: var(--text-muted);
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .nav-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .nav-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .grade-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--primary-tint);
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+        .profile-pill-btn {
+            background: #FFFFFF;
+            border: 1.5px solid var(--primary-border);
+            color: var(--primary);
+            padding: 6px 15px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .profile-pill-btn:hover { background: var(--primary-tint); }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+        }
+
+        .mv-card {
+            background: var(--bg-card);
+            border: 1px solid #EFEDFB;
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            border-radius: 999px;
+            padding: 11px 22px;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-yellow {
+            background: var(--yellow);
+            color: #18181B;
+        }
+        .btn-yellow:hover { background: var(--yellow-dark); }
+        .btn-white {
+            background: #FFFFFF;
+            color: var(--primary);
+            border: 1.5px solid var(--primary-border);
+        }
+        .btn-white:hover { background: var(--primary-tint); }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--primary-border);
+        }
+        .btn-outline:hover { background: var(--primary-tint); }
+
+        .arrow-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+        }
+        .arrow-circle-purple {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+        }
+        .badge-purple-soft { background: var(--primary-soft); color: var(--primary); }
+        .badge-yellow { background: var(--yellow); color: #18181B; }
+        .badge-yellow-soft { background: var(--yellow-soft); color: #92400E; }
+        .badge-success { background: var(--success-bg); color: var(--success-text); }
+        .badge-danger { background: var(--danger-bg); color: var(--danger-text); }
+
+        .form-group { margin-bottom: 14px; }
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 11px 16px;
+            border-radius: 16px;
+            border: 1.5px solid var(--primary-border);
+            background: #FFFFFF;
+            font-size: 13.5px;
+            color: var(--text-main);
+            outline: none;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+        .pill-input { border-radius: 999px; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        /* =====================================================================
+           4. STANDALONE AUTH PAGES (LOGIN & REGISTER) + ONBOARDING SCREENS
+           ===================================================================== */
+        .auth-split-layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 32px;
+            align-items: stretch;
+            max-width: 1060px;
+            margin: 24px auto 48px;
+            padding: 0 20px;
+        }
+        .auth-hero-panel {
+            background: var(--primary);
+            border-radius: var(--radius-xl);
+            padding: 32px 28px;
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-float);
+        }
+        .pass-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .pass-toggle-btn {
+            position: absolute;
+            right: 14px;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .demo-role-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .demo-chip {
+            background: var(--primary-tint);
+            border: 1px solid var(--primary-border);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .demo-chip:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .stepper-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+        }
+        .step-item.active { color: var(--primary); }
+        .step-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11.5px;
+            font-weight: 800;
+        }
+        .step-item.active .step-circle {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+        .step-line {
+            width: 48px;
+            height: 2px;
+            background: var(--primary-border);
+        }
+
+        .onboard-layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 36px;
+            align-items: center;
+            max-width: 1020px;
+            margin: 24px auto;
+            padding: 0 20px;
+        }
+        .onboard-purple-panel {
+            background: var(--primary);
+            border-radius: var(--radius-xl);
+            padding: 28px 26px;
+            color: #FFFFFF;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-float);
+        }
+        .grade-option-card {
+            background: #FFFFFF;
+            border: 1.5px solid #EAE6FA;
+            border-radius: 20px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+        .grade-option-card:hover {
+            border-color: var(--primary);
+            background: var(--primary-tint);
+        }
+        .grade-option-card.selected {
+            border: 2px solid var(--primary);
+            background: #F8F6FF;
+        }
+        .radio-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1.5px solid #D1D5DB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #FFFFFF;
+            font-weight: 800;
+        }
+        .grade-option-card.selected .radio-dot {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* =====================================================================
+           5. STUDENT DASHBOARD ("BERANDA" — SCREENSHOT 4)
+           ===================================================================== */
+        .stat-mini-card {
+            background: #FFFFFF;
+            border: 1px solid #EFEDFB;
+            border-radius: 20px;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--shadow-card);
+        }
+        .stat-icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+        .dash-main-grid {
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 22px;
+            align-items: start;
+        }
+        .continue-banner {
+            background: var(--primary);
+            border-radius: var(--radius-xl);
+            padding: 26px 30px;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-float);
+        }
+        .progress-track {
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.24);
+            overflow: hidden;
+        }
+        .progress-track-light {
+            height: 7px;
+            border-radius: 999px;
+            background: #E5E0FA;
+            overflow: hidden;
+        }
+        .progress-fill-yellow {
+            height: 100%;
+            background: var(--yellow);
+            border-radius: 999px;
+        }
+        .progress-fill-purple {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 999px;
+        }
+
+        .topic-card {
+            border-radius: 22px;
+            padding: 20px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 185px;
+        }
+        .topic-card:hover { transform: translateY(-3px); }
+        .topic-lavender { background: #E3D9FF; color: #18181B; }
+        .topic-yellow { background: var(--yellow); color: #18181B; }
+
+        .daily-checks {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 14px 0 8px;
+        }
+        .check-box-btn {
+            height: 34px;
+            border-radius: 10px;
+            border: 1.5px solid var(--primary-border);
+            background: #FFFFFF;
+            color: #FFFFFF;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .check-box-btn.done {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .community-banner {
+            background: var(--primary);
+            border-radius: var(--radius-xl);
+            padding: 28px 34px;
+            color: #FFFFFF;
+            margin-top: 28px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* =====================================================================
+           6. "05 · DUNIA BELAJAR" ("DUNIAKU" — SCREENSHOT 8)
+           ===================================================================== */
+        .dunia-hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 270px;
+            gap: 20px;
+            margin-bottom: 26px;
+        }
+        .dunia-lavender-hero {
+            background: #DFD3FF;
+            border-radius: var(--radius-xl);
+            padding: 28px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .dunia-yellow-box {
+            background: var(--yellow);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .path-3-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .journey-tall-card {
+            border-radius: 26px;
+            padding: 22px;
+            min-height: 290px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* =====================================================================
+           7. LEARNING PATH — PETA PETUALANGAN (SCREENSHOT 3)
+           ===================================================================== */
+        .winding-board {
+            background: #FFFFFF;
+            border: 1px solid #EFEDFB;
+            border-radius: var(--radius-xl);
+            padding: 26px;
+            margin-bottom: 20px;
+        }
+        .winding-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            align-items: stretch;
+        }
+        .mission-node {
+            border-radius: 20px;
+            padding: 16px;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+        .mission-node:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(99, 68, 232, 0.14);
+        }
+        .mission-node.active-node {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--yellow);
+        }
+        .mission-node.soft-node {
+            background: #EAE3FF;
+            color: #18181B;
+        }
+        .mission-node.boss-node {
+            background: var(--yellow);
+            color: #18181B;
+            border-bottom-right-radius: 64px;
+        }
+        .winding-connector {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 24px;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        /* =====================================================================
+           8. UNIT DETAIL — MATERI PEMBELAJARAN (SCREENSHOTS 5 & 6)
+           ===================================================================== */
+        .unit-hero {
+            background: #F2EEFF;
+            border-radius: var(--radius-xl);
+            padding: 28px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .timeline-step {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #F3F0FF;
+        }
+        .timeline-step:last-child { border-bottom: none; }
+        .step-node-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .node-done { background: var(--primary); color: #FFFFFF; }
+        .node-current { background: var(--yellow); color: #18181B; }
+        .node-todo { background: #F3F4F6; color: var(--text-muted); border: 1px solid #E5E7EB; }
+
+        .sub-activity-row {
+            background: #FFFFFF;
+            border: 1px solid var(--primary-border);
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            gap: 10px;
+        }
+
+        /* =====================================================================
+           9. TABLES, MODALS & TOAST
+           ===================================================================== */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .data-table th {
+            text-align: left;
+            padding: 11px 14px;
+            background: var(--primary-tint);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 11.5px;
+        }
+        .data-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #F1EFFB;
+            vertical-align: middle;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 15, 36, 0.56);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+        .modal-box {
+            background: #FFFFFF;
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            width: 100%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.24);
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #18181B;
+            color: #FFFFFF;
+            padding: 12px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+            z-index: 1200;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* =====================================================================
+           10. RESPONSIVE BREAKPOINTS
+           ===================================================================== */
+        @media (max-width: 920px) {
+            .auth-split-layout,
+            .onboard-layout,
+            .dash-main-grid,
+            .dunia-hero-grid,
+            .community-banner {
+                grid-template-columns: 1fr;
+            }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3, .path-3-cards, .winding-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 560px) {
+            .grid-4, .grid-2 { grid-template-columns: 1fr; }
+        }
+    
+        /* Sembunyikan proto-bar default di topbar agar tampilan role benar-benar terisolasi */
+        .proto-bar {
+            display: none !important;
+        }
+
+        /* Floating demo widget di pojok kanan bawah untuk pengujian cepat */
+        #demo-floating-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99999;
+            font-family: var(--font-sans);
+        }
+        .demo-toggle-pill {
+            background: #1E1B4B;
+            color: #FFCE47;
+            border: 1.5px solid #6344E8;
+            border-radius: 999px;
+            padding: 8px 18px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        .demo-toggle-pill:hover {
+            transform: translateY(-2px);
+            background: #2D276A;
+        }
+        .demo-panel-box {
+            display: none;
+            position: absolute;
+            bottom: 46px;
+            right: 0;
+            width: 320px;
+            background: #18181B;
+            color: #FFFFFF;
+            border: 1px solid #3F3F46;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+            font-size: 12px;
+        }
+
+        /* Blur overlay untuk dashboard Orang Tua paket Gratis */
+        .locked-blur-container {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        .locked-blur-content {
+            filter: blur(5px);
+            user-select: none;
+            pointer-events: none;
+            opacity: 0.65;
+        }
+        .locked-blur-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.78);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* Horizontal bar chart untuk Analisis Kelas F08 */
+        .error-bar-wrap {
+            margin-bottom: 14px;
+        }
+        .error-bar-track {
+            background: #F1EFFB;
+            border-radius: 999px;
+            height: 14px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        .error-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+        .error-bar-fill-red {
+            background: linear-gradient(90deg, #F87171, #EF4444);
+        }
+        .error-bar-fill-orange {
+            background: linear-gradient(90deg, #FBBF24, #F59E0B);
+        }
+        .error-bar-fill-green {
+            background: linear-gradient(90deg, #34D399, #10B981);
+        }
+
+        /* Badge & Card Premium */
+        .badge-premium {
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid #FDE68A;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .card-plan {
+            background: #FFFFFF;
+            border: 2px solid #E4E4E7;
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+        }
+        .card-plan.active-plan {
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(99, 68, 232, 0.15);
+        }
+        .plan-feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 12.5px;
+        }
+        .plan-feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+    
+        /* =====================================================================
+           KIGEN TYPOGRAPHY & PAINT UTILITY CLASSES
+           ===================================================================== */
+        .text-heading-heading-1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 112px;
+            font-weight: 600;
+            line-height: 1;
+        }
+        .text-heading-heading-2 {
+            font-family: 'Courgette', cursive;
+            font-size: 112px;
+            font-weight: 400;
+            line-height: 1;
+        }
+        .text-heading-heading-3 {
+            font-family: 'Courgette', cursive;
+            font-size: 72px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        .text-heading-heading-4 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 64px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        .text-heading-heading-5 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 56px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        .text-heading-heading-6 {
+            font-family: 'Courgette', cursive;
+            font-size: 56px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        .text-heading-heading-7 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        .text-heading-heading-8 {
+            font-family: 'Courgette', cursive;
+            font-size: 48px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        .text-body-body-1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .text-body-body-2 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        .text-body-body-3 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1;
+        }
+        .text-body-body-4 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+        .text-body-body-5 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1;
+        }
+        .text-body-body-6 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 24px;
+        }
+
+        .paint-purple-300 { background: #704fe6; color: #ffffff; }
+        .paint-purple-200 { background: #9b84ee; color: #ffffff; }
+        .paint-purple-100 { background: #dec8fe; color: #704fe6; }
+        .paint-yellow-300 { background: #ffb802; color: #121212; }
+        .paint-yellow-200 { background: #ffbe17; color: #121212; }
+        .paint-yellow-100 { background: #ffd25d; color: #121212; }
+        .paint-black { background: #121212; color: #ffffff; }
+        .paint-white { background: #ffffff; color: #121212; }
+        .paint-grey { background: #636363; color: #ffffff; }
+
+    </style>
+</head>
+<body>
+
+
+    <!-- =========================================================================
+         VIEW 1: LANDING PAGE PUBLIK (MATHVERSE E-BISNIS)
+         ========================================================================= -->
+    <section id="view-landing" style="display:block; min-height: 100vh; background: var(--bg-cream);">
+        <!-- Navbar Publik -->
+        <header class="topbar" style="position: sticky; top: 0; z-index: 100;">
+            <div class="topbar-inner">
+                <div class="mv-brand" onclick="switchView('landing'); window.scrollTo(0,0);">
+                    <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                    <span>Mathverse</span>
+                </div>
+
+                <!-- Menu Tengah -->
+                <nav class="nav-pills" style="margin: 0; gap: 8px;">
+                    <button type="button" onclick="switchView('landing'); window.scrollTo(0,0);" class="nav-pill active">
+                        Beranda
+                    </button>
+                    <button type="button" onclick="scrollToElement('sec-tentang')" class="nav-pill">
+                        Tentang Kami
+                    </button>
+                    <button type="button" onclick="scrollToElement('sec-paket')" class="nav-pill">
+                        Paket Belajar
+                    </button>
                 </nav>
-            @endif
-        </header>
-        <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
-            <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
-                <div class="text-[13px] leading-[20px] flex-1 p-6 pb-6 lg:p-20 lg:pb-10 bg-white dark:bg-[#161615] dark:text-[#EDEDEC] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d] rounded-bl-lg rounded-br-lg lg:rounded-tl-lg lg:rounded-br-none">
-                    <h1 class="mb-1 font-medium">Let's get started</h1>
-                    <p class="mb-2 text-[#706f6c] dark:text-[#A1A09A]">With so many options available to you,<br /> we suggest you start with the following:</p>
-                    <ul class="flex flex-col mb-4 lg:mb-6">
-                        <li class="flex items-center gap-4 py-2 relative before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A] before:top-1/2 before:bottom-0 before:left-[0.4rem] before:absolute">
-                            <span class="relative py-1 bg-white dark:bg-[#161615]">
-                                <span class="flex items-center justify-center rounded-full bg-[#FDFDFC] dark:bg-[#161615] shadow-[0px_0px_1px_0px_rgba(0,0,0,0.03),0px_1px_2px_0px_rgba(0,0,0,0.06)] w-3.5 h-3.5 border dark:border-[#3E3E3A] border-[#e3e3e0]">
-                                    <span class="rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A] w-1.5 h-1.5"></span>
-                                </span>
-                            </span>
-                            <span>
-                                Read the
-                                <a href="https://laravel.com/docs" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
-                                    <span>Documentation</span>
-                                    <svg
-                                        width="10"
-                                        height="11"
-                                        viewBox="0 0 10 11"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        class="w-2.5 h-2.5"
-                                    >
-                                        <path
-                                            d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
-                                            stroke="currentColor"
-                                            stroke-linecap="square"
-                                        />
-                                    </svg>
-                                </a>
-                            </span>
-                        </li>
-                        <li class="flex items-center gap-4 py-2 relative before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A] before:bottom-1/2 before:top-0 before:left-[0.4rem] before:absolute">
-                            <span class="relative py-1 bg-white dark:bg-[#161615]">
-                                <span class="flex items-center justify-center rounded-full bg-[#FDFDFC] dark:bg-[#161615] shadow-[0px_0px_1px_0px_rgba(0,0,0,0.03),0px_1px_2px_0px_rgba(0,0,0,0.06)] w-3.5 h-3.5 border dark:border-[#3E3E3A] border-[#e3e3e0]">
-                                    <span class="rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A] w-1.5 h-1.5"></span>
-                                </span>
-                            </span>
-                            <span>
-                                Watch video tutorials at
-                                <a href="https://laracasts.com" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
-                                    <span>Laracasts</span>
-                                    <svg
-                                        width="10"
-                                        height="11"
-                                        viewBox="0 0 10 11"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        class="w-2.5 h-2.5"
-                                    >
-                                        <path
-                                            d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
-                                            stroke="currentColor"
-                                            stroke-linecap="square"
-                                        />
-                                    </svg>
-                                </a>
-                            </span>
-                        </li>
-                    </ul>
-                    <ul class="flex gap-3 text-sm leading-normal">
-                        <li>
-                            <a href="https://cloud.laravel.com" target="_blank" class="inline-block dark:bg-[#eeeeec] dark:border-[#eeeeec] dark:text-[#1C1C1A] dark:hover:bg-white dark:hover:border-white hover:bg-black hover:border-black px-5 py-1.5 bg-[#1b1b18] rounded-sm border border-black text-white text-sm leading-normal">
-                                Deploy now
-                            </a>
-                        </li>
-                    </ul>
 
-                    <p class="mt-6 lg:mt-10 text-[#706f6c] dark:text-[#A1A09A]">
-                        v{{ app()->version() }}
-                        <a href="https://github.com/laravel/framework/blob/13.x/CHANGELOG.md" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1">
-                            <span>View changelog</span>
-                            <svg
-                                width="10"
-                                height="11"
-                                viewBox="0 0 10 11"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                                class="w-2.5 h-2.5"
-                            >
-                                <path
-                                    d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
-                                    stroke="currentColor"
-                                    stroke-linecap="square"
-                                />
-                            </svg>
-                        </a>
+                <!-- Tombol Kanan Atas: Masuk & Daftar -->
+                <div style="display:flex; align-items:center; gap: 10px;">
+                    <button type="button" onclick="switchView('login')" class="btn btn-outline" style="padding: 8px 18px; font-size: 13px;">
+                        Masuk
+                    </button>
+                    <button type="button" onclick="switchView('register')" class="btn btn-yellow" style="padding: 8px 20px; font-size: 13px;">
+                        Daftar ↗
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <main class="container" style="padding: 60px 16px 80px; text-align: center;">
+            <div style="max-width: 820px; margin: 0 auto;">
+                <div style="margin-bottom: 16px;">
+                    <span class="badge-pill badge-yellow" style="font-size: 13px; padding: 6px 18px;">
+                        ✨ Platform Belajar Matematika SD Kelas 4–6
+                    </span>
+                </div>
+
+                <h1 style="font-size: clamp(34px, 5.5vw, 56px); font-weight: 800; line-height: 1.2; color: var(--text-dark); margin-bottom: 20px;">
+                    Belajar Matematika Seperti Bermain Game! 🪐
+                </h1>
+
+                <p style="font-size: 17.5px; color: var(--text-muted); line-height: 1.6; max-width: 660px; margin: 0 auto 36px;">
+                    Petualangan matematika interaktif bergaya Duolingo. Taklukkan level bertingkat, kumpulkan XP &amp; koin, dan ikuti sesi Live Class Zoom mingguan bersama pengajar asyik!
+                </p>
+
+                <div style="display:flex; justify-content:center; gap: 16px; flex-wrap:wrap; margin-bottom: 60px;">
+                    <button type="button" onclick="switchView('register')" class="btn btn-primary" style="padding: 15px 36px; font-size: 16px; font-weight: 800; border-radius: 999px; box-shadow: 0 10px 24px rgba(112,79,230,0.35);">
+                        Mulai Petualangan Sekarang 🚀
+                    </button>
+                    <button type="button" onclick="switchView('login')" class="btn btn-outline" style="padding: 15px 30px; font-size: 15px; font-weight: 800; border-radius: 999px;">
+                        Sudah Punya Akun? Masuk
+                    </button>
+                </div>
+
+                <!-- Banner Ilustrasi Duolingo Planet -->
+                <div style="display:flex; justify-content:center; align-items:center; margin-bottom: 70px;">
+                    <div style="background: linear-gradient(135deg, #704fe6 0%, #a78bfa 100%); border-radius: 28px; padding: 32px 40px; box-shadow: 0 20px 40px rgba(112,79,230,0.22); max-width: 540px; width: 100%;">
+                        <div style="font-size: 64px; margin-bottom: 8px;">🪐 🦉 ⚡</div>
+                        <div style="color: #FFFFFF; font-weight: 800; font-size: 22px;">Zona Petualang Matematika</div>
+                        <div style="color: #EDE9FE; font-size: 13.5px; margin-top: 6px;">Pecahan Senilai · KPK &amp; FPB · Bangun Ruang Kubus &amp; Balok</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: TENTANG KAMI (PENDIRI) -->
+            <section id="sec-tentang" style="padding-top: 40px; margin-bottom: 80px; scroll-margin-top: 80px;">
+                <div style="text-align: center; margin-bottom: 36px;">
+                    <span class="badge-pill badge-purple-soft" style="margin-bottom: 8px;">Kelompok E-Bisnis</span>
+                    <h2 style="font-size: 30px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px;">
+                        Tentang Kami — Tim Pendiri Mathverse
+                    </h2>
+                    <p style="font-size: 14px; color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                        Proyek inovasi teknologi pendidikan (EdTech) yang dikembangkan oleh mahasiswa untuk membantu siswa SD belajar matematika dengan metode menyenangkan.
                     </p>
                 </div>
-                <div class="bg-[#fff2f2] dark:bg-[#1D0002] relative lg:-ml-px -mb-px lg:mb-0 rounded-t-lg lg:rounded-t-none lg:rounded-r-lg aspect-[335/364] lg:aspect-auto w-full lg:w-[438px] shrink-0 overflow-hidden">
-                    {{-- Laravel Logo --}}
-                    <svg class="w-full text-[#F53003] dark:text-[#F61500] transition-all translate-y-0 opacity-100 max-w-none duration-750 starting:opacity-0 motion-safe:starting:translate-y-6" viewBox="0 0 438 104" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.2036 -3H0V102.197H49.5189V86.7187H17.2036V-3Z" fill="currentColor" />
-                        <path d="M110.256 41.6337C108.061 38.1275 104.945 35.3731 100.905 33.3681C96.8667 31.3647 92.8016 30.3618 88.7131 30.3618C83.4247 30.3618 78.5885 31.3389 74.201 33.2923C69.8111 35.2456 66.0474 37.928 62.9059 41.3333C59.7643 44.7401 57.3198 48.6726 55.5754 53.1293C53.8287 57.589 52.9572 62.274 52.9572 67.1813C52.9572 72.1925 53.8287 76.8995 55.5754 81.3069C57.3191 85.7173 59.7636 89.6241 62.9059 93.0293C66.0474 96.4361 69.8119 99.1155 74.201 101.069C78.5885 103.022 83.4247 103.999 88.7131 103.999C92.8016 103.999 96.8667 102.997 100.905 100.994C104.945 98.9911 108.061 96.2359 110.256 92.7282V102.195H126.563V32.1642H110.256V41.6337ZM108.76 75.7472C107.762 78.4531 106.366 80.8078 104.572 82.8112C102.776 84.8161 100.606 86.4183 98.0637 87.6206C95.5202 88.823 92.7004 89.4238 89.6103 89.4238C86.5178 89.4238 83.7252 88.823 81.2324 87.6206C78.7388 86.4183 76.5949 84.8161 74.7998 82.8112C73.004 80.8078 71.6319 78.4531 70.6856 75.7472C69.7356 73.0421 69.2644 70.1868 69.2644 67.1821C69.2644 64.1758 69.7356 61.3205 70.6856 58.6154C71.6319 55.9102 73.004 53.5571 74.7998 51.5522C76.5949 49.5495 78.738 47.9451 81.2324 46.7427C83.7252 45.5404 86.5178 44.9396 89.6103 44.9396C92.7012 44.9396 95.5202 45.5404 98.0637 46.7427C100.606 47.9451 102.776 49.5487 104.572 51.5522C106.367 53.5571 107.762 55.9102 108.76 58.6154C109.756 61.3205 110.256 64.1758 110.256 67.1821C110.256 70.1868 109.756 73.0421 108.76 75.7472Z" fill="currentColor" />
-                        <path d="M242.805 41.6337C240.611 38.1275 237.494 35.3731 233.455 33.3681C229.416 31.3647 225.351 30.3618 221.262 30.3618C215.974 30.3618 211.138 31.3389 206.75 33.2923C202.36 35.2456 198.597 37.928 195.455 41.3333C192.314 44.7401 189.869 48.6726 188.125 53.1293C186.378 57.589 185.507 62.274 185.507 67.1813C185.507 72.1925 186.378 76.8995 188.125 81.3069C189.868 85.7173 192.313 89.6241 195.455 93.0293C198.597 96.4361 202.361 99.1155 206.75 101.069C211.138 103.022 215.974 103.999 221.262 103.999C225.351 103.999 229.416 102.997 233.455 100.994C237.494 98.9911 240.611 96.2359 242.805 92.7282V102.195H259.112V32.1642H242.805V41.6337ZM241.31 75.7472C240.312 78.4531 238.916 80.8078 237.122 82.8112C235.326 84.8161 233.156 86.4183 230.614 87.6206C228.07 88.823 225.251 89.4238 222.16 89.4238C219.068 89.4238 216.275 88.823 213.782 87.6206C211.289 86.4183 209.145 84.8161 207.35 82.8112C205.554 80.8078 204.182 78.4531 203.236 75.7472C202.286 73.0421 201.814 70.1868 201.814 67.1821C201.814 64.1758 202.286 61.3205 203.236 58.6154C204.182 55.9102 205.554 53.5571 207.35 51.5522C209.145 49.5495 211.288 47.9451 213.782 46.7427C216.275 45.5404 219.068 44.9396 222.16 44.9396C225.251 44.9396 228.07 45.5404 230.614 46.7427C233.156 47.9451 235.326 49.5487 237.122 51.5522C238.917 53.5571 240.312 55.9102 241.31 58.6154C242.306 61.3205 242.806 64.1758 242.806 67.1821C242.805 70.1868 242.305 73.0421 241.31 75.7472Z" fill="currentColor" />
-                        <path d="M438 -3H421.694V102.197H438V-3Z" fill="currentColor" />
-                        <path d="M139.43 102.197H155.735V48.2834H183.712V32.1665H139.43V102.197Z" fill="currentColor" />
-                        <path d="M324.49 32.1665L303.995 85.794L283.498 32.1665H266.983L293.748 102.197H314.242L341.006 32.1665H324.49Z" fill="currentColor" />
-                        <path d="M376.571 30.3656C356.603 30.3656 340.797 46.8497 340.797 67.1828C340.797 89.6597 356.094 104 378.661 104C391.29 104 399.354 99.1488 409.206 88.5848L398.189 80.0226C398.183 80.031 389.874 90.9895 377.468 90.9895C363.048 90.9895 356.977 79.3111 356.977 73.269H411.075C413.917 50.1328 398.775 30.3656 376.571 30.3656ZM357.02 61.0967C357.145 59.7487 359.023 43.3761 376.442 43.3761C393.861 43.3761 395.978 59.7464 396.099 61.0967H357.02Z" fill="currentColor" />
-                    </svg>
 
-                    {{-- 13 --}}
-                    <svg class="w-[438px] max-w-none relative -mt-[6.6rem] -ml-8 lg:ml-0 [--stroke-color:#1B1B18] dark:[--stroke-color:#FF750F]" viewBox="0 0 440 392" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g class="mix-blend-darken dark:mix-blend-normal transition-all delay-300 opacity-100 duration-750 starting:opacity-0 text-[#1B1B18] dark:text-black">
-                            <mask id="path-1-mask" maskUnits="userSpaceOnUse" x="-0.328613" y="103" width="338" height="299" fill="black">
-                                <rect fill="white" x="-0.328613" y="103" width="338" height="299"/>
-                                <path d="M234.936 400.8C204.136 400.8 178.936 392.4 159.336 375.6C140.136 358.8 130.536 337 130.536 310.2H200.736C200.736 318.2 203.736 324.8 209.736 330C215.736 335.2 223.736 337.8 233.736 337.8C243.336 337.8 251.136 335 257.136 329.4C263.536 323.8 266.736 316.6 266.736 307.8C266.736 299.8 263.936 293.2 258.336 288C252.736 282.8 245.536 280.2 236.736 280.2H199.536V218.4H236.736C243.536 218.4 249.336 216 254.136 211.2C258.936 206.4 261.336 200.4 261.336 193.2C261.336 184.8 258.736 178.2 253.536 173.4C248.336 168.6 241.736 166.2 233.736 166.2C226.536 166.2 220.336 168.4 215.136 172.8C210.336 177.2 207.936 182.8 207.936 189.6H141.336C141.336 164.8 150.136 144.6 167.736 129C185.336 113 207.936 105 235.536 105C263.136 105 285.536 112.2 302.736 126.6C320.336 141 329.136 160 329.136 183.6C329.136 200.8 324.536 214.8 315.336 225.6C306.136 236 294.336 243.2 279.936 247.2C297.136 252 310.736 260.2 320.736 271.8C331.136 283.4 336.336 298 336.336 315.6C336.336 340.4 326.936 360.8 308.136 376.8C289.336 392.8 264.936 400.8 234.936 400.8Z"/>
-                                <path d="M26.8714 167.6H1.67139V105.2H94.6714V400.2H26.8714V167.6Z"/>
-                            </mask>
-                            <path d="M234.936 400.8C204.136 400.8 178.936 392.4 159.336 375.6C140.136 358.8 130.536 337 130.536 310.2H200.736C200.736 318.2 203.736 324.8 209.736 330C215.736 335.2 223.736 337.8 233.736 337.8C243.336 337.8 251.136 335 257.136 329.4C263.536 323.8 266.736 316.6 266.736 307.8C266.736 299.8 263.936 293.2 258.336 288C252.736 282.8 245.536 280.2 236.736 280.2H199.536V218.4H236.736C243.536 218.4 249.336 216 254.136 211.2C258.936 206.4 261.336 200.4 261.336 193.2C261.336 184.8 258.736 178.2 253.536 173.4C248.336 168.6 241.736 166.2 233.736 166.2C226.536 166.2 220.336 168.4 215.136 172.8C210.336 177.2 207.936 182.8 207.936 189.6H141.336C141.336 164.8 150.136 144.6 167.736 129C185.336 113 207.936 105 235.536 105C263.136 105 285.536 112.2 302.736 126.6C320.336 141 329.136 160 329.136 183.6C329.136 200.8 324.536 214.8 315.336 225.6C306.136 236 294.336 243.2 279.936 247.2C297.136 252 310.736 260.2 320.736 271.8C331.136 283.4 336.336 298 336.336 315.6C336.336 340.4 326.936 360.8 308.136 376.8C289.336 392.8 264.936 400.8 234.936 400.8Z" fill="currentColor"/>
-                            <path d="M26.8714 167.6H1.67139V105.2H94.6714V400.2H26.8714V167.6Z" fill="currentColor"/>
-                            <path d="M234.936 400.8C204.136 400.8 178.936 392.4 159.336 375.6C140.136 358.8 130.536 337 130.536 310.2H200.736C200.736 318.2 203.736 324.8 209.736 330C215.736 335.2 223.736 337.8 233.736 337.8C243.336 337.8 251.136 335 257.136 329.4C263.536 323.8 266.736 316.6 266.736 307.8C266.736 299.8 263.936 293.2 258.336 288C252.736 282.8 245.536 280.2 236.736 280.2H199.536V218.4H236.736C243.536 218.4 249.336 216 254.136 211.2C258.936 206.4 261.336 200.4 261.336 193.2C261.336 184.8 258.736 178.2 253.536 173.4C248.336 168.6 241.736 166.2 233.736 166.2C226.536 166.2 220.336 168.4 215.136 172.8C210.336 177.2 207.936 182.8 207.936 189.6H141.336C141.336 164.8 150.136 144.6 167.736 129C185.336 113 207.936 105 235.536 105C263.136 105 285.536 112.2 302.736 126.6C320.336 141 329.136 160 329.136 183.6C329.136 200.8 324.536 214.8 315.336 225.6C306.136 236 294.336 243.2 279.936 247.2C297.136 252 310.736 260.2 320.736 271.8C331.136 283.4 336.336 298 336.336 315.6C336.336 340.4 326.936 360.8 308.136 376.8C289.336 392.8 264.936 400.8 234.936 400.8Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-1-mask)"/>
-                            <path d="M26.8714 167.6H1.67139V105.2H94.6714V400.2H26.8714V167.6Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-1-mask)"/>
-                        </g>
+                <!-- 4 Kartu Profil Pendiri (.grid-4) -->
+                <div class="grid-4" style="gap: 20px; text-align: center;">
+                    <!-- Pendiri 1 -->
+                    <div class="mv-card" style="padding: 26px 20px; border-radius: 20px; border: 2px solid var(--border-light); transition: all 0.2s;">
+                        <div style="width: 72px; height: 72px; border-radius: 50%; background: #FAF5FF; border: 3px solid var(--primary); display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 14px;">
+                            👩‍🏫
+                        </div>
+                        <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 4px; color: var(--text-dark);">
+                            Mourin Aulia Renata
+                        </h3>
+                        <div style="font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">
+                            NIM: 20240803028
+                        </div>
+                        <span class="badge-pill badge-purple-soft" style="font-size: 10px;">Fasilitator Kelas 4 SD</span>
+                    </div>
 
-                        <g class="transition-all delay-400 opacity-100 duration-750 starting:opacity-0 motion-safe:starting:-translate-x-[26px] text-[#F3BEC7] dark:text-[#4B0600]">
-                            <mask id="path-2-mask" maskUnits="userSpaceOnUse" x="25.3357" y="103" width="338" height="299" fill="black">
-                                <rect fill="white" x="25.3357" y="103" width="338" height="299"/>
-                                <path d="M260.6 400.8C229.8 400.8 204.6 392.4 185 375.6C165.8 358.8 156.2 337 156.2 310.2H226.4C226.4 318.2 229.4 324.8 235.4 330C241.4 335.2 249.4 337.8 259.4 337.8C269 337.8 276.8 335 282.8 329.4C289.2 323.8 292.4 316.6 292.4 307.8C292.4 299.8 289.6 293.2 284 288C278.4 282.8 271.2 280.2 262.4 280.2H225.2V218.4H262.4C269.2 218.4 275 216 279.8 211.2C284.6 206.4 287 200.4 287 193.2C287 184.8 284.4 178.2 279.2 173.4C274 168.6 267.4 166.2 259.4 166.2C252.2 166.2 246 168.4 240.8 172.8C236 177.2 233.6 182.8 233.6 189.6H167C167 164.8 175.8 144.6 193.4 129C211 113 233.6 105 261.2 105C288.8 105 311.2 112.2 328.4 126.6C346 141 354.8 160 354.8 183.6C354.8 200.8 350.2 214.8 341 225.6C331.8 236 320 243.2 305.6 247.2C322.8 252 336.4 260.2 346.4 271.8C356.8 283.4 362 298 362 315.6C362 340.4 352.6 360.8 333.8 376.8C315 392.8 290.6 400.8 260.6 400.8Z"/>
-                                <path d="M52.5357 167.6H27.3357V105.2H120.336V400.2H52.5357V167.6Z"/>
-                            </mask>
-                            <path d="M260.6 400.8C229.8 400.8 204.6 392.4 185 375.6C165.8 358.8 156.2 337 156.2 310.2H226.4C226.4 318.2 229.4 324.8 235.4 330C241.4 335.2 249.4 337.8 259.4 337.8C269 337.8 276.8 335 282.8 329.4C289.2 323.8 292.4 316.6 292.4 307.8C292.4 299.8 289.6 293.2 284 288C278.4 282.8 271.2 280.2 262.4 280.2H225.2V218.4H262.4C269.2 218.4 275 216 279.8 211.2C284.6 206.4 287 200.4 287 193.2C287 184.8 284.4 178.2 279.2 173.4C274 168.6 267.4 166.2 259.4 166.2C252.2 166.2 246 168.4 240.8 172.8C236 177.2 233.6 182.8 233.6 189.6H167C167 164.8 175.8 144.6 193.4 129C211 113 233.6 105 261.2 105C288.8 105 311.2 112.2 328.4 126.6C346 141 354.8 160 354.8 183.6C354.8 200.8 350.2 214.8 341 225.6C331.8 236 320 243.2 305.6 247.2C322.8 252 336.4 260.2 346.4 271.8C356.8 283.4 362 298 362 315.6C362 340.4 352.6 360.8 333.8 376.8C315 392.8 290.6 400.8 260.6 400.8Z" fill="currentColor"/>
-                            <path d="M52.5357 167.6H27.3357V105.2H120.336V400.2H52.5357V167.6Z" fill="currentColor"/>
-                            <path d="M260.6 400.8C229.8 400.8 204.6 392.4 185 375.6C165.8 358.8 156.2 337 156.2 310.2H226.4C226.4 318.2 229.4 324.8 235.4 330C241.4 335.2 249.4 337.8 259.4 337.8C269 337.8 276.8 335 282.8 329.4C289.2 323.8 292.4 316.6 292.4 307.8C292.4 299.8 289.6 293.2 284 288C278.4 282.8 271.2 280.2 262.4 280.2H225.2V218.4H262.4C269.2 218.4 275 216 279.8 211.2C284.6 206.4 287 200.4 287 193.2C287 184.8 284.4 178.2 279.2 173.4C274 168.6 267.4 166.2 259.4 166.2C252.2 166.2 246 168.4 240.8 172.8C236 177.2 233.6 182.8 233.6 189.6H167C167 164.8 175.8 144.6 193.4 129C211 113 233.6 105 261.2 105C288.8 105 311.2 112.2 328.4 126.6C346 141 354.8 160 354.8 183.6C354.8 200.8 350.2 214.8 341 225.6C331.8 236 320 243.2 305.6 247.2C322.8 252 336.4 260.2 346.4 271.8C356.8 283.4 362 298 362 315.6C362 340.4 352.6 360.8 333.8 376.8C315 392.8 290.6 400.8 260.6 400.8Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-2-mask)"/>
-                            <path d="M52.5357 167.6H27.3357V105.2H120.336V400.2H52.5357V167.6Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-2-mask)"/>
-                        </g>
-                        
-                        <g class="mix-blend-color dark:mix-blend-hard-light transition-all delay-400 opacity-100 duration-750 starting:opacity-0 motion-safe:starting:-translate-x-[51px] text-[#F8B803] dark:text-[#391800]">
-                            <mask id="path-3-mask" maskUnits="userSpaceOnUse" x="51" y="103" width="338" height="299" fill="black">
-                                <rect fill="white" x="51" y="103" width="338" height="299"/>
-                                <path d="M286.264 400.8C255.464 400.8 230.264 392.4 210.664 375.6C191.464 358.8 181.864 337 181.864 310.2H252.064C252.064 318.2 255.064 324.8 261.064 330C267.064 335.2 275.064 337.8 285.064 337.8C294.664 337.8 302.464 335 308.464 329.4C314.864 323.8 318.064 316.6 318.064 307.8C318.064 299.8 315.264 293.2 309.664 288C304.064 282.8 296.864 280.2 288.064 280.2H250.864V218.4H288.064C294.864 218.4 300.664 216 305.464 211.2C310.264 206.4 312.664 200.4 312.664 193.2C312.664 184.8 310.064 178.2 304.864 173.4C299.664 168.6 293.064 166.2 285.064 166.2C277.864 166.2 271.664 168.4 266.464 172.8C261.664 177.2 259.264 182.8 259.264 189.6H192.664C192.664 164.8 201.464 144.6 219.064 129C236.664 113 259.264 105 286.864 105C314.464 105 336.864 112.2 354.064 126.6C371.664 141 380.464 160 380.464 183.6C380.464 200.8 375.864 214.8 366.664 225.6C357.464 236 345.664 243.2 331.264 247.2C348.464 252 362.064 260.2 372.064 271.8C382.464 283.4 387.664 298 387.664 315.6C387.664 340.4 378.264 360.8 359.464 376.8C340.664 392.8 316.264 400.8 286.264 400.8Z"/>
-                                <path d="M78.2 167.6H53V105.2H146V400.2H78.2V167.6Z"/>
-                            </mask>
-                            <path d="M286.264 400.8C255.464 400.8 230.264 392.4 210.664 375.6C191.464 358.8 181.864 337 181.864 310.2H252.064C252.064 318.2 255.064 324.8 261.064 330C267.064 335.2 275.064 337.8 285.064 337.8C294.664 337.8 302.464 335 308.464 329.4C314.864 323.8 318.064 316.6 318.064 307.8C318.064 299.8 315.264 293.2 309.664 288C304.064 282.8 296.864 280.2 288.064 280.2H250.864V218.4H288.064C294.864 218.4 300.664 216 305.464 211.2C310.264 206.4 312.664 200.4 312.664 193.2C312.664 184.8 310.064 178.2 304.864 173.4C299.664 168.6 293.064 166.2 285.064 166.2C277.864 166.2 271.664 168.4 266.464 172.8C261.664 177.2 259.264 182.8 259.264 189.6H192.664C192.664 164.8 201.464 144.6 219.064 129C236.664 113 259.264 105 286.864 105C314.464 105 336.864 112.2 354.064 126.6C371.664 141 380.464 160 380.464 183.6C380.464 200.8 375.864 214.8 366.664 225.6C357.464 236 345.664 243.2 331.264 247.2C348.464 252 362.064 260.2 372.064 271.8C382.464 283.4 387.664 298 387.664 315.6C387.664 340.4 378.264 360.8 359.464 376.8C340.664 392.8 316.264 400.8 286.264 400.8Z" fill="currentColor"/>
-                            <path d="M78.2 167.6H53V105.2H146V400.2H78.2V167.6Z" fill="currentColor"/>
-                            <path d="M286.264 400.8C255.464 400.8 230.264 392.4 210.664 375.6C191.464 358.8 181.864 337 181.864 310.2H252.064C252.064 318.2 255.064 324.8 261.064 330C267.064 335.2 275.064 337.8 285.064 337.8C294.664 337.8 302.464 335 308.464 329.4C314.864 323.8 318.064 316.6 318.064 307.8C318.064 299.8 315.264 293.2 309.664 288C304.064 282.8 296.864 280.2 288.064 280.2H250.864V218.4H288.064C294.864 218.4 300.664 216 305.464 211.2C310.264 206.4 312.664 200.4 312.664 193.2C312.664 184.8 310.064 178.2 304.864 173.4C299.664 168.6 293.064 166.2 285.064 166.2C277.864 166.2 271.664 168.4 266.464 172.8C261.664 177.2 259.264 182.8 259.264 189.6H192.664C192.664 164.8 201.464 144.6 219.064 129C236.664 113 259.264 105 286.864 105C314.464 105 336.864 112.2 354.064 126.6C371.664 141 380.464 160 380.464 183.6C380.464 200.8 375.864 214.8 366.664 225.6C357.464 236 345.664 243.2 331.264 247.2C348.464 252 362.064 260.2 372.064 271.8C382.464 283.4 387.664 298 387.664 315.6C387.664 340.4 378.264 360.8 359.464 376.8C340.664 392.8 316.264 400.8 286.264 400.8Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-3-mask)"/>
-                            <path d="M78.2 167.6H53V105.2H146V400.2H78.2V167.6Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-3-mask)"/>
-                        </g>
-                        
-                        <g class="mix-blend-multiply dark:mix-blend-normal transition-all delay-400 opacity-100 duration-750 starting:opacity-0 motion-safe:starting:-translate-x-[78px] text-[#F3BEC7] dark:text-[#733000]">
-                            <mask id="path-4-mask" maskUnits="userSpaceOnUse" x="76.6643" y="103" width="338" height="299" fill="black">
-                                <rect fill="white" x="76.6643" y="103" width="338" height="299"/>
-                                <path d="M311.929 400.8C281.129 400.8 255.929 392.4 236.329 375.6C217.129 358.8 207.529 337 207.529 310.2H277.729C277.729 318.2 280.729 324.8 286.729 330C292.729 335.2 300.729 337.8 310.729 337.8C320.329 337.8 328.129 335 334.129 329.4C340.529 323.8 343.729 316.6 343.729 307.8C343.729 299.8 340.929 293.2 335.329 288C329.729 282.8 322.529 280.2 313.729 280.2H276.529V218.4H313.729C320.529 218.4 326.329 216 331.129 211.2C335.929 206.4 338.329 200.4 338.329 193.2C338.329 184.8 335.729 178.2 330.529 173.4C325.329 168.6 318.729 166.2 310.729 166.2C303.529 166.2 297.329 168.4 292.129 172.8C287.329 177.2 284.929 182.8 284.929 189.6H218.329C218.329 164.8 227.129 144.6 244.729 129C262.329 113 284.929 105 312.529 105C340.129 105 362.529 112.2 379.729 126.6C397.329 141 406.129 160 406.129 183.6C406.129 200.8 401.529 214.8 392.329 225.6C383.129 236 371.329 243.2 356.929 247.2C374.129 252 387.729 260.2 397.729 271.8C408.129 283.4 413.329 298 413.329 315.6C413.329 340.4 403.929 360.8 385.129 376.8C366.329 392.8 341.929 400.8 311.929 400.8Z"/>
-                                <path d="M103.864 167.6H78.6643V105.2H171.664V400.2H103.864V167.6Z"/>
-                            </mask>
-                            <path d="M311.929 400.8C281.129 400.8 255.929 392.4 236.329 375.6C217.129 358.8 207.529 337 207.529 310.2H277.729C277.729 318.2 280.729 324.8 286.729 330C292.729 335.2 300.729 337.8 310.729 337.8C320.329 337.8 328.129 335 334.129 329.4C340.529 323.8 343.729 316.6 343.729 307.8C343.729 299.8 340.929 293.2 335.329 288C329.729 282.8 322.529 280.2 313.729 280.2H276.529V218.4H313.729C320.529 218.4 326.329 216 331.129 211.2C335.929 206.4 338.329 200.4 338.329 193.2C338.329 184.8 335.729 178.2 330.529 173.4C325.329 168.6 318.729 166.2 310.729 166.2C303.529 166.2 297.329 168.4 292.129 172.8C287.329 177.2 284.929 182.8 284.929 189.6H218.329C218.329 164.8 227.129 144.6 244.729 129C262.329 113 284.929 105 312.529 105C340.129 105 362.529 112.2 379.729 126.6C397.329 141 406.129 160 406.129 183.6C406.129 200.8 401.529 214.8 392.329 225.6C383.129 236 371.329 243.2 356.929 247.2C374.129 252 387.729 260.2 397.729 271.8C408.129 283.4 413.329 298 413.329 315.6C413.329 340.4 403.929 360.8 385.129 376.8C366.329 392.8 341.929 400.8 311.929 400.8Z" fill="currentColor"/>
-                            <path d="M103.864 167.6H78.6643V105.2H171.664V400.2H103.864V167.6Z" fill="currentColor"/>
-                            <path d="M311.929 400.8C281.129 400.8 255.929 392.4 236.329 375.6C217.129 358.8 207.529 337 207.529 310.2H277.729C277.729 318.2 280.729 324.8 286.729 330C292.729 335.2 300.729 337.8 310.729 337.8C320.329 337.8 328.129 335 334.129 329.4C340.529 323.8 343.729 316.6 343.729 307.8C343.729 299.8 340.929 293.2 335.329 288C329.729 282.8 322.529 280.2 313.729 280.2H276.529V218.4H313.729C320.529 218.4 326.329 216 331.129 211.2C335.929 206.4 338.329 200.4 338.329 193.2C338.329 184.8 335.729 178.2 330.529 173.4C325.329 168.6 318.729 166.2 310.729 166.2C303.529 166.2 297.329 168.4 292.129 172.8C287.329 177.2 284.929 182.8 284.929 189.6H218.329C218.329 164.8 227.129 144.6 244.729 129C262.329 113 284.929 105 312.529 105C340.129 105 362.529 112.2 379.729 126.6C397.329 141 406.129 160 406.129 183.6C406.129 200.8 401.529 214.8 392.329 225.6C383.129 236 371.329 243.2 356.929 247.2C374.129 252 387.729 260.2 397.729 271.8C408.129 283.4 413.329 298 413.329 315.6C413.329 340.4 403.929 360.8 385.129 376.8C366.329 392.8 341.929 400.8 311.929 400.8Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-4-mask)"/>
-                            <path d="M103.864 167.6H78.6643V105.2H171.664V400.2H103.864V167.6Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-4-mask)"/>
-                        </g>
-                        
-                        <g class="mix-blend-hard-light transition-all delay-400 opacity-100 duration-750 starting:opacity-0 motion-safe:starting:-translate-x-[102px] text-[#F3BEC7] dark:text-[#4B0600]">
-                            <mask id="path-5-mask" maskUnits="userSpaceOnUse" x="102.329" y="103" width="338" height="299" fill="black">
-                                <rect fill="white" x="102.329" y="103" width="338" height="299"/>
-                                <path d="M337.593 400.8C306.793 400.8 281.593 392.4 261.993 375.6C242.793 358.8 233.193 337 233.193 310.2H303.393C303.393 318.2 306.393 324.8 312.393 330C318.393 335.2 326.393 337.8 336.393 337.8C345.993 337.8 353.793 335 359.793 329.4C366.193 323.8 369.393 316.6 369.393 307.8C369.393 299.8 366.593 293.2 360.993 288C355.393 282.8 348.193 280.2 339.393 280.2H302.193V218.4H339.393C346.193 218.4 351.993 216 356.793 211.2C361.593 206.4 363.993 200.4 363.993 193.2C363.993 184.8 361.393 178.2 356.193 173.4C350.993 168.6 344.393 166.2 336.393 166.2C329.193 166.2 322.993 168.4 317.793 172.8C312.993 177.2 310.593 182.8 310.593 189.6H243.993C243.993 164.8 252.793 144.6 270.393 129C287.993 113 310.593 105 338.193 105C365.793 105 388.193 112.2 405.393 126.6C422.993 141 431.793 160 431.793 183.6C431.793 200.8 427.193 214.8 417.993 225.6C408.793 236 396.993 243.2 382.593 247.2C399.793 252 413.393 260.2 423.393 271.8C433.793 283.4 438.993 298 438.993 315.6C438.993 340.4 429.593 360.8 410.793 376.8C391.993 392.8 367.593 400.8 337.593 400.8Z"/>
-                                <path d="M129.529 167.6H104.329V105.2H197.329V400.2H129.529V167.6Z"/>
-                            </mask>
-                            <path d="M337.593 400.8C306.793 400.8 281.593 392.4 261.993 375.6C242.793 358.8 233.193 337 233.193 310.2H303.393C303.393 318.2 306.393 324.8 312.393 330C318.393 335.2 326.393 337.8 336.393 337.8C345.993 337.8 353.793 335 359.793 329.4C366.193 323.8 369.393 316.6 369.393 307.8C369.393 299.8 366.593 293.2 360.993 288C355.393 282.8 348.193 280.2 339.393 280.2H302.193V218.4H339.393C346.193 218.4 351.993 216 356.793 211.2C361.593 206.4 363.993 200.4 363.993 193.2C363.993 184.8 361.393 178.2 356.193 173.4C350.993 168.6 344.393 166.2 336.393 166.2C329.193 166.2 322.993 168.4 317.793 172.8C312.993 177.2 310.593 182.8 310.593 189.6H243.993C243.993 164.8 252.793 144.6 270.393 129C287.993 113 310.593 105 338.193 105C365.793 105 388.193 112.2 405.393 126.6C422.993 141 431.793 160 431.793 183.6C431.793 200.8 427.193 214.8 417.993 225.6C408.793 236 396.993 243.2 382.593 247.2C399.793 252 413.393 260.2 423.393 271.8C433.793 283.4 438.993 298 438.993 315.6C438.993 340.4 429.593 360.8 410.793 376.8C391.993 392.8 367.593 400.8 337.593 400.8Z" fill="currentColor"/>
-                            <path d="M129.529 167.6H104.329V105.2H197.329V400.2H129.529V167.6Z" fill="currentColor"/>
-                            <path d="M337.593 400.8C306.793 400.8 281.593 392.4 261.993 375.6C242.793 358.8 233.193 337 233.193 310.2H303.393C303.393 318.2 306.393 324.8 312.393 330C318.393 335.2 326.393 337.8 336.393 337.8C345.993 337.8 353.793 335 359.793 329.4C366.193 323.8 369.393 316.6 369.393 307.8C369.393 299.8 366.593 293.2 360.993 288C355.393 282.8 348.193 280.2 339.393 280.2H302.193V218.4H339.393C346.193 218.4 351.993 216 356.793 211.2C361.593 206.4 363.993 200.4 363.993 193.2C363.993 184.8 361.393 178.2 356.193 173.4C350.993 168.6 344.393 166.2 336.393 166.2C329.193 166.2 322.993 168.4 317.793 172.8C312.993 177.2 310.593 182.8 310.593 189.6H243.993C243.993 164.8 252.793 144.6 270.393 129C287.993 113 310.593 105 338.193 105C365.793 105 388.193 112.2 405.393 126.6C422.993 141 431.793 160 431.793 183.6C431.793 200.8 427.193 214.8 417.993 225.6C408.793 236 396.993 243.2 382.593 247.2C399.793 252 413.393 260.2 423.393 271.8C433.793 283.4 438.993 298 438.993 315.6C438.993 340.4 429.593 360.8 410.793 376.8C391.993 392.8 367.593 400.8 337.593 400.8Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-5-mask)"/>
-                            <path d="M129.529 167.6H104.329V105.2H197.329V400.2H129.529V167.6Z" stroke="var(--stroke-color)" stroke-width="2.4" mask="url(#path-5-mask)"/>
-                        </g>
-                    </svg>
-                    <div class="absolute inset-0 rounded-t-lg lg:rounded-t-none lg:rounded-r-lg shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d]"></div>
+                    <!-- Pendiri 2 -->
+                    <div class="mv-card" style="padding: 26px 20px; border-radius: 20px; border: 2px solid var(--border-light); transition: all 0.2s;">
+                        <div style="width: 72px; height: 72px; border-radius: 50%; background: #FFFDF5; border: 3px solid var(--yellow); display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 14px;">
+                            👩‍🔬
+                        </div>
+                        <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 4px; color: var(--text-dark);">
+                            Farhana Wahidiyah
+                        </h3>
+                        <div style="font-size: 12px; font-weight: 700; color: #B45309; margin-bottom: 6px;">
+                            NIM: 20240803091
+                        </div>
+                        <span class="badge-pill badge-yellow" style="font-size: 10px;">Fasilitator Kelas 5 SD</span>
+                    </div>
+
+                    <!-- Pendiri 3 -->
+                    <div class="mv-card" style="padding: 26px 20px; border-radius: 20px; border: 2px solid var(--border-light); transition: all 0.2s;">
+                        <div style="width: 72px; height: 72px; border-radius: 50%; background: #FAF5FF; border: 3px solid var(--primary); display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 14px;">
+                            👨‍💻
+                        </div>
+                        <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 4px; color: var(--text-dark);">
+                            Rifalsya Dwi Putra S
+                        </h3>
+                        <div style="font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">
+                            NIM: 20240803101
+                        </div>
+                        <span class="badge-pill badge-purple-soft" style="font-size: 10px;">Fasilitator Kelas 6 SD</span>
+                    </div>
+
+                    <!-- Pendiri 4 -->
+                    <div class="mv-card" style="padding: 26px 20px; border-radius: 20px; border: 2px solid var(--border-light); transition: all 0.2s;">
+                        <div style="width: 72px; height: 72px; border-radius: 50%; background: #ECFDF5; border: 3px solid #10B981; display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 14px;">
+                            👩‍💼
+                        </div>
+                        <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 4px; color: var(--text-dark);">
+                            Novia Dyah Safitri
+                        </h3>
+                        <div style="font-size: 12px; font-weight: 700; color: #065F46; margin-bottom: 6px;">
+                            NIM: 20250803059
+                        </div>
+                        <span class="badge-pill badge-success" style="font-size: 10px;">Community &amp; Lead Support</span>
+                    </div>
                 </div>
-            </main>
+            </section>
+
+            <!-- SECTION: PAKET BELAJAR (FREE VS PREMIUM) -->
+            <section id="sec-paket" style="padding-top: 40px; margin-bottom: 60px; scroll-margin-top: 80px;">
+                <div style="text-align: center; margin-bottom: 36px;">
+                    <span class="badge-pill badge-yellow" style="margin-bottom: 8px;">Pilihan Langganan</span>
+                    <h2 style="font-size: 30px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px;">
+                        Paket Belajar Sesuai Kebutuhan
+                    </h2>
+                    <p style="font-size: 14px; color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                        Mulai secara gratis atau tingkatkan ke Premium untuk sesi Live Class Zoom interaktif dan video pembelajaran eksklusif.
+                    </p>
+                </div>
+
+                <!-- 2 Kartu (.grid-2) -->
+                <div class="grid-2" style="gap: 24px; max-width: 780px; margin: 0 auto; text-align: left;">
+                    <!-- Kartu Free -->
+                    <div class="mv-card" style="padding: 32px; border: 2px solid var(--border-light); border-radius: 24px; display:flex; flex-direction:column; justify-content:space-between;">
+                        <div>
+                            <span class="badge-pill badge-yellow" style="font-size:11px; margin-bottom:8px;">Paket Pemula</span>
+                            <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 4px;">Paket Free</h3>
+                            <div style="font-size: 28px; font-weight: 800; color: var(--text-dark); margin-bottom: 16px;">
+                                Rp 0 <span style="font-size: 13px; font-weight: 600; color: var(--text-muted);">/ selamanya</span>
+                            </div>
+                            <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 20px;">
+                                Akses dasar materi ringkasan untuk belajar matematika mandiri di rumah.
+                            </p>
+
+                            <ul style="list-style: none; padding: 0; margin: 0 0 24px 0; font-size: 13px; display:flex; flex-direction:column; gap: 10px;">
+                                <li style="display:flex; align-items:center; gap: 8px;">
+                                    <span style="color: #10B981; font-weight: 800;">✓</span> Materi Ringkasan &amp; PPT Belajar
+                                </li>
+                                <li style="display:flex; align-items:center; gap: 8px;">
+                                    <span style="color: #10B981; font-weight: 800;">✓</span> Kuis Latihan Terbatas
+                                </li>
+                                <li style="display:flex; align-items:center; gap: 8px; color: var(--text-muted);">
+                                    <span style="color: #94A3B8;">✕</span> Live Class Zoom Mingguan
+                                </li>
+                                <li style="display:flex; align-items:center; gap: 8px; color: var(--text-muted);">
+                                    <span style="color: #94A3B8;">✕</span> Video YouTube Pembahasan Eksklusif
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button type="button" onclick="selectPlanAndRegister('free')" class="btn btn-outline" style="width: 100%; padding: 12px; font-weight: 800; border-radius: 14px;">
+                            Mulai Belajar Free ↗
+                        </button>
+                    </div>
+
+                    <!-- Kartu Premium -->
+                    <div class="mv-card" style="padding: 32px; border: 2.5px solid var(--primary); background: #FAF5FF; border-radius: 24px; display:flex; flex-direction:column; justify-content:space-between; box-shadow: 0 12px 30px rgba(112,79,230,0.18);">
+                        <div>
+                            <span class="badge-pill badge-purple-soft" style="font-size:11px; margin-bottom:8px;">Rekomendasi Terbaik ⭐</span>
+                            <h3 style="font-size: 22px; font-weight: 800; color: var(--primary); margin-bottom: 4px;">Paket Premium</h3>
+                            <div style="font-size: 28px; font-weight: 800; color: var(--primary); margin-bottom: 16px;">
+                                Rp 50.000 <span style="font-size: 13px; font-weight: 600; color: var(--text-muted);">/ bulan</span>
+                            </div>
+                            <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 20px;">
+                                Pengalaman belajar terbaik dengan bimbingan langsung pengajar dan rekaman materi.
+                            </p>
+
+                            <ul style="list-style: none; padding: 0; margin: 0 0 24px 0; font-size: 13px; display:flex; flex-direction:column; gap: 10px;">
+                                <li style="display:flex; align-items:center; gap: 8px;">
+                                    <span style="color: var(--primary); font-weight: 800;">✓</span> <strong>Video YouTube Eksklusif Pembahasan</strong>
+                                </li>
+                                <li style="display:flex; align-items:center; gap: 8px;">
+                                    <span style="color: var(--primary); font-weight: 800;">✓</span> <strong>Live Class Zoom Mingguan</strong> Bersama Fasilitator
+                                </li>
+                                <li style="display:flex; align-items:center; gap: 8px;">
+                                    <span style="color: var(--primary); font-weight: 800;">✓</span> <strong>Kuis &amp; Latihan Soal Tanpa Batas</strong>
+                                </li>
+                                <li style="display:flex; align-items:center; gap: 8px;">
+                                    <span style="color: var(--primary); font-weight: 800;">✓</span> Laporan Bulanan Terperinci ke Email Orang Tua
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button type="button" onclick="selectPlanAndRegister('premium')" class="btn btn-primary" style="width: 100%; padding: 12px; font-weight: 800; border-radius: 14px;">
+                            Berlangganan Sekarang 🚀
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer Publik -->
+        <footer style="border-top: 1px solid var(--border-light); background: #FFFFFF; padding: 28px 16px; text-align: center;">
+            <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 14px; font-size: 12px; color: var(--text-muted);">
+                <div>
+                    © 2026 <strong>Mathverse EdTech</strong>. Tugas Mata Kuliah E-Bisnis.
+                </div>
+                <div style="display:flex; gap: 16px; align-items:center;">
+                    <a href="javascript:void(0)" onclick="switchView('guru-login')" style="color: var(--text-muted); text-decoration: none; font-size: 12px; font-weight: 600;">
+                        👩‍🏫 Login Fasilitator
+                    </a>
+                    <span>·</span>
+                    <a href="javascript:void(0)" onclick="switchView('admin-login')" style="color: var(--text-muted); text-decoration: none; font-size: 12px; font-weight: 600;">
+                        🔒 Admin Login →
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </section>
+
+
+
+    <!-- =========================================================================
+         VIEW 1A: 01 · MASUK — MATHVERSE (SCREENSHOT 1)
+         ========================================================================= -->
+    <section id="view-login" class="hidden" style="display:none; min-height: 100vh; background: var(--bg-cream);">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="mv-brand" onclick="switchView('landing')">
+                    <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                    <span>Mathverse</span>
+                </div>
+                <div style="font-size: 13px; color: var(--text-muted); font-weight: 600;">
+                    Belajar seru untuk kelas 4–6 SD
+                </div>
+            </div>
+        </header>
+
+        <div class="auth-split-layout">
+            <!-- Kolom Kiri: Panel Ungu Mathverse dengan Ilustrasi Planet Saturnus Tersenyum -->
+            <div class="auth-hero-panel">
+                <div>
+                    <span class="badge-pill badge-yellow">Untuk petualang kelas 4–6 SD</span>
+                </div>
+
+                <div style="text-align:center; padding: 20px 0;">
+                    <svg width="210" height="190" viewBox="0 0 210 190" fill="none">
+                        <circle cx="105" cy="95" r="74" fill="#7C62F2"/>
+                        <circle cx="34" cy="42" r="13" fill="#FFCE47"/>
+                        <circle cx="176" cy="144" r="9" fill="#FFCE47"/>
+                        <path d="M168 50V62M162 56H174" stroke="#FFCE47" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M30 138L38 146M38 138L30 146" stroke="#DDD6FE" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Planet Kuning -->
+                        <circle cx="105" cy="95" r="50" fill="#FFCE47"/>
+                        <circle cx="84" cy="74" r="10" fill="#F5B800"/>
+                        <circle cx="132" cy="112" r="7" fill="#F5B800"/>
+                        <!-- Cincin Saturnus -->
+                        <path d="M40 105C36 124 68 134 112 122C156 110 178 88 172 72" stroke="#DDD6FE" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Wajah Tersenyum -->
+                        <ellipse cx="94" cy="90" rx="3.5" ry="5" fill="#18181B"/>
+                        <ellipse cx="116" cy="90" rx="3.5" ry="5" fill="#18181B"/>
+                        <path d="M97 102C100 109 110 109 113 102" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h2 style="font-size: 26px; font-weight: 800; line-height: 1.25; margin-bottom: 8px;">
+                        Matematika jadi <span class="serif-accent" style="color: var(--yellow);">petualangan seru.</span>
+                    </h2>
+                    <p style="font-size: 13px; color: #EDE9FE;">Belajar, bermain, dan tumbuh percaya diri.</p>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Kartu Form Login -->
+            <div class="mv-card" style="padding: 36px 32px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                    <h1 style="font-size: 28px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px;">
+                        Selamat Datang Kembali!
+                    </h1>
+                    <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 24px;">
+                        Yuk, lanjutkan petualangan belajarmu di Mathverse.
+                    </p>
+
+                    <form id="form-login-public" onsubmit="handleLoginSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="text" id="login-identifier" class="form-input pill-input" value="sinta.dewi@gmail.com" placeholder="Masukkan email kamu" required>
+                        </div>
+
+                        <div class="form-group">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <label class="form-label">Kata Sandi</label>
+                                <button type="button" onclick="openForgotModal()" style="background:none; border:none; color:var(--primary); font-size:12px; font-weight:700; cursor:pointer; margin-bottom:6px;">Lupa kata sandi?</button>
+                            </div>
+                            <div class="pass-wrap">
+                                <input type="password" id="login-password" class="form-input pill-input" value="mathverse123" placeholder="Masukkan kata sandi" style="padding-right: 84px;" required>
+                                <button type="button" id="btn-toggle-login-pass" onclick="togglePassVisibility('login-password', 'btn-toggle-login-pass')" class="pass-toggle-btn">Tampilkan</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 999px; margin-top: 10px;">
+                            Masuk
+                            <span class="arrow-circle">↗</span>
+                        </button>
+                    </form>
+
+                    <div style="display:flex; align-items:center; gap: 12px; margin: 20px 0;">
+                        <div style="flex:1; height:1px; background:var(--border-light);"></div>
+                        <span style="font-size: 12px; color: var(--text-muted);">atau</span>
+                        <div style="flex:1; height:1px; background:var(--border-light);"></div>
+                    </div>
+
+                    <!-- Tombol Masuk dengan Google -->
+                    <button type="button" onclick="handleGoogleRegisterMock()" class="btn btn-outline" style="width: 100%; padding: 11px; font-size: 13px; font-weight: 700; display:flex; align-items:center; justify-content:center; gap: 10px; border-radius: 999px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+                        <span>Masuk dengan Google</span>
+                    </button>
+                </div>
+
+                <div style="margin-top: 26px; text-align: center; border-top: 1px solid var(--border-light); padding-top: 14px; font-size: 13px;">
+                    <span style="color: var(--text-muted);">Belum punya akun? </span>
+                    <a href="javascript:void(0)" onclick="switchView('register')" style="color: var(--primary); font-weight: 700; text-decoration: none;">
+                        Daftar sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================================================================
+         VIEW 1B: 02 · DAFTAR — MATHVERSE (SCREENSHOT 2)
+         ========================================================================= -->
+    <section id="view-register" class="hidden" style="display:none; min-height: 100vh; background: var(--bg-cream);">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="mv-brand" onclick="switchView('landing')">
+                    <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                    <span>Mathverse</span>
+                </div>
+                <div style="font-size: 13px; color: var(--text-muted); font-weight: 600;">
+                    Belajar seru untuk kelas 4–6 SD
+                </div>
+            </div>
+        </header>
+
+        <div class="auth-split-layout">
+            <!-- Kolom Kiri: Panel Ungu Mathverse dengan Ilustrasi Planet Saturnus Tersenyum -->
+            <div class="auth-hero-panel">
+                <div>
+                    <span class="badge-pill badge-yellow">Untuk petualang kelas 4–6 SD</span>
+                </div>
+
+                <div style="text-align:center; padding: 20px 0;">
+                    <svg width="210" height="190" viewBox="0 0 210 190" fill="none">
+                        <circle cx="105" cy="95" r="74" fill="#7C62F2"/>
+                        <circle cx="34" cy="42" r="13" fill="#FFCE47"/>
+                        <circle cx="176" cy="144" r="9" fill="#FFCE47"/>
+                        <path d="M168 50V62M162 56H174" stroke="#FFCE47" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M30 138L38 146M38 138L30 146" stroke="#DDD6FE" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Planet Kuning -->
+                        <circle cx="105" cy="95" r="50" fill="#FFCE47"/>
+                        <circle cx="84" cy="74" r="10" fill="#F5B800"/>
+                        <circle cx="132" cy="112" r="7" fill="#F5B800"/>
+                        <!-- Cincin Saturnus -->
+                        <path d="M40 105C36 124 68 134 112 122C156 110 178 88 172 72" stroke="#DDD6FE" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Wajah Tersenyum -->
+                        <ellipse cx="94" cy="90" rx="3.5" ry="5" fill="#18181B"/>
+                        <ellipse cx="116" cy="90" rx="3.5" ry="5" fill="#18181B"/>
+                        <path d="M97 102C100 109 110 109 113 102" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h2 style="font-size: 26px; font-weight: 800; line-height: 1.25; margin-bottom: 8px;">
+                        Matematika jadi <span class="serif-accent" style="color: var(--yellow);">petualangan seru.</span>
+                    </h2>
+                    <p style="font-size: 13px; color: #EDE9FE;">Belajar, bermain, dan tumbuh percaya diri.</p>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Form Pendaftaran -->
+            <div class="mv-card" style="padding: 36px 32px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                    <h1 style="font-size: 28px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px;">
+                        Buat Akun Mathverse!
+                    </h1>
+                    <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 22px;">
+                        Mulai petualangan matematika seru bersama Mathverse.
+                    </p>
+
+                    <form id="form-registration" onsubmit="handleRegisterSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" id="reg-child-name" class="form-input pill-input" placeholder="Masukkan nama lengkap" value="Alya Putri" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="reg-parent-email" class="form-input pill-input" placeholder="Masukkan email kamu" value="sinta.dewi@gmail.com" required>
+                            <span style="font-size: 11px; color: var(--primary); display:block; margin-top: 3px;">
+                                ✉️ Email orang tua digunakan untuk pengiriman laporan nilai bulanan.
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Kata Sandi</label>
+                            <div class="pass-wrap">
+                                <input type="password" id="reg-password" class="form-input pill-input" placeholder="Buat kata sandi" value="mathverse123" required>
+                                <button type="button" id="btn-toggle-reg-pass" onclick="togglePassVisibility('reg-password', 'btn-toggle-reg-pass')" class="pass-toggle-btn">Tampilkan</button>
+                            </div>
+                            <span style="font-size: 11px; color: var(--text-muted); display:block; margin-top: 3px;">Gunakan minimal 8 karakter.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Konfirmasi Kata Sandi</label>
+                            <div class="pass-wrap">
+                                <input type="password" id="reg-password-confirm" class="form-input pill-input" placeholder="Masukkan kembali kata sandi" value="mathverse123" required>
+                                <button type="button" id="btn-toggle-reg-pass2" onclick="togglePassVisibility('reg-password-confirm', 'btn-toggle-reg-pass2')" class="pass-toggle-btn">Tampilkan</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 999px; margin-top: 8px;">
+                            Daftar
+                            <span class="arrow-circle">↗</span>
+                        </button>
+                    </form>
+
+                    <div style="font-size: 11.5px; color: var(--text-muted); text-align: center; margin-top: 14px; line-height: 1.4;">
+                        Dengan mendaftar, kamu menyetujui Syarat Layanan dan Kebijakan Privasi Mathverse.
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; text-align: center; border-top: 1px solid var(--border-light); padding-top: 14px; font-size: 13px;">
+                    <span style="color: var(--text-muted);">Sudah punya akun? </span>
+                    <a href="javascript:void(0)" onclick="switchView('login')" style="color: var(--primary); font-weight: 700; text-decoration: none;">
+                        Masuk di sini
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================================================================
+         VIEW 2A: 03 · PILIH KELAS — MATHVERSE (SCREENSHOT 3)
+         ========================================================================= -->
+    <section id="view-onboard-1" class="hidden" style="display:none; min-height: 100vh; background: var(--bg-cream);">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="mv-brand" onclick="switchView('landing')">
+                    <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                    <span>Mathverse</span>
+                </div>
+                <div class="stepper-wrap">
+                    <div class="step-item active"><span class="step-circle">1</span> Pilih kelas</div>
+                    <div class="step-line"></div>
+                    <div class="step-item"><span class="step-circle">2</span> Siap belajar</div>
+                </div>
+                <div style="font-size: 12.5px; color: var(--text-muted); font-weight: 600;">
+                    Hanya satu pertanyaan
+                </div>
+            </div>
+        </header>
+
+        <div class="onboard-layout">
+            <!-- Panel Ungu Kiri: Ilustrasi Planet Saturnus -->
+            <div class="onboard-purple-panel">
+                <div>
+                    <span class="badge-pill badge-yellow">Pilih duniamu</span>
+                </div>
+
+                <div style="text-align:center; padding: 20px 0;">
+                    <svg width="210" height="190" viewBox="0 0 210 190" fill="none">
+                        <circle cx="105" cy="95" r="74" fill="#7C62F2"/>
+                        <circle cx="34" cy="42" r="13" fill="#FFCE47"/>
+                        <circle cx="176" cy="144" r="9" fill="#FFCE47"/>
+                        <path d="M168 50V62M162 56H174" stroke="#FFCE47" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M30 138L38 146M38 138L30 146" stroke="#DDD6FE" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Planet Kuning -->
+                        <circle cx="105" cy="95" r="50" fill="#FFCE47"/>
+                        <circle cx="84" cy="74" r="10" fill="#F5B800"/>
+                        <circle cx="132" cy="112" r="7" fill="#F5B800"/>
+                        <!-- Cincin Saturnus -->
+                        <path d="M40 105C36 124 68 134 112 122C156 110 178 88 172 72" stroke="#DDD6FE" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Wajah Tersenyum -->
+                        <ellipse cx="94" cy="90" rx="3.5" ry="5" fill="#18181B"/>
+                        <ellipse cx="116" cy="90" rx="3.5" ry="5" fill="#18181B"/>
+                        <path d="M97 102C100 109 110 109 113 102" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 6px;">
+                        Dunia baru,<br>semangat baru!
+                    </h3>
+                    <p class="serif-accent" style="color: var(--yellow); font-size: 16px;">Ayo, jelajahi bersama!</p>
+                </div>
+            </div>
+
+            <!-- Panel Kanan: 3 Pilihan Kartu Kelas -->
+            <div>
+                <h1 style="font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; color: var(--text-dark);">
+                    Halo, petualang!<br>Kamu kelas berapa?
+                </h1>
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">
+                    Pilih kelasmu, lalu temukan dunia matematika yang pas untukmu.
+                </p>
+
+                <!-- Kartu Kelas 4 SD -->
+                <div onclick="selectOnboardGrade('Kelas 4 SD')" id="gcard-4" class="grade-option-card">
+                    <div style="display:flex; align-items:center; gap: 16px;">
+                        <div style="width:46px; height:46px; border-radius:50%; background:var(--yellow-soft); display:flex; align-items:center; justify-content:center; font-size:22px;">🧭</div>
+                        <div>
+                            <div style="font-size: 16px; font-weight: 800; color:var(--text-dark);">Kelas 4 SD</div>
+                            <div style="font-size: 12.5px; color: var(--text-muted);">Dunia 1 · Zona Penjelajah</div>
+                        </div>
+                    </div>
+                    <div class="radio-dot" id="radio-dot-4"></div>
+                </div>
+
+                <!-- Kartu Kelas 5 SD (Default Selected) -->
+                <div onclick="selectOnboardGrade('Kelas 5 SD')" id="gcard-5" class="grade-option-card selected">
+                    <div style="display:flex; align-items:center; gap: 16px;">
+                        <div style="width:46px; height:46px; border-radius:50%; background:var(--primary-soft); display:flex; align-items:center; justify-content:center; font-size:22px;">🚩</div>
+                        <div>
+                            <div style="font-size: 16px; font-weight: 800; color:var(--text-dark);">Kelas 5 SD</div>
+                            <div style="font-size: 12.5px; color: var(--text-muted);">Dunia 2 · Zona Petualang</div>
+                        </div>
+                    </div>
+                    <div class="radio-dot" id="radio-dot-5">✓</div>
+                </div>
+
+                <!-- Kartu Kelas 6 SD -->
+                <div onclick="selectOnboardGrade('Kelas 6 SD')" id="gcard-6" class="grade-option-card">
+                    <div style="display:flex; align-items:center; gap: 16px;">
+                        <div style="width:46px; height:46px; border-radius:50%; background:var(--yellow-soft); display:flex; align-items:center; justify-content:center; font-size:22px;">👑</div>
+                        <div>
+                            <div style="font-size: 16px; font-weight: 800; color:var(--text-dark);">Kelas 6 SD</div>
+                            <div style="font-size: 12.5px; color: var(--text-muted);">Dunia 3 · Zona Master</div>
+                        </div>
+                    </div>
+                    <div class="radio-dot" id="radio-dot-6"></div>
+                </div>
+
+                <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 18px;">
+                    Kelas menentukan dunia dan materi awalmu. Bisa diubah nanti.
+                </p>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 28px;">
+                    <button type="button" onclick="switchView('register')" style="background:none; border:none; color:var(--primary); font-weight:700; font-size:13.5px; cursor:pointer;">
+                        Kembali
+                    </button>
+                    <button type="button" onclick="goOnboardStep2()" class="btn btn-primary" style="padding: 12px 28px; font-weight:800; border-radius: 999px;">
+                        Lanjutkan
+                        <span class="arrow-circle">↗</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================================================================
+         VIEW 2B: 04 · SIAP BELAJAR — MATHVERSE (SCREENSHOT 4)
+         ========================================================================= -->
+    <section id="view-onboard-2" class="hidden" style="display:none; min-height: 100vh; background: var(--bg-cream);">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="mv-brand" onclick="switchView('landing')">
+                    <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                    <span>Mathverse</span>
+                </div>
+                <div class="stepper-wrap">
+                    <div class="step-item active"><span class="step-circle">✓</span> Pilih kelas</div>
+                    <div class="step-line" style="background: var(--primary);"></div>
+                    <div class="step-item active"><span class="step-circle">✓</span> Siap belajar</div>
+                </div>
+                <div style="font-size: 12.5px; color: var(--text-muted); font-weight: 600;">
+                    Semua sudah siap
+                </div>
+            </div>
+        </header>
+
+        <div class="onboard-layout">
+            <!-- Panel Ungu Kiri: Maskot Kalender "15" Tersenyum -->
+            <div class="onboard-purple-panel">
+                <div>
+                    <span class="badge-pill badge-yellow">Siap melangkah!</span>
+                </div>
+
+                <div style="text-align:center; padding: 20px 0;">
+                    <svg width="210" height="190" viewBox="0 0 210 190" fill="none">
+                        <circle cx="105" cy="95" r="74" fill="#7C62F2"/>
+                        <circle cx="38" cy="44" r="12" fill="#FFCE47"/>
+                        <circle cx="174" cy="142" r="9" fill="#FFCE47"/>
+                        <path d="M166 52V64M160 58H172" stroke="#FFCE47" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M32 134L40 142M40 134L32 142" stroke="#DDD6FE" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Tangan Kalender -->
+                        <path d="M56 96C42 96 42 126 60 126" stroke="#FFCE47" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M154 96C168 96 168 126 150 126" stroke="#FFCE47" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Badan Kalender -->
+                        <rect x="58" y="48" width="94" height="98" rx="18" fill="#FFFFFF"/>
+                        <path d="M58 66C58 56 66 48 76 48H134C144 48 152 56 152 66V74H58V66Z" fill="#FFCE47"/>
+                        <rect x="78" y="40" width="8" height="16" rx="4" fill="#DDD6FE"/>
+                        <rect x="124" y="40" width="8" height="16" rx="4" fill="#DDD6FE"/>
+                        <text x="105" y="109" text-anchor="middle" fill="#6344E8" font-size="30" font-weight="800">15</text>
+                        <circle cx="88" cy="122" r="3" fill="#18181B"/>
+                        <circle cx="122" cy="122" r="3" fill="#18181B"/>
+                        <path d="M98 124C101 130 109 130 112 124" stroke="#6344E8" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 6px;">
+                        Satu langkah kecil,<br>kemajuan besar.
+                    </h3>
+                    <p class="serif-accent" style="color: var(--yellow); font-size: 16px;">Kamu pasti bisa!</p>
+                </div>
+            </div>
+
+            <!-- Panel Kanan: Konfirmasi & 3 Langkah Kecil -->
+            <div>
+                <h1 style="font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; color: var(--text-dark);">
+                    Duniamu<br>sudah siap!
+                </h1>
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 22px;">
+                    Misi yang pas dengan kelasmu sudah menanti. Yuk, mulai!
+                </p>
+
+                <!-- Ringkasan Kelas & Zona Terpilih -->
+                <div class="mv-card" style="display:flex; align-items:center; gap: 16px; border: 1.5px solid var(--primary-border); margin-bottom: 24px;">
+                    <div style="width:52px; height:52px; border-radius:50%; background:var(--yellow-soft); display:flex; align-items:center; justify-content:center; font-size:24px;" id="ob2-icon">🚩</div>
+                    <div>
+                        <div id="ob2-grade-title" style="font-size: 20px; font-weight: 800; color:var(--text-dark);">Kelas 5 SD</div>
+                        <div id="ob2-world-title" style="font-size: 13.5px; color: var(--primary); font-weight: 700;">Dunia 2 · Zona Petualang</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Pecahan dan bilangan</div>
+                    </div>
+                </div>
+
+                <!-- Petualangan Seru dalam Tiga Langkah Kecil -->
+                <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 14px; color:var(--text-dark);">
+                    Petualangan seru dalam tiga langkah kecil
+                </h3>
+
+                <div class="grid-3" style="gap: 12px; margin-bottom: 22px;">
+                    <div class="mv-card" style="padding: 16px; text-align: left; background:#FAF5FF; border:1px solid #E9D5FF; border-radius:16px;">
+                        <span class="badge-pill" style="background:#EDE9FE; color:var(--primary); font-size:11px; margin-bottom:8px;">1</span>
+                        <h4 style="font-size: 13.5px; font-weight: 800; margin-bottom: 4px;">Pelajari cerita</h4>
+                        <p style="font-size: 11.5px; color: var(--text-muted); margin: 0; line-height: 1.4;">Pahami konsep lewat gambar dan cerita sehari-hari.</p>
+                    </div>
+
+                    <div class="mv-card" style="padding: 16px; text-align: left; background:#FAF5FF; border:1px solid #E9D5FF; border-radius:16px;">
+                        <span class="badge-pill" style="background:#EDE9FE; color:var(--primary); font-size:11px; margin-bottom:8px;">2</span>
+                        <h4 style="font-size: 13.5px; font-weight: 800; margin-bottom: 4px;">Coba tantangan</h4>
+                        <p style="font-size: 11.5px; color: var(--text-muted); margin: 0; line-height: 1.4;">Latihan kecil untuk menumbuhkan rasa percaya diri.</p>
+                    </div>
+
+                    <div class="mv-card" style="padding: 16px; text-align: left; background:#FAF5FF; border:1px solid #E9D5FF; border-radius:16px;">
+                        <span class="badge-pill" style="background:#EDE9FE; color:var(--primary); font-size:11px; margin-bottom:8px;">3</span>
+                        <h4 style="font-size: 13.5px; font-weight: 800; margin-bottom: 4px;">Rayakan progres</h4>
+                        <p style="font-size: 11.5px; color: var(--text-muted); margin: 0; line-height: 1.4;">Setiap langkah berarti. Belajar sesuai ritmemu.</p>
+                    </div>
+                </div>
+
+                <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 22px;">
+                    Tidak perlu terburu-buru. Kita belajar selangkah demi selangkah.
+                </p>
+
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <button type="button" onclick="switchView('onboard-1')" style="background:none; border:none; color:var(--primary); font-weight:700; font-size:13.5px; cursor:pointer;">
+                        Ubah kelas
+                    </button>
+                    <button type="button" onclick="finishOnboardingAndGoStudent()" class="btn btn-primary" style="padding: 12px 30px; font-weight:800; border-radius: 999px;">
+                        Mulai petualangan
+                        <span class="arrow-circle">↗</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- =========================================================================
+         VIEW 3: DASHBOARD SISWA (05 · DUNIA BELAJAR — PERSIS SCREENSHOT 5)
+         ========================================================================= -->
+    <section id="view-student" class="hidden" style="display:none; min-height: 100vh; background: var(--bg-cream);">
+        <!-- Topbar Siswa: Brand, Menu Tengah & Gamifikasi Kanan Atas -->
+        <header class="topbar" style="position: sticky; top: 0; z-index: 100;">
+            <div class="topbar-inner">
+                <div class="mv-brand" onclick="switchView('student')">
+                    <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                    <span>Mathverse</span>
+                </div>
+
+                <!-- Menu Tengah Siswa -->
+                <nav class="nav-pills" style="margin: 0; gap: 8px;">
+                    <button type="button" onclick="switchView('student')" class="nav-pill">
+                        Beranda
+                    </button>
+                    <button type="button" onclick="switchView('student')" class="nav-pill active">
+                        Duniaku
+                    </button>
+                    <button type="button" onclick="switchView('profile')" class="nav-pill">
+                        Pencapaian
+                    </button>
+                </nav>
+
+                <!-- Header Gamifikasi Kanan Atas (Duolingo Style: Kelas, Api, XP, Koin, Profil) -->
+                <div style="display:flex; align-items:center; gap: 10px; flex-wrap:wrap;">
+                    <!-- Bendera Kelas -->
+                    <div class="badge-pill" style="background:#EEF2FF; border:1px solid #C7D2FE; color:#3730A3; font-weight:800; font-size:12px; display:flex; align-items:center; gap:6px;">
+                        <span id="student-header-grade">Kelas 5 SD</span>
+                    </div>
+
+                    <!-- Api Streak -->
+                    <div class="badge-pill" style="background:#FFFBEB; border:1px solid #FDE68A; color:#B45309; font-weight:800; font-size:12.5px; display:flex; align-items:center; gap:5px;" title="Streak Belajar Beruntun">
+                        <span style="font-size:14px;">🔥</span>
+                        <span id="student-header-streak">5</span>
+                    </div>
+
+                    <!-- XP -->
+                    <div class="badge-pill" style="background:#F5F3FF; border:1px solid #DDD6FE; color:var(--primary); font-weight:800; font-size:12.5px; display:flex; align-items:center; gap:5px;" title="Total XP Pengalaman">
+                        <span style="font-size:14px;">⚡</span>
+                        <span id="student-header-xp">1500 XP</span>
+                    </div>
+
+                    <!-- Koin -->
+                    <div class="badge-pill" style="background:#FEFCE8; border:1px solid #FEF08A; color:#A16207; font-weight:800; font-size:12.5px; display:flex; align-items:center; gap:5px;" title="Koin Hadiah Kuis">
+                        <span style="font-size:14px;">🪙</span>
+                        <span id="student-header-coins">140</span>
+                    </div>
+
+                    <!-- Avatar Profil (Klik untuk membuka Halaman Profil) -->
+                    <div onclick="switchView('profile')" id="student-topbar-avatar" style="width: 38px; height: 38px; border-radius: 50%; background: var(--primary); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; border: 2px solid #FFCE47; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" title="Buka Profil Saya">
+                        🦉
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="container" style="padding-top: 24px; padding-bottom: 80px;">
+
+            <!-- =========================================================================
+                 BAGIAN DEPAN: PERINGATAN SESI LIVE CLASS ZOOM (SEPERTI PERINGATAN)
+                 ========================================================================= -->
+            <div id="student-live-alert-banner" style="background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); color: #FFFFFF; border-radius: 20px; padding: 18px 24px; margin-bottom: 24px; box-shadow: 0 10px 25px rgba(30,27,75,0.22); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; border-left: 6px solid #FFCE47;">
+                <div style="display:flex; align-items:center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: #EF4444; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 14px rgba(239,68,68,0.45);">
+                        📹
+                    </div>
+                    <div>
+                        <div style="display:flex; align-items:center; gap: 8px; margin-bottom: 3px; flex-wrap:wrap;">
+                            <span class="badge-pill badge-yellow" style="font-size: 10px; font-weight:800;">🔔 Peringatan Sesi Live Class</span>
+                            <span style="font-size: 11.5px; color: #FDE68A;">Sabtu, 6 Desember 2026 · Pkl 09:00 - 10:15 WIB</span>
+                            <span id="student-plan-badge-tag" class="badge-pill badge-purple-soft" style="font-size: 10px;">Paket Free</span>
+                        </div>
+                        <h2 style="font-size: 16.5px; font-weight: 800; margin: 0 0 2px 0; color: #FFFFFF;">
+                            Live Class Zoom: Kupas Tuntas Soal Cerita KPK &amp; FPB
+                        </h2>
+                        <div style="font-size: 12px; color: #C7D2FE;">
+                            Bersama Fasilitator <strong style="color: #FFCE47;">Kak Farhana Wahidiyah</strong> · Bimbingan langsung tatap muka secara interaktif.
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap: 10px; align-items:center;">
+                    <button type="button" onclick="handleStudentZoomClick()" class="btn btn-yellow" style="padding: 10px 24px; font-size: 13px; font-weight: 800; border-radius: 999px; box-shadow: 0 4px 14px rgba(255,206,71,0.35);">
+                        Gabung Sesi Live Zoom ↗
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- =========================================================================
+                 HERO GRID DUNIA BELAJAR (SCREENSHOT 5)
+                 ========================================================================= -->
+            <div class="dunia-hero-grid" style="margin-bottom: 28px;">
+                <!-- Kotak Kiri: Lavender Hero Banner -->
+                <div class="dunia-lavender-hero">
+                    <div>
+                        <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 6px; color: var(--text-dark);">
+                            Siap menjelajah hari ini?
+                        </h1>
+                        <div id="dunia-sub-world" style="font-size: 13.5px; font-weight: 800; color: var(--primary); margin-bottom: 12px;">
+                            Dunia 2 · Zona Petualang
+                        </div>
+                        <p style="font-size: 13px; color: #4B5563; margin: 0;">
+                            Mulai dari satu misi kecil. Kamu pasti bisa!
+                        </p>
+                    </div>
+
+                    <!-- Maskot Planet Tersenyum (SVG Asli) -->
+                    <svg width="110" height="110" viewBox="0 0 110 110" fill="none">
+                        <circle cx="55" cy="55" r="44" fill="#9D85F6"/>
+                        <circle cx="55" cy="55" r="30" fill="#FFCE47"/>
+                        <path d="M18 62C16 74 36 80 62 72C88 64 98 50 94 40" stroke="#EDE9FE" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle cx="48" cy="51" r="2.5" fill="#18181B"/>
+                        <circle cx="62" cy="51" r="2.5" fill="#18181B"/>
+                        <path d="M51 59C53 63 57 63 59 59" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Kotak Kanan: Yellow Box Langkah Pertamamu -->
+                <div class="dunia-yellow-box">
+                    <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">Langkah pertamamu</div>
+                    <div style="font-size: 34px; font-weight: 800; line-height: 1.1; margin-bottom: 8px;">15 menit</div>
+                    <p style="font-size: 12px; color: #374151; margin: 0;">Cukup satu misi kecil hari ini.</p>
+                </div>
+            </div>
+
+
+            <!-- =========================================================================
+                 MAIN LAYOUT: JALUR BELAJARMU (PER MATERI) & SIDEBAR KANAN
+                 ========================================================================= -->
+            <div class="dash-main-grid">
+
+                <!-- KOLOM KIRI: JALUR BELAJARMU BERDASARKAN MATERI (DUOLINGO PER-MATERI PATH) -->
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 4px; color: var(--text-dark);">
+                                Jalur belajarmu 🗺️
+                            </h2>
+                            <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
+                                Materi saat ini: <strong style="color:var(--primary);" id="active-materi-name">Materi 2 · KPK &amp; FPB Soal Cerita</strong>
+                            </p>
+                        </div>
+
+                        <!-- Selector Pilihan Materi / Level Duolingo -->
+                        <div class="nav-pills" style="margin: 0; gap: 6px;">
+                            <button type="button" onclick="selectActiveMaterial(1)" id="mat-tab-btn-1" class="nav-pill">
+                                1. Pecahan ✓
+                            </button>
+                            <button type="button" onclick="selectActiveMaterial(2)" id="mat-tab-btn-2" class="nav-pill active">
+                                2. KPK &amp; FPB ⭐
+                            </button>
+                            <button type="button" onclick="selectActiveMaterial(3)" id="mat-tab-btn-3" class="nav-pill">
+                                3. Bangun Ruang 🔒
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <!-- =========================================================================
+                         KONTEN JALUR DUOLINGO PER-MATERI:
+                         Di dalam setiap Materi ada 4 Bagian Lengkap:
+                         1. 📖 Materi Konsep & Cerita
+                         2. ▶️ Video Pembelajaran Eksklusif Fasilitator
+                         3. 💡 Latihan Tantangan
+                         4. 🎮 Kuis Harian Evaluasi
+                         ========================================================================= -->
+
+                    <!-- 3 KARTU UTAMA MATERI (PERSIS SCREENSHOT 5) -->
+                    <div class="path-3-cards" style="margin-bottom: 24px;">
+
+                        <!-- KARTU 1: MISI PERTAMAMU (BACA CERITA & KONSEP MATERI) -->
+                        <div class="journey-tall-card" style="background: #DFD3FF;">
+                            <div>
+                                <div style="width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,0.75); display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom: 44px;">
+                                    📖
+                                </div>
+                                <h3 style="font-size: 21px; font-weight: 800; line-height: 1.2;">
+                                    Misi<br><span class="serif-accent">Pertamamu</span>
+                                </h3>
+                                <p style="font-size: 12px; color: #374151; margin-top: 8px;" id="card-materi-desc">
+                                    Belajar lewat gambar dan cerita. 15 menit.
+                                </p>
+                            </div>
+                            <button type="button" onclick="openReadingModal()" class="btn btn-primary" style="width:100%; margin-top: 16px;">
+                                Mulai misi
+                                <span class="arrow-circle">↗</span>
+                            </button>
+                        </div>
+
+                        <!-- KARTU 2: LATIHAN SERU (TANTANGAN LATIHAN MANDIRI) -->
+                        <div class="journey-tall-card" style="background: var(--primary); color: #FFFFFF;">
+                            <div>
+                                <div style="width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom: 44px;">
+                                    💡
+                                </div>
+                                <h3 style="font-size: 21px; font-weight: 800; line-height: 1.2;">
+                                    Latihan<br><span class="serif-accent">Seru</span>
+                                </h3>
+                                <p style="font-size: 12px; color: #EDE9FE; margin-top: 8px;">
+                                    Latihan kecil untuk melatih percaya diri.
+                                </p>
+                            </div>
+                            <button type="button" onclick="openExerciseModal()" class="btn btn-white" style="width:100%; margin-top: 16px;">
+                                Coba latihan
+                                <span class="arrow-circle arrow-circle-purple">↗</span>
+                            </button>
+                        </div>
+
+                        <!-- KARTU 3: KUIS HARIAN (UJI PEMAHAMAN DAPAT XP & KOIN) -->
+                        <div class="journey-tall-card" style="background: var(--yellow);">
+                            <div>
+                                <div style="width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,0.65); display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom: 44px;">
+                                    🎮
+                                </div>
+                                <h3 style="font-size: 21px; font-weight: 800; line-height: 1.2;">
+                                    Kuis<br><span class="serif-accent">Harian</span>
+                                </h3>
+                                <p style="font-size: 12px; color: #374151; margin-top: 8px;">
+                                    Uji pemahamanmu dengan kuis yang seru.
+                                </p>
+                            </div>
+                            <button type="button" onclick="openQuizModal(state.currentMaterialId)" class="btn btn-outline" style="width:100%; margin-top: 16px; background:#FFFFFF; border-color:#FFFFFF;">
+                                Coba kuis
+                                <span class="arrow-circle">↗</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <!-- =========================================================================
+                         KARTU VIDEO PEMBELAJARAN EKSKLUSIF (BAGIAN DARI ALUR MATERI)
+                         ========================================================================= -->
+                    <div class="mv-card" style="padding: 22px 26px; border: 2px solid var(--primary-border); background: #FAF5FF; margin-bottom: 24px; border-radius: 20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                            <div style="display:flex; align-items:center; gap: 16px;">
+                                <div style="width: 50px; height: 50px; border-radius: 50%; background: #EF4444; color: #FFFFFF; display:flex; align-items:center; justify-content:center; font-size: 22px; box-shadow: 0 4px 12px rgba(239,68,68,0.35);">
+                                    ▶️
+                                </div>
+                                <div>
+                                    <span class="badge-pill badge-yellow" style="font-size:10px; margin-bottom:3px;">Video Eksklusif Premium</span>
+                                    <h3 style="font-size: 16px; font-weight: 800; margin: 0; color: var(--text-dark);" id="materi-video-card-title">
+                                        Video Pembahasan: Trik Cepat Soal Cerita KPK &amp; FPB
+                                    </h3>
+                                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                                        Dipandu oleh: <strong style="color:var(--primary);" id="materi-video-host-name">Kak Farhana Wahidiyah</strong> · Durasi: 12 Menit
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <button type="button" onclick="handleStudentVideoClick()" class="btn btn-primary" style="padding: 10px 22px; font-size: 13px; font-weight: 800; border-radius: 999px;">
+                                    Tonton Video Pembahasan ▶️
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- =========================================================================
+                         TIMELINE STEPPER DETAIL MATERI (PERSIS SCREENSHOT 6 DARI PROTOTYPE ASLI)
+                         ========================================================================= -->
+                    <div class="mv-card" style="padding: 24px; border-radius: 20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
+                            <h3 style="font-size: 18px; font-weight: 800;" id="timeline-materi-title">Materi 2: KPK &amp; FPB</h3>
+                            <span class="badge-pill badge-purple-soft" style="font-size: 11px;">4 Tahap Pembelajaran</span>
+                        </div>
+                        <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 20px;">
+                            Ikuti setiap tahap materi secara bertahap, dari cerita konsep, video, latihan hingga kuis evaluasi.
+                        </p>
+
+                        <!-- Tahap 1: Baca Konsep -->
+                        <div class="timeline-step" style="display:flex; align-items:center; gap: 14px; padding: 12px 14px; border-radius: 12px; margin-bottom: 8px; background: #F8FAFC;">
+                            <div class="step-node-badge node-done" style="width: 32px; height: 32px; border-radius: 50%; background: #10B981; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px;">✓</div>
+                            <div style="flex:1;">
+                                <div style="font-size: 14px; font-weight: 800;">1. Mengenal Konsep &amp; Cerita Matematika</div>
+                                <div style="font-size: 11.5px; color: #10B981; font-weight: 700;">Konsep Dasar Selesai Dibaca</div>
+                            </div>
+                            <button type="button" onclick="openReadingModal()" class="btn btn-outline" style="padding: 5px 14px; font-size: 11.5px;">Baca Ulang</button>
+                        </div>
+
+                        <!-- Tahap 2: Video Penjelasan -->
+                        <div class="timeline-step" style="display:flex; align-items:center; gap: 14px; padding: 12px 14px; border-radius: 12px; margin-bottom: 8px; background: #F8FAFC;">
+                            <div class="step-node-badge node-done" style="width: 32px; height: 32px; border-radius: 50%; background: #6366F1; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px;">▶</div>
+                            <div style="flex:1;">
+                                <div style="font-size: 14px; font-weight: 800;">2. Tonton Video Pembahasan Fasilitator</div>
+                                <div style="font-size: 11.5px; color: var(--primary); font-weight: 700;">Video Siap Diputar</div>
+                            </div>
+                            <button type="button" onclick="handleStudentVideoClick()" class="btn btn-outline" style="padding: 5px 14px; font-size: 11.5px;">Putar Video</button>
+                        </div>
+
+                        <!-- Tahap 3: Latihan Tantangan -->
+                        <div class="timeline-step" style="display:flex; align-items:center; gap: 14px; padding: 14px; border-radius: 14px; margin-bottom: 8px; background: #FAF5FF; border: 1.5px solid #E9D5FF;">
+                            <div class="step-node-badge node-current" style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px;">3</div>
+                            <div style="flex:1;">
+                                <span class="badge-pill badge-yellow" style="font-size:9.5px; margin-bottom:2px;">Sedang Dipelajari</span>
+                                <div style="font-size: 14.5px; font-weight: 800;">3. Latihan Soal Bertingkat</div>
+                                <div style="font-size: 11.5px; color: var(--text-muted);">Latihan pemahaman dengan petunjuk penyelesaian</div>
+                            </div>
+                            <button type="button" onclick="openExerciseModal()" class="btn btn-primary" style="padding: 6px 16px; font-size: 12px; font-weight:800;">Coba Latihan ↗</button>
+                        </div>
+
+                        <!-- Tahap 4: Kuis Evaluasi -->
+                        <div class="timeline-step" style="display:flex; align-items:center; gap: 14px; padding: 12px 14px; border-radius: 12px; background: #F8FAFC;">
+                            <div class="step-node-badge node-pending" style="width: 32px; height: 32px; border-radius: 50%; background: #FFCE47; color:#18181B; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px;">⭐</div>
+                            <div style="flex:1;">
+                                <div style="font-size: 14px; font-weight: 800;">4. Kuis Evaluasi &amp; Umpan Balik</div>
+                                <div style="font-size: 11.5px; color: var(--text-muted);">Hadiah: +50 XP &amp; +20 Koin Emas</div>
+                            </div>
+                            <button type="button" onclick="openQuizModal(state.currentMaterialId)" class="btn btn-yellow" style="padding: 5px 14px; font-size: 11.5px; font-weight:800;">Mulai Kuis</button>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- KOLOM KANAN: SIDEBAR DARI SCREENSHOT 5 ("BELAJARMU, RITMEMU", MISI HARIAN & LENCANA) -->
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+
+                    <!-- KARTU 1: BELAJARMU, RITMEMU (PERSIS SCREENSHOT 5) -->
+                    <div class="mv-card" style="padding: 28px 24px; text-align: center; border-radius: 24px;">
+                        <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 12px; color: var(--text-dark); line-height: 1.2;">
+                            Belajarmu,<br>ritmemu.
+                        </h2>
+
+                        <!-- Maskot Kalender 15 Tersenyum (SVG Asli) -->
+                        <div style="margin: 16px 0;">
+                            <svg width="120" height="110" viewBox="0 0 120 110" fill="none">
+                                <circle cx="60" cy="55" r="42" fill="#F3EEFF"/>
+                                <circle cx="22" cy="26" r="7" fill="#FFCE47"/>
+                                <circle cx="98" cy="82" r="5" fill="#FFCE47"/>
+                                <!-- Tangan Kalender -->
+                                <path d="M32 55C24 55 24 72 34 72" stroke="#FFCE47" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M88 55C96 55 96 72 86 72" stroke="#FFCE47" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Badan Kalender -->
+                                <rect x="33" y="28" width="54" height="56" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+                                <path d="M33 38C33 32 38 28 44 28H76C82 28 87 32 87 38V42H33V38Z" fill="#FFCE47"/>
+                                <rect x="44" y="23" width="5" height="10" rx="2" fill="#DDD6FE"/>
+                                <rect x="71" y="23" width="5" height="10" rx="2" fill="#DDD6FE"/>
+                                <text x="60" y="62" text-anchor="middle" fill="#6344E8" font-size="18" font-weight="800">15</text>
+                                <circle cx="50" cy="70" r="2" fill="#18181B"/>
+                                <circle cx="70" cy="70" r="2" fill="#18181B"/>
+                                <path d="M56 71C58 74 62 74 64 71" stroke="#6344E8" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px;">
+                            Tak apa kalau belum langsung bisa. Pelajari, coba, lalu coba lagi.
+                        </p>
+
+                        <div>
+                            <button type="button" onclick="switchView('onboard-1')" style="background:none; border:none; color:var(--primary); font-size:13px; font-weight:800; cursor:pointer;">
+                                Ubah kelas
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <!-- KARTU 2: MISI HARIAN (DUOLINGO DAILY QUESTS) -->
+                    <div class="mv-card" style="padding: 22px; border-radius: 20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+                            <h3 style="font-size: 15px; font-weight: 800; margin: 0;">Misi Harian 🎯</h3>
+                            <span style="font-size: 11px; color: var(--text-muted);">Reset 24 Jam</span>
+                        </div>
+
+                        <!-- Misi 1 -->
+                        <div style="margin-bottom: 12px;">
+                            <div style="display:flex; justify-content:space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px;">
+                                <span>⚡ Dapatkan 10 XP</span>
+                                <span style="color: #10B981;">10 / 10 XP ✓</span>
+                            </div>
+                            <div style="height: 8px; background: #F1EFFB; border-radius: 999px; overflow: hidden;">
+                                <div style="width: 100%; height: 100%; background: #10B981; border-radius: 999px;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Misi 2 -->
+                        <div style="margin-bottom: 12px;">
+                            <div style="display:flex; justify-content:space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px;">
+                                <span>⏱️ Belajar 3 Menit</span>
+                                <span style="color: #10B981;">3 / 3 Menit ✓</span>
+                            </div>
+                            <div style="height: 8px; background: #F1EFFB; border-radius: 999px; overflow: hidden;">
+                                <div style="width: 100%; height: 100%; background: #10B981; border-radius: 999px;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Misi 3 -->
+                        <div>
+                            <div style="display:flex; justify-content:space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px;">
+                                <span>⭐ Selesaikan 1 Kuis</span>
+                                <span style="color: var(--primary);">0 / 1 Selesai</span>
+                            </div>
+                            <div style="height: 8px; background: #F1EFFB; border-radius: 999px; overflow: hidden;">
+                                <div style="width: 0%; height: 100%; background: var(--primary); border-radius: 999px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- KARTU 3: LENCANA KOLEKSI -->
+                    <div class="mv-card" style="padding: 22px; border-radius: 20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+                            <h3 style="font-size: 15px; font-weight: 800; margin: 0;">Lencana Koleksi 🏆</h3>
+                            <a href="javascript:void(0)" onclick="switchView('profile')" style="font-size: 11.5px; color: var(--primary); font-weight: 700; text-decoration: none;">Lihat Semua →</a>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap: 10px;">
+                            <div class="stat-mini-card" style="padding: 10px 14px; border-radius: 14px;">
+                                <div class="stat-icon-circle" style="background: #FEF3C7; font-size: 20px;">
+                                    🥇
+                                </div>
+                                <div style="line-height: 1.2;">
+                                    <strong style="font-size: 12.5px; color: var(--text-dark); display:block;">Master Pecahan</strong>
+                                    <span style="font-size: 10.5px; color: var(--text-muted);">Selesai Materi 1</span>
+                                </div>
+                            </div>
+
+                            <div class="stat-mini-card" style="padding: 10px 14px; border-radius: 14px;">
+                                <div class="stat-icon-circle" style="background: #FEE2E2; font-size: 20px;">
+                                    🔥
+                                </div>
+                                <div style="line-height: 1.2;">
+                                    <strong style="font-size: 12.5px; color: var(--text-dark); display:block;">Streak 7 Hari</strong>
+                                    <span style="font-size: 10.5px; color: var(--text-muted);">Disiplin harian</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+    </section>
+
+
+
+    <!-- =========================================================================
+         VIEW 4: PROFIL SISWA (PERSIS GAYA SCREENSHOT DUOLINGO)
+         ========================================================================= -->
+    <section id="view-profile" class="hidden" style="display:none; min-height: 100vh; background: var(--bg-cream);">
+        <!-- Topbar Profil -->
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="mv-brand" onclick="switchView('student')">
+                    <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                    <span>Mathverse</span>
+                </div>
+                <div style="display:flex; align-items:center; gap: 10px;">
+                    <button type="button" onclick="switchView('student')" class="btn btn-outline" style="padding: 7px 16px; font-size: 12.5px; font-weight: 700;">
+                        ← Kembali Belajar
+                    </button>
+                    <button type="button" onclick="handleLogout()" class="btn btn-outline" style="padding: 7px 16px; font-size: 12.5px; font-weight: 700; color: #DC2626; border-color: #FECACA;">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container" style="padding: 36px 16px 80px; max-width: 760px;">
+
+            <!-- Header Profil: Avatar Besar, Nama & Bergabung Sejak -->
+            <div class="mv-card" style="padding: 32px 28px; text-align: center; margin-bottom: 24px;">
+                <div style="position: relative; display: inline-block; margin-bottom: 14px;">
+                    <div id="profile-avatar-display" style="width: 104px; height: 104px; border-radius: 50%; background: var(--primary); color: #FFFFFF; font-size: 52px; display: flex; align-items: center; justify-content: center; margin: 0 auto; border: 4px solid #FFCE47; box-shadow: 0 8px 24px rgba(112,79,230,0.25);">
+                        🦉
+                    </div>
+                    <button type="button" onclick="openCostumeModal()" style="position: absolute; bottom: 0; right: 0; background: #FFCE47; border: 2px solid #FFFFFF; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);" title="Ganti Kostum / Avatar">
+                        🎨
+                    </button>
+                </div>
+
+                <h1 style="font-size: 24px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px;" id="profile-display-name">
+                    Alya Putri
+                </h1>
+                <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+                    @alya_math · <span id="profile-display-grade">Kelas 5 SD</span>
+                </div>
+
+                <div style="display:flex; justify-content:center; align-items:center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 20px;">
+                    <span>📅</span>
+                    <span>Bergabung sejak November 2026</span>
+                    <span>·</span>
+                    <span id="profile-display-plan" class="badge-pill badge-yellow" style="font-size: 11px;">Paket Free</span>
+                </div>
+
+                <div style="display:flex; justify-content:center; gap: 12px; flex-wrap:wrap;">
+                    <button type="button" onclick="openCostumeModal()" class="btn btn-yellow" style="padding: 10px 22px; font-size: 13px; font-weight: 800; border-radius: 12px;">
+                        🎨 Ganti Kostum / Avatar (140 Koin)
+                    </button>
+                    <button type="button" onclick="openUpgradeModal()" class="btn btn-primary" style="padding: 10px 22px; font-size: 13px; font-weight: 800; border-radius: 12px;">
+                        ⭐ Tingkatkan ke Premium
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bagian Statistik (Screenshot Duolingo: 4 Mini Cards dalam Grid-2) -->
+            <div style="margin-bottom: 24px;">
+                <h2 style="font-size: 18px; font-weight: 800; color: var(--text-dark); margin-bottom: 12px;">
+                    Statistik Belajar 📊
+                </h2>
+
+                <div class="grid-2" style="gap: 14px;">
+                    <!-- Stat 1: Streak -->
+                    <div class="stat-mini-card" style="padding: 16px 20px; border-radius: 18px;">
+                        <div class="stat-icon-circle" style="background: #FFFBEB; font-size: 26px; border: 2px solid #FDE68A;">
+                            🔥
+                        </div>
+                        <div>
+                            <div style="font-size: 20px; font-weight: 800; color: #B45309;" id="profile-stat-streak">5 Hari</div>
+                            <span style="font-size: 12px; color: var(--text-muted);">Streak Disiplin Harian</span>
+                        </div>
+                    </div>
+
+                    <!-- Stat 2: Total XP -->
+                    <div class="stat-mini-card" style="padding: 16px 20px; border-radius: 18px;">
+                        <div class="stat-icon-circle" style="background: #F5F3FF; font-size: 26px; border: 2px solid #DDD6FE;">
+                            ⚡
+                        </div>
+                        <div>
+                            <div style="font-size: 20px; font-weight: 800; color: var(--primary);" id="profile-stat-xp">1500 XP</div>
+                            <span style="font-size: 12px; color: var(--text-muted);">Total Poin Pengalaman</span>
+                        </div>
+                    </div>
+
+                    <!-- Stat 3: Koin -->
+                    <div class="stat-mini-card" style="padding: 16px 20px; border-radius: 18px;">
+                        <div class="stat-icon-circle" style="background: #FEFCE8; font-size: 26px; border: 2px solid #FEF08A;">
+                            🪙
+                        </div>
+                        <div>
+                            <div style="font-size: 20px; font-weight: 800; color: #A16207;" id="profile-stat-coins">140 Koin</div>
+                            <span style="font-size: 12px; color: var(--text-muted);">Koin Emas Hadiah Kuis</span>
+                        </div>
+                    </div>
+
+                    <!-- Stat 4: Posisi Liga -->
+                    <div class="stat-mini-card" style="padding: 16px 20px; border-radius: 18px;">
+                        <div class="stat-icon-circle" style="background: #EFF6FF; font-size: 26px; border: 2px solid #BFDBFE;">
+                            🏆
+                        </div>
+                        <div>
+                            <div style="font-size: 20px; font-weight: 800; color: #1D4ED8;">Top 3</div>
+                            <span style="font-size: 12px; color: var(--text-muted);">Liga Safir Mingguan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Lencana Koleksi Duolingo Style -->
+            <div class="mv-card" style="padding: 24px; margin-bottom: 24px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
+                    <div>
+                        <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 2px;">Lencana &amp; Prestasi 🏅</h2>
+                        <span style="font-size: 12px; color: var(--text-muted);">Penghargaan atas pencapaian petualangan matematikamu.</span>
+                    </div>
+                    <span class="badge-pill badge-yellow">3 Diraih</span>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap: 12px;">
+                    <!-- Lencana 1 -->
+                    <div style="display:flex; align-items:center; gap: 14px; padding: 12px 16px; background: #F8FAFC; border-radius: 14px; border: 1px solid var(--border-light);">
+                        <div style="width: 48px; height: 48px; border-radius: 50%; background: #FEF3C7; display:flex; align-items:center; justify-content:center; font-size: 24px;">
+                            🥇
+                        </div>
+                        <div style="flex:1;">
+                            <strong style="font-size: 13.5px; display:block; color:var(--text-dark);">Master Pecahan Senilai</strong>
+                            <span style="font-size: 11.5px; color:var(--text-muted);">Menyelesaikan seluruh kuis dan latihan pecahan tanpa salah.</span>
+                        </div>
+                        <span class="badge-pill badge-purple-soft" style="font-size: 11px;">Level 1 Max</span>
+                    </div>
+
+                    <!-- Lencana 2 -->
+                    <div style="display:flex; align-items:center; gap: 14px; padding: 12px 16px; background: #F8FAFC; border-radius: 14px; border: 1px solid var(--border-light);">
+                        <div style="width: 48px; height: 48px; border-radius: 50%; background: #FEE2E2; display:flex; align-items:center; justify-content:center; font-size: 24px;">
+                            🔥
+                        </div>
+                        <div style="flex:1;">
+                            <strong style="font-size: 13.5px; display:block; color:var(--text-dark);">Streak Api 7 Hari</strong>
+                            <span style="font-size: 11.5px; color:var(--text-muted);">Belajar berturut-turut selama 7 hari tanpa terputus.</span>
+                        </div>
+                        <span class="badge-pill badge-yellow" style="font-size: 11px;">Aktif 5/7 Hari</span>
+                    </div>
+
+                    <!-- Lencana 3 -->
+                    <div style="display:flex; align-items:center; gap: 14px; padding: 12px 16px; background: #F8FAFC; border-radius: 14px; border: 1px solid var(--border-light);">
+                        <div style="width: 48px; height: 48px; border-radius: 50%; background: #EDE9FE; display:flex; align-items:center; justify-content:center; font-size: 24px;">
+                            🚀
+                        </div>
+                        <div style="flex:1;">
+                            <strong style="font-size: 13.5px; display:block; color:var(--text-dark);">Penjelajah Bintang Mathverse</strong>
+                            <span style="font-size: 11.5px; color:var(--text-muted);">Menjelajahi semua zona planet belajar kelas 5 SD.</span>
+                        </div>
+                        <span class="badge-pill badge-purple-soft" style="font-size: 11px;">Terbuka</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Keluar & Aksi Bawah -->
+            <div style="text-align: center;">
+                <button type="button" onclick="handleLogout()" class="btn btn-outline" style="padding: 12px 32px; font-weight: 800; border-radius: 12px; color: #DC2626; border-color: #FECACA;">
+                    Keluar dari Akun (Logout)
+                </button>
+            </div>
+
+        </main>
+    </section>
+
+
+
+    <!-- =========================================================================
+         VIEW 6A: LOGIN FASILITATOR
+         ========================================================================= -->
+    <section id="view-guru-login" class="hidden" style="display:none; min-height: 100vh; background: var(--bg-cream);">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="mv-brand" onclick="switchView('landing')">
+                    <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                    <span>Mathverse</span>
+                    <span class="badge-pill badge-purple-soft" style="font-size: 11px;">Portal Fasilitator</span>
+                </div>
+                <div>
+                    <button type="button" onclick="switchView('landing')" class="btn btn-outline" style="padding: 7px 16px; font-size: 12px;">
+                        ← Kembali ke Web Publik
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container" style="padding: 40px 16px 80px; max-width: 540px;">
+            <div class="mv-card" style="padding: 32px 36px;">
+                <div style="text-align: center; margin-bottom: 24px;">
+                    <div style="font-size: 44px; margin-bottom: 8px;">👩‍🏫</div>
+                    <h1 style="font-size: 24px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px;">
+                        Login Fasilitator
+                    </h1>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
+                        Portal khusus 3 Fasilitator Pengajar Live Class Mathverse.
+                    </p>
+                </div>
+
+                <form id="form-guru-login" onsubmit="handleGuruLoginSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label">Pilih Akun Fasilitator</label>
+                        <select id="guru-login-select" class="form-input pill-input" required onchange="handleGuruSelectChange()">
+                            <option value="mourin" selected>Kak Mourin Aulia Renata (Fasilitator Kelas 4 SD)</option>
+                            <option value="farhana">Kak Farhana Wahidiyah (Fasilitator Kelas 5 SD)</option>
+                            <option value="rifalsya">Kak Rifalsya Dwi Putra S (Fasilitator Kelas 6 SD)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Kedinasan</label>
+                        <input type="email" id="guru-login-email" class="form-input pill-input" value="mourin@mathverse.id" readonly style="background:#F8FAFC;">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Kata Sandi</label>
+                        <div class="pass-wrap">
+                            <input type="password" id="guru-login-pass" class="form-input pill-input" value="fasilitator123" placeholder="Masukkan kata sandi" style="padding-right: 84px;" required>
+                            <button type="button" id="btn-toggle-guru-pass" onclick="togglePassVisibility('guru-login-pass', 'btn-toggle-guru-pass')" class="pass-toggle-btn">Tampilkan</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; margin-top: 8px;">
+                        Masuk ke Dashboard Fasilitator 🚀
+                    </button>
+                </form>
+
+                <div style="margin-top: 24px; text-align: center; border-top: 1px solid var(--border-light); padding-top: 14px; font-size: 12px;">
+                    <a href="javascript:void(0)" onclick="switchView('landing')" style="color: var(--primary); font-weight: 700; text-decoration: none;">
+                        ← Kembali ke Beranda Mathverse
+                    </a>
+                </div>
+            </div>
+        </main>
+    </section>
+
+
+    <!-- =========================================================================
+         VIEW 6B: DASHBOARD FASILITATOR (2 MENU: JADWAL LIVE & PROGRESS SISWA)
+         ========================================================================= -->
+    <section id="view-guru" class="hidden" style="display:none; min-height: 100vh; background: var(--bg-cream);">
+        <!-- Topbar Fasilitator -->
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="mv-brand" onclick="switchView('guru')">
+                    <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                    <span>Mathverse</span>
+                    <span class="badge-pill badge-purple-soft" style="font-size: 11px;">Portal Fasilitator</span>
+                </div>
+
+                <div style="display:flex; align-items:center; gap: 14px;">
+                    <div style="text-align:right; line-height:1.2;">
+                        <div style="font-size:13.5px; font-weight:800; color:var(--text-dark);" id="guru-name-display">Kak Mourin Aulia Renata</div>
+                        <div style="font-size:11px; color:var(--primary); font-weight:700;" id="guru-grade-display">Pengajar Kelas 4 SD</div>
+                    </div>
+                    <button type="button" onclick="switchView('guru-login')" class="btn btn-outline" style="padding: 6px 14px; font-size: 12px; font-weight:700;">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sub-Navigation Fasilitator (2 Menu Utama) -->
+        <div style="background:#FFFFFF; border-bottom: 1px solid var(--border-light); position: sticky; top: 0; z-index: 50;">
+            <div class="container" style="display:flex; justify-content:space-between; align-items:center; padding: 10px 16px;">
+                <div class="nav-pills" style="margin: 0; gap: 8px;">
+                    <button id="guru-tab-btn-jadwal" type="button" onclick="switchGuruSubTab('jadwal')" class="nav-pill active">
+                        📹 1. Jadwal Live Class
+                    </button>
+                    <button id="guru-tab-btn-progress" type="button" onclick="switchGuruSubTab('progress')" class="nav-pill">
+                        📊 2. Progress Nilai Siswa
+                    </button>
+                </div>
+
+                <div>
+                    <span class="badge-pill badge-yellow" id="guru-status-pill">Sesi Aktif: Terjadwal</span>
+                </div>
+            </div>
         </div>
 
-        @if (Route::has('login'))
-            <div class="h-14.5 hidden lg:block"></div>
-        @endif
-    </body>
+        <main class="container" style="padding: 28px 16px 80px; max-width: 960px;">
+
+            <!-- Sapaan Personal Fasilitator Sesuai Prompt: 'Halo, Kak Mourin! Anda mengampu Kelas 4' -->
+            <div style="background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); color:#FFFFFF; border-radius: 20px; padding: 22px 28px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(30,27,75,0.25); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+                <div>
+                    <span class="badge-pill badge-yellow" style="margin-bottom:8px;">Ruang Kerja Fasilitator</span>
+                    <h1 style="font-size: 22px; font-weight: 800; margin-bottom: 4px;" id="guru-banner-greeting">
+                        Halo, Kak Mourin! Anda mengampu Kelas 4 SD
+                    </h1>
+                    <p style="font-size: 13px; color: #C7D2FE; margin: 0; max-width: 640px;">
+                        Kelola tautan Zoom dan materi video pembahasan yang ditugaskan oleh Admin, serta pantau riwayat nilai kuis siswa binaan Anda.
+                    </p>
+                </div>
+                <div>
+                    <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 10px 18px; text-align:center;">
+                        <span style="font-size: 11px; color: #C7D2FE; display:block;">STATUS VERIFIKASI</span>
+                        <strong style="color: #34D399; font-size: 13px;">✓ Terverifikasi Admin</strong>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ==================== MENU 1: JADWAL LIVE ==================== -->
+            <div id="guru-subpage-jadwal">
+                <div class="mv-card" style="padding: 24px; margin-bottom: 24px;">
+                    <div style="margin-bottom: 16px;">
+                        <span class="badge-pill badge-purple-soft" style="margin-bottom:4px;">Sesi Pembelajaran Interaktif</span>
+                        <h2 style="font-size: 18px; font-weight: 800; color: var(--text-dark);">
+                            1. Jadwal Live Class dari Admin
+                        </h2>
+                        <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
+                            Silakan masukkan <strong>Link Zoom</strong> dan <strong>Link PPT / YouTube</strong> untuk setiap sesi yang ditugaskan kepada Anda, lalu klik <strong>Simpan Perubahan</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Container Kartu Jadwal Fasilitator -->
+                    <div id="guru-schedules-cards-container" style="display:flex; flex-direction:column; gap:16px;">
+                        <!-- Rendered dynamically via state.liveSessions -->
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ==================== MENU 2: PROGRESS SISWA (READ-ONLY) ==================== -->
+            <div id="guru-subpage-progress" style="display:none;">
+                <div class="mv-card" style="padding: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <span class="badge-pill badge-yellow" style="margin-bottom:4px;">Pantauan Nilai Siswa</span>
+                            <h2 style="font-size: 18px; font-weight: 800; color: var(--text-dark);">
+                                2. Progress Nilai Kuis Siswa Binaan
+                            </h2>
+                            <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
+                                Rekapitulasi nilai latihan dan kuis siswa (hanya dapat melihat perkembangan / read-only).
+                            </p>
+                        </div>
+                        <div style="display:flex; gap: 8px; align-items:center;">
+                            <span class="badge-pill badge-purple-soft" id="guru-progress-class-tag">Kelas 4 SD</span>
+                            <button type="button" onclick="showToast('Data progress siswa telah diperbarui!')" class="btn btn-outline" style="padding: 6px 12px; font-size: 11.5px;">
+                                🔄 Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Siswa</th>
+                                    <th>Username</th>
+                                    <th>Paket</th>
+                                    <th>Level 1: Pecahan</th>
+                                    <th>Level 2: KPK &amp; FPB</th>
+                                    <th>Level 3: Bangun Ruang</th>
+                                    <th>Rata-rata</th>
+                                    <th>Kehadiran Live</th>
+                                </tr>
+                            </thead>
+                            <tbody id="guru-students-tbody">
+                                <!-- Populated dynamically based on current facilitator class -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </section>
+
+
+
+    <!-- =========================================================================
+         VIEW 5A: LOGIN ADMIN TERPISAH
+         ========================================================================= -->
+    <section id="view-admin-login" class="hidden" style="display:none; min-height: 100vh; background: var(--bg-cream);">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="mv-brand" onclick="switchView('landing')">
+                    <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                    <span>Mathverse</span>
+                    <span class="badge-pill badge-yellow" style="font-size: 11px;">Akses Administrator</span>
+                </div>
+                <div>
+                    <button type="button" onclick="switchView('landing')" class="btn btn-outline" style="padding: 7px 16px; font-size: 12px; font-weight:700;">
+                        ← Kembali ke Web Publik
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="auth-split-layout">
+            <!-- Kolom Kiri Hero Admin -->
+            <div class="auth-hero-panel" style="background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%);">
+                <div>
+                    <span class="badge-pill badge-yellow">Internal System Control</span>
+                </div>
+
+                <div style="text-align:center; padding: 24px 0;">
+                    <div style="font-size: 72px;">🛡️</div>
+                </div>
+
+                <div>
+                    <h2 style="font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 8px;">Portal Khusus Administrator</h2>
+                    <p class="serif-accent" style="color: var(--yellow); font-size: 15px; margin-bottom: 10px;">Pengendali jadwal, persetujuan video, dan aktivasi premium.</p>
+                    <p style="font-size: 12px; color: #C7D2FE;">Halaman ini terpisah dari portal publik dan hanya dapat diakses oleh administrator resmi Mathverse.</p>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan Form Login Admin -->
+            <div class="mv-card" style="padding: 30px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                    <div style="margin-bottom: 16px;">
+                        <span class="badge-pill badge-purple-soft">Login Super Admin</span>
+                    </div>
+
+                    <h1 style="font-size: 24px; font-weight: 800; margin-bottom: 4px;">Super Administrator</h1>
+                    <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 24px;">
+                        Masukkan email administrator dan kata sandi untuk membuka dashboard kendali penuh.
+                    </p>
+
+                    <form id="form-admin-login-standalone" onsubmit="handleAdminLoginSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label">Email Administrator</label>
+                            <input type="email" id="inp-admin-login-email" class="form-input pill-input" value="admin@mathverse.id" placeholder="admin@mathverse.id" required>
+                            <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 4px;">
+                                Akun master: <code>admin@mathverse.id</code>
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Kata Sandi</label>
+                            <div class="pass-wrap">
+                                <input type="password" id="inp-admin-login-pass" class="form-input pill-input" value="admin123" placeholder="Masukkan kata sandi" style="padding-right: 84px;" required>
+                                <button type="button" id="btn-toggle-admin-pass" onclick="togglePassVisibility('inp-admin-login-pass', 'btn-toggle-admin-pass')" class="pass-toggle-btn">Tampilkan</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width:100%; padding: 13px; margin-top: 8px; font-size: 13.5px; font-weight:800;">
+                            Buka Dashboard Admin ↗
+                        </button>
+                    </form>
+                </div>
+
+                <div style="margin-top: 24px; text-align: center; border-top: 1px solid var(--border-light); padding-top: 14px;">
+                    <a href="javascript:void(0)" onclick="switchView('landing')" style="font-size: 12px; color: var(--primary); text-decoration: none; font-weight: 700;">
+                        ← Kembali ke Halaman Publik (Landing Page)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================================================================
+         VIEW 5B: DASHBOARD ADMIN (3 TABEL UTAMA SESUAI PROMPT)
+         ========================================================================= -->
+    <section id="view-admin-dashboard" class="hidden" style="display:none; min-height: 100vh; background: var(--bg-cream);">
+        <!-- Topbar Admin -->
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div style="display:flex; align-items:center; gap: 12px;">
+                    <div class="mv-brand" onclick="switchView('admin-dashboard')">
+                        <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                        <span>Mathverse</span>
+                    </div>
+                    <span class="badge-pill badge-yellow">Super Admin</span>
+                    <span style="font-size: 11.5px; color: var(--text-muted); font-weight: 700;">Pengendali Penuh Sistem</span>
+                </div>
+
+                <div style="display:flex; align-items:center; gap: 12px;">
+                    <span style="font-size: 12.5px; font-weight: 800; color: var(--text-dark);">admin@mathverse.id</span>
+                    <button type="button" onclick="switchView('admin-login')" class="btn btn-outline" style="padding: 6px 14px; font-size: 12px; font-weight:700;">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sub-Navigation Tab Admin: 3 Tab Sesuai Prompt -->
+        <div style="background:#FFFFFF; border-bottom: 1px solid var(--border-light); position: sticky; top: 0; z-index: 50;">
+            <div class="container" style="display:flex; justify-content:space-between; align-items:center; padding: 8px 16px; overflow-x:auto;">
+                <div class="nav-pills" style="margin: 0; flex-wrap:nowrap; white-space:nowrap; gap: 8px;">
+                    <button id="adm-tab-btn-jadwal" type="button" onclick="switchAdminSubTab('jadwal')" class="nav-pill active">
+                        📹 1. Jadwal Live Class
+                    </button>
+                    <button id="adm-tab-btn-video" type="button" onclick="switchAdminSubTab('video')" class="nav-pill">
+                        ▶️ 2. Verifikasi Video YouTube
+                    </button>
+                    <button id="adm-tab-btn-users" type="button" onclick="switchAdminSubTab('users')" class="nav-pill">
+                        👥 3. Kelola User &amp; ACC Premium
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <main class="container" style="padding-top: 24px; padding-bottom: 60px; max-width: 980px;">
+
+            <!-- ==================== TABEL 1: JADWAL LIVE CLASS ==================== -->
+            <div id="adm-subpage-jadwal" class="admin-subpage">
+                <!-- Form Tambah Jadwal Baru -->
+                <div class="mv-card" style="padding: 22px; margin-bottom: 24px;">
+                    <span class="badge-pill badge-purple-soft" style="margin-bottom:6px;">Wewenang Super Admin</span>
+                    <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 4px;">Tambah Jadwal Live Class Baru</h3>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
+                        Tentukan kelas, hari/tanggal, jam tayang, topik, dan tugaskan ke salah satu dari 3 Fasilitator resmi.
+                    </p>
+
+                    <form id="form-adm-create-sched" onsubmit="handleAdminCreateSchedule(event)">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Tingkat Kelas</label>
+                                <select id="adm-input-grade" class="form-input" required onchange="handleAdminGradeSelectChange()">
+                                    <option value="Kelas 4 SD">Kelas 4 SD</option>
+                                    <option value="Kelas 5 SD" selected>Kelas 5 SD</option>
+                                    <option value="Kelas 6 SD">Kelas 6 SD</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tugaskan ke Fasilitator</label>
+                                <select id="adm-input-host" class="form-input" required>
+                                    <option value="Kak Mourin Aulia Renata">Kak Mourin Aulia Renata (Kelas 4)</option>
+                                    <option value="Kak Farhana Wahidiyah" selected>Kak Farhana Wahidiyah (Kelas 5)</option>
+                                    <option value="Kak Rifalsya Dwi Putra S">Kak Rifalsya Dwi Putra S (Kelas 6)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Hari &amp; Tanggal</label>
+                                <input type="text" id="adm-input-day" class="form-input" placeholder="contoh: Sabtu, 6 Desember 2026" value="Sabtu, 6 Desember 2026" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Waktu Pelaksanaan</label>
+                                <input type="text" id="adm-input-time" class="form-input" placeholder="contoh: 09:00 - 10:15 WIB" value="09:00 - 10:15 WIB" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Topik Pembahasan</label>
+                            <input type="text" id="adm-input-topic" class="form-input" placeholder="contoh: Kupas Tuntas KPK &amp; FPB Soal Cerita" value="Kupas Tuntas KPK &amp; FPB Soal Cerita" required>
+                        </div>
+
+                        <div style="text-align: right;">
+                            <button type="submit" class="btn btn-primary" style="padding: 10px 24px; font-weight: 800;">
+                                + Terbitkan Jadwal Live 🚀
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabel Jadwal Live Class -->
+                <div class="mv-card" style="padding: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+                        <h3 style="font-size: 16px; font-weight: 800; margin: 0;">Daftar Jadwal Live Class Aktif</h3>
+                        <span class="badge-pill badge-yellow" id="adm-count-schedules">3 Jadwal</span>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Kelas</th>
+                                    <th>Hari / Tanggal</th>
+                                    <th>Waktu</th>
+                                    <th>Topik</th>
+                                    <th>Fasilitator</th>
+                                    <th>Link Zoom</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-admin-schedules">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ==================== TABEL 2: VERIFIKASI VIDEO YOUTUBE ==================== -->
+            <div id="adm-subpage-video" class="admin-subpage" style="display:none;">
+                <div class="mv-card" style="padding: 24px;">
+                    <div style="margin-bottom: 16px;">
+                        <span class="badge-pill badge-yellow" style="margin-bottom:4px;">Kontrol Kualitas Materi</span>
+                        <h2 style="font-size: 18px; font-weight: 800;">2. Verifikasi Video Materi YouTube</h2>
+                        <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
+                            Periksa kelayakan rekaman dan materi video yang diunggah oleh para Fasilitator sebelum diterbitkan ke siswa Premium.
+                        </p>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Judul Video Pembahasan</th>
+                                    <th>Tingkat</th>
+                                    <th>Fasilitator Pengunggah</th>
+                                    <th>Tautan Video</th>
+                                    <th>Status Verifikasi</th>
+                                    <th>Aksi Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-admin-videos">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ==================== TABEL 3: KELOLA USER & ACC PREMIUM ==================== -->
+            <div id="adm-subpage-users" class="admin-subpage" style="display:none;">
+                <div class="mv-card" style="padding: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <span class="badge-pill badge-purple-soft" style="margin-bottom:4px;">Manajemen Pelanggan</span>
+                            <h2 style="font-size: 18px; font-weight: 800; margin: 0;">3. Kelola Pengguna &amp; ACC Status Premium</h2>
+                            <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
+                                Lihat seluruh akun siswa yang terdaftar oleh orang tua, dan ubah / ACC status paket langganan ke Premium.
+                            </p>
+                        </div>
+                        <button type="button" onclick="handleAdminSendAllMonthlyEmails()" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px; font-weight:700;">
+                            ✉️ Kirim Laporan Bulanan ke Semua Ortu
+                        </button>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Siswa</th>
+                                    <th>Username</th>
+                                    <th>Kelas</th>
+                                    <th>Email Orang Tua</th>
+                                    <th>Status Paket</th>
+                                    <th>Total XP</th>
+                                    <th>Tindakan / ACC</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-admin-users">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </section>
+
+
+
+    <!-- =========================================================================
+         MODALS & OVERLAYS MATHVERSE
+         ========================================================================= -->
+
+    <!-- MODAL 1: BACA MATERI & CERITA KONSEP (MISI PERTAMAMU) -->
+    <div id="modal-reading" class="modal-backdrop" style="display:none;">
+        <div class="mv-card" style="width: 100%; max-width: 620px; padding: 28px; position:relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-light); padding-bottom: 12px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="badge-pill badge-yellow">Misi Cerita Konsep 📖</span>
+                    <strong style="font-size: 14.5px;" id="modal-reading-tag-title">Materi 2: KPK &amp; FPB</strong>
+                </div>
+                <button type="button" onclick="closeModal('modal-reading')" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted);">✕</button>
+            </div>
+
+            <!-- Konten Ilustrasi & Cerita Konsep -->
+            <div id="modal-reading-body">
+                <div style="background: #FAF5FF; border: 1.5px solid #E9D5FF; border-radius: 18px; padding: 22px; margin-bottom: 20px;">
+                    <div style="display:flex; justify-content:center; margin-bottom:14px;" id="modal-reading-illustration">
+                        <div style="font-size: 54px;">💡 🏮 ⏱️</div>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 8px; text-align:center;" id="modal-reading-heading">
+                        Petualangan Lampu Mercusuar: Konsep KPK
+                    </h3>
+                    <p style="font-size: 13.5px; line-height: 1.6; color: #374151; margin-bottom: 12px;" id="modal-reading-story">
+                        Di sebuah pulau, Lampu Merah menyala setiap <strong>6 detik</strong> sekali. Sedangkan Lampu Biru menyala setiap <strong>8 detik</strong> sekali. Kapan kedua lampu itu menyala bersama-sama?
+                    </p>
+                    <div style="background: #FFFFFF; border-radius: 12px; padding: 14px; border: 1px solid #DDD6FE; font-size: 13px;">
+                        <strong>🔑 Konsep Penting:</strong>
+                        <ul style="margin: 6px 0 0 18px; padding: 0; line-height: 1.6;">
+                            <li>Kelipatan 6: 6, 12, 18, <strong>24</strong>, 30, 36, ...</li>
+                            <li>Kelipatan 8: 8, 16, <strong>24</strong>, 32, 40, ...</li>
+                            <li>Kelipatan persekutuan terkecil yang sama adalah <strong>24</strong>. Maka kedua lampu menyala bersama di detik ke-24!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size: 12px; color: var(--text-muted);">Tahap 1 dari 4 Selesai</span>
+                    <button type="button" onclick="closeModal('modal-reading'); openExerciseModal();" class="btn btn-primary" style="padding: 10px 24px; font-weight: 800; border-radius: 999px;">
+                        Lanjut ke Latihan Soal →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL 2: LATIHAN SOAL BERTINGKAT (LATIHAN SERU) -->
+    <div id="modal-exercise" class="modal-backdrop" style="display:none;">
+        <div class="mv-card" style="width: 100%; max-width: 600px; padding: 28px; position:relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-light); padding-bottom: 12px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="badge-pill badge-purple-soft">Tantangan Latihan 💡</span>
+                    <strong style="font-size: 14.5px;">Latihan Mandiri &amp; Petunjuk</strong>
+                </div>
+                <button type="button" onclick="closeModal('modal-exercise')" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted);">✕</button>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <span class="badge-pill badge-yellow" style="font-size:10px; margin-bottom:6px;">Soal Latihan 1</span>
+                <h3 style="font-size: 16.5px; font-weight: 800; line-height: 1.4; color: var(--text-dark); margin-bottom: 14px;" id="exercise-question-title">
+                    Bima berlatih renang tiap 4 hari, sedangkan Doni tiap 6 hari. Jika mereka berenang bersama pada hari Minggu, berapa hari lagikah mereka berenang bersama kembali?
+                </h3>
+
+                <!-- Petunjuk Interaktif -->
+                <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;">
+                    <strong style="font-size: 12.5px; color: #B45309;">💡 Petunjuk Penyelesaian:</strong>
+                    <div style="font-size: 12px; color: #92400E; margin-top: 2px;">
+                        Cari Kelipatan Persekutuan Terkecil (KPK) dari 4 dan 6.
+                    </div>
+                </div>
+
+                <!-- Input Jawaban Latihan -->
+                <div style="display:flex; gap: 10px; align-items:center; margin-bottom: 14px;">
+                    <input type="number" id="inp-exercise-answer" class="form-input pill-input" placeholder="Ketik jawabanmu (contoh: 12)" style="max-width: 220px;">
+                    <button type="button" onclick="checkExerciseAnswer()" class="btn btn-primary" style="padding: 10px 20px; font-weight:800; border-radius: 999px;">
+                        Periksa Jawaban
+                    </button>
+                </div>
+
+                <div id="exercise-feedback-box" style="display:none; padding:12px; border-radius:10px; font-size:12.5px; font-weight:700;"></div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-light); padding-top:14px;">
+                <button type="button" onclick="closeModal('modal-exercise')" class="btn btn-outline" style="font-size:12px;">Tutup</button>
+                <button type="button" onclick="closeModal('modal-exercise'); openQuizModal(state.currentMaterialId);" class="btn btn-yellow" style="font-size:12.5px; font-weight:800; padding:8px 20px; border-radius:999px;">
+                    Lanjut ke Kuis Harian ⭐
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL 3: TONTON VIDEO YOUTUBE MATERI (PREMIUM) -->
+    <div id="modal-video" class="modal-backdrop" style="display:none;">
+        <div class="mv-card" style="width: 100%; max-width: 680px; padding: 0; overflow:hidden; background: #0F172A; color: #FFFFFF;">
+            <div style="background: #1E293B; padding: 12px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid #334155;">
+                <div style="display:flex; align-items:center; gap: 8px;">
+                    <span style="color:#EF4444; font-size:18px;">▶️</span>
+                    <strong style="font-size: 13.5px;" id="modal-video-title">Video Pembahasan: Trik Cepat KPK &amp; FPB</strong>
+                </div>
+                <button type="button" onclick="closeModal('modal-video')" style="background: none; border: none; color: #FFFFFF; font-size: 18px; cursor: pointer;">✕</button>
+            </div>
+
+            <!-- Frame Simulasi Player YouTube -->
+            <div style="background: #000000; padding: 36px 20px; text-align:center;">
+                <div style="max-width: 520px; margin: 0 auto; background: #1E293B; border-radius: 16px; padding: 30px 20px; border: 2px dashed #475569;">
+                    <div style="font-size: 54px; margin-bottom: 12px;">📺</div>
+                    <h3 style="font-size: 17px; font-weight: 800; color: #F8FAFC; margin-bottom: 6px;">
+                        Kupas Tuntas Soal Cerita KPK &amp; FPB
+                    </h3>
+                    <p style="font-size: 12.5px; color: #94A3B8; margin-bottom: 16px;">
+                        Dipandu oleh: <strong style="color: #FFCE47;" id="modal-video-host">Kak Farhana Wahidiyah</strong> · Durasi: 12 Menit
+                    </p>
+                    <div style="display:inline-flex; gap:10px; background: rgba(0,0,0,0.6); padding: 8px 18px; border-radius: 999px; font-size: 12px; color: #34D399; font-weight:700;">
+                        <span>▶️ Memutar Video Definisi &amp; Contoh Soal...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #1E293B; padding: 12px 20px; display:flex; justify-content:space-between; align-items:center; border-top: 1px solid #334155;">
+                <span style="font-size: 12px; color: #94A3B8;">Akses Eksklusif Mathverse Premium</span>
+                <button type="button" onclick="closeModal('modal-video')" class="btn btn-primary" style="padding: 7px 18px; font-size: 12px;">
+                    Tutup Video
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL 4: KUIS EVALUASI HARIAN (+50 XP, +20 KOIN) -->
+    <div id="modal-quiz" class="modal-backdrop" style="display:none;">
+        <div class="mv-card" style="width: 100%; max-width: 580px; padding: 28px; position:relative;">
+            <!-- Header Modal Kuis -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-light); padding-bottom: 12px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="badge-pill badge-yellow">Kuis Evaluasi ⭐</span>
+                    <strong style="font-size: 14px;" id="quiz-modal-level-title">Materi 2: KPK &amp; FPB</strong>
+                </div>
+                <button type="button" onclick="closeModal('modal-quiz')" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted);">✕</button>
+            </div>
+
+            <!-- TAHAP 1: BACA RINGKASAN MATERI SEBELUM SOAL -->
+            <div id="quiz-step-reading">
+                <div style="padding: 18px; background: #FAF5FF; border: 1.5px solid #E9D5FF; border-radius: 14px; margin-bottom: 20px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 4px;">
+                        📖 Ringkasan Konsep Kuis:
+                    </div>
+                    <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 8px; color: var(--text-dark);" id="quiz-material-title">
+                        Memahami KPK (Kelipatan Persekutuan Terkecil)
+                    </h3>
+                    <p style="font-size: 13px; line-height: 1.6; color: var(--text-dark); margin: 0;" id="quiz-material-desc">
+                        KPK adalah bilangan kelipatan terkecil yang sama dari dua bilangan atau lebih. KPK sering digunakan dalam soal cerita seperti lampu yang menyala bersamaan atau jadwal piket berulang.
+                    </p>
+                </div>
+
+                <div style="text-align: right;">
+                    <button type="button" onclick="startQuizQuestions()" class="btn btn-primary" style="padding: 10px 24px; font-size: 13px; font-weight: 800; border-radius: 999px;">
+                        Paham, Mulai Jawab Soal! →
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAHAP 2: SOAL KUIS PILIHAN GANDA -->
+            <div id="quiz-step-questions" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+                    <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">Pilih Jawaban yang Paling Tepat:</span>
+                    <span class="badge-pill badge-purple-soft" style="font-size: 10.5px;">Hadiah: +50 XP &amp; +20 Koin</span>
+                </div>
+
+                <h3 style="font-size: 16px; font-weight: 800; line-height: 1.4; margin-bottom: 16px;" id="quiz-question-text">
+                    Lampu merah menyala tiap 6 detik, lampu biru tiap 8 detik. Pada detik keberapakah kedua lampu akan menyala bersamaan?
+                </h3>
+
+                <div id="quiz-options-container" style="display:flex; flex-direction:column; gap:10px; margin-bottom: 20px;">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <div id="quiz-feedback-box" style="display:none; padding:12px; border-radius:10px; margin-bottom:16px; font-size:12.5px; font-weight:700;"></div>
+            </div>
+
+            <!-- TAHAP 3: HASIL & DAPATKAN REWARD XP -->
+            <div id="quiz-step-result" style="display:none; text-align:center; padding: 10px 0;">
+                <div style="font-size: 56px; margin-bottom: 8px;">🎉⚡🪙</div>
+                <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 4px;">Luar Biasa, Kamu Hebat!</h2>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+                    Kamu telah menyelesaikan kuis evaluasi matematika dengan sempurna.
+                </p>
+
+                <div style="display:inline-flex; gap: 14px; background: #FAF5FF; padding: 12px 24px; border-radius: 999px; margin-bottom: 24px; border: 1.5px solid #E9D5FF;">
+                    <span style="font-weight: 800; color: var(--primary);">+50 XP Diterima!</span>
+                    <span>·</span>
+                    <span style="font-weight: 800; color: #B45309;">+20 Koin Emas!</span>
+                </div>
+
+                <div>
+                    <button type="button" onclick="claimQuizRewardAndClose()" class="btn btn-yellow" style="padding: 11px 28px; font-size: 13.5px; font-weight: 800; border-radius: 999px;">
+                        Klaim XP &amp; Kembali ke Jalur Belajar 🚀
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL 5: SIMULASI ZOOM LIVE CLASS -->
+    <div id="modal-zoom" class="modal-backdrop" style="display:none;">
+        <div class="mv-card" style="width: 100%; max-width: 820px; padding: 0; overflow: hidden; background: #0F172A; color: #FFFFFF; border: 1.5px solid #334155;">
+            <!-- Zoom Header Bar -->
+            <div style="background: #1E293B; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #EF4444;"></span>
+                    <span style="font-size: 13px; font-weight: 800; color: #F8FAFC;">LIVE: Kelas 5 SD — Kupas Tuntas KPK &amp; FPB</span>
+                    <span class="badge-pill" style="background: rgba(99, 102, 241, 0.2); color: #A5B4FC; font-size: 11px;">Zoom ID: 883-9201-9485</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 12px; color: #94A3B8;">Fasilitator: <strong style="color:#FFCE47;" id="modal-zoom-host">Kak Farhana Wahidiyah</strong></span>
+                    <button type="button" onclick="closeModal('modal-zoom')" class="btn" style="background: #EF4444; color: #FFFFFF; padding: 5px 12px; font-size: 11.5px; border-radius: 6px;">
+                        Tinggalkan Sesi ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Zoom Video Stage Layout -->
+            <div style="display: flex; min-height: 380px; background: #0B0F19;">
+                <div style="flex: 1; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(circle at center, #1E293B 0%, #0F172A 100%); position: relative;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="badge-pill badge-yellow" style="color: #000; font-weight: 800;">Papan Tulis Interaktif</span>
+                        <span style="font-size: 12px; color: #34D399;">Presensi Siswa: Tercatat Otomatis ✓</span>
+                    </div>
+
+                    <div style="text-align: center; padding: 24px; background: rgba(15, 23, 42, 0.75); border: 1.5px dashed #475569; border-radius: 14px; margin: 20px 0;">
+                        <div style="font-size: 13px; color: #38BDF8; font-weight: 700; margin-bottom: 6px;">PEMBAHASAN SOAL KPK &amp; FPB:</div>
+                        <h3 style="font-size: 19px; font-weight: 800; color: #FFFFFF; margin-bottom: 12px; line-height: 1.4;">
+                            "Lampu A menyala tiap 6 detik, Lampu B tiap 8 detik.<br>Pada detik keberapakah menyala bersama?"
+                        </h3>
+                        <div style="display: inline-flex; gap: 14px; background: #1E293B; padding: 8px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;">
+                            <span style="color: #FBBF24;">KPK(6, 8) = 24</span>
+                            <span style="color: #94A3B8;">·</span>
+                            <span style="color: #34D399;">Jawaban: Detik ke-24</span>
+                        </div>
+                    </div>
+
+                    <div style="position: absolute; bottom: 20px; right: 20px; width: 130px; height: 95px; background: #334155; border-radius: 10px; border: 2px solid #6366F1; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 6px;">
+                        <div style="text-align: center; margin-bottom: 4px; font-size: 26px;">👩‍🏫</div>
+                        <div style="font-size: 9.5px; font-weight: 800; background: rgba(0,0,0,0.7); padding: 2px 4px; border-radius: 4px; text-align: center;" id="modal-zoom-badge-host">
+                            Kak Farhana (Host)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Box Sidebar -->
+                <div style="width: 250px; background: #1E293B; border-left: 1px solid #334155; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div style="padding: 10px 14px; border-bottom: 1px solid #334155; font-size: 12px; font-weight: 800; color: #94A3B8;">
+                        Obrolan Kelas Live
+                    </div>
+                    <div style="padding: 12px; font-size: 11.5px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex: 1;">
+                        <div>
+                            <strong style="color: #FBBF24;">Fasilitator:</strong>
+                            <div style="color: #E2E8F0;">Halo adik-adik, mari kita diskusikan soal KPK!</div>
+                        </div>
+                        <div>
+                            <strong style="color: #60A5FA;">Alya Putri:</strong>
+                            <div style="color: #CBD5E1;">Siap Kak, caranya mudah dipahami!</div>
+                        </div>
+                    </div>
+                    <div style="padding: 8px; border-top: 1px solid #334155;">
+                        <button type="button" onclick="showToast('Pesan sapaan terkirim ke Fasilitator!')" class="btn btn-outline" style="width:100%; font-size:11px; padding:6px; color:#A5B4FC; border-color:#475569;">
+                            Kirim Sapaan ✋
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Control Bar -->
+            <div style="background: #1E293B; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #334155;">
+                <span style="font-size: 12px; color: #94A3B8;">Koneksi Live: Stabil (28 ms)</span>
+                <button type="button" onclick="closeModal('modal-zoom')" class="btn btn-primary" style="padding: 6px 18px; font-size: 12px;">
+                    Selesai &amp; Kembali
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL 6: UPGRADE KE PAKET PREMIUM (TRIGGERED DARI TOMBOL ZOOM / VIDEO JIKA FREE) -->
+    <div id="modal-upgrade" class="modal-backdrop" style="display:none;">
+        <div class="mv-card" style="width: 100%; max-width: 520px; padding: 32px; position:relative; border: 2.5px solid var(--primary); background: #FFFFFF;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
+                <span class="badge-pill badge-yellow">Mathverse Premium ⭐</span>
+                <button type="button" onclick="closeModal('modal-upgrade')" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted);">✕</button>
+            </div>
+
+            <div style="text-align:center; margin-bottom: 20px;">
+                <div style="font-size: 48px; margin-bottom: 8px;">👑</div>
+                <h2 style="font-size: 22px; font-weight: 800; color: var(--primary); margin-bottom: 4px;">
+                    Tingkatkan ke Mathverse Premium
+                </h2>
+                <div style="font-size: 26px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px;">
+                    Rp 50.000 <span style="font-size: 13px; font-weight: 600; color: var(--text-muted);">/ bulan</span>
+                </div>
+                <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
+                    Buka seluruh fitur eksklusif bimbingan belajar matematika bersama Fasilitator resmi!
+                </p>
+            </div>
+
+            <div style="background: #FAF5FF; border-radius: 16px; padding: 18px; margin-bottom: 24px; border: 1px solid #E9D5FF;">
+                <div style="font-size: 12px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 10px;">
+                    Fitur Eksklusif yang Didapatkan:
+                </div>
+                <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; font-size:12.5px;">
+                    <li style="display:flex; align-items:center; gap:8px;">
+                        <span style="color:var(--primary); font-weight:800;">✓</span> <strong>Live Class Zoom Mingguan</strong> bersama Fasilitator
+                    </li>
+                    <li style="display:flex; align-items:center; gap:8px;">
+                        <span style="color:var(--primary); font-weight:800;">✓</span> <strong>Video YouTube Pembahasan Eksklusif</strong>
+                    </li>
+                    <li style="display:flex; align-items:center; gap:8px;">
+                        <span style="color:var(--primary); font-weight:800;">✓</span> <strong>Latihan &amp; Kuis Soal Tanpa Batas</strong>
+                    </li>
+                    <li style="display:flex; align-items:center; gap:8px;">
+                        <span style="color:var(--primary); font-weight:800;">✓</span> Laporan Perkembangan Belajar ke Email Orang Tua
+                    </li>
+                </ul>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button type="button" onclick="closeModal('modal-upgrade')" class="btn btn-outline" style="flex:1; padding: 12px; font-weight:700;">
+                    Nanti Saja
+                </button>
+                <button type="button" onclick="handleConfirmUpgrade()" class="btn btn-primary" style="flex:2; padding: 12px; font-weight:800; box-shadow: 0 6px 18px rgba(112,79,230,0.35);">
+                    Aktifkan Premium Sekarang 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL 7: TOKO KOSTUM & AVATAR (GAYA DUOLINGO - PENGGUNAAN KOIN) -->
+    <div id="modal-costume" class="modal-backdrop" style="display:none;">
+        <div class="mv-card" style="width: 100%; max-width: 560px; padding: 28px; position:relative;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px; border-bottom: 1px solid var(--border-light); padding-bottom: 12px;">
+                <div style="display:flex; align-items:center; gap: 8px;">
+                    <span class="badge-pill badge-yellow">Toko Avatar 🎨</span>
+                    <strong style="font-size: 15px;">Ganti Kostum Karakter</strong>
+                </div>
+                <div style="display:flex; align-items:center; gap: 12px;">
+                    <div class="badge-pill" style="background:#FEFCE8; border:1px solid #FEF08A; color:#A16207; font-weight:800; font-size:12.5px;">
+                        🪙 <span id="modal-costume-coins">140</span> Koin
+                    </div>
+                    <button type="button" onclick="closeModal('modal-costume')" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted);">✕</button>
+                </div>
+            </div>
+
+            <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px;">
+                Pilih avatar kesukaanmu menggunakan koin yang didapatkan dari menyelesaikan latihan matematika!
+            </p>
+
+            <div id="costume-items-container" style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px;">
+                <!-- Populated dynamically -->
+            </div>
+
+            <div style="text-align:right;">
+                <button type="button" onclick="closeModal('modal-costume')" class="btn btn-primary" style="padding: 10px 24px; font-weight: 800; border-radius: 999px;">
+                    Selesai &amp; Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL 8: SIMULASI EMAIL LAPORAN BULANAN KE ORANG TUA -->
+    <div id="modal-email-report" class="modal-backdrop" style="display:none;">
+        <div class="mv-card" style="width: 100%; max-width: 600px; padding: 0; overflow: hidden;">
+            <div style="background: #18181B; color: #FFFFFF; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                    <span>✉️</span> <strong>Simulasi Email: Laporan Bulanan Siswa Mathverse</strong>
+                </div>
+                <button type="button" onclick="closeModal('modal-email-report')" style="background: none; border: none; color: #FFFFFF; font-size: 18px; cursor: pointer;">✕</button>
+            </div>
+
+            <div style="padding: 24px; max-height: 75vh; overflow-y: auto;">
+                <div style="padding-bottom: 12px; border-bottom: 1px solid var(--border-light); margin-bottom: 16px; font-size: 12px;">
+                    <div><strong>Dari:</strong> admin@mathverse.id (Super Administrator)</div>
+                    <div><strong>Kepada:</strong> <span id="email-preview-target">sinta.dewi@gmail.com</span></div>
+                    <div><strong>Subjek:</strong> 📊 Laporan Perkembangan Belajar Ananda — Periode Bulan Ini</div>
+                </div>
+
+                <div style="font-size: 13px; line-height: 1.6; color: var(--text-dark);">
+                    <p>Kepada Yth. <strong>Bunda Sinta Dewi</strong> (Orang Tua / Wali),</p>
+                    <p>
+                        Berikut kami sampaikan rangkuman perkembangan belajar ananda <strong>Alya Putri</strong> (Kelas 5 SD) di Mathverse:
+                    </p>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0;">
+                        <div style="padding: 12px; background: #F8FAFC; border-radius: 8px;">
+                            <div style="font-size: 11px; color: var(--text-muted);">TOTAL XP BELAJAR</div>
+                            <div style="font-size: 18px; font-weight: 800; color: var(--primary);" id="email-preview-xp-val">1500 XP</div>
+                        </div>
+                        <div style="padding: 12px; background: #F8FAFC; border-radius: 8px;">
+                            <div style="font-size: 11px; color: var(--text-muted);">STREAK BELAJAR</div>
+                            <div style="font-size: 18px; font-weight: 800; color: #F59E0B;" id="email-preview-streak-val">5 Hari 🔥</div>
+                        </div>
+                    </div>
+
+                    <div style="padding: 12px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; margin-bottom: 16px;">
+                        <div style="font-weight: 800; color: #166534; font-size: 12px; margin-bottom: 4px;">Catatan Fasilitator:</div>
+                        <p style="margin: 0; font-size: 11.5px; color: #15803D;">
+                            Ananda Alya sangat antusias dan konsisten dalam menyelesaikan misi belajar mingguan. Konsep pecahan senilai dan KPK telah dikuasai dengan sangat baik.
+                        </p>
+                    </div>
+
+                    <p style="font-size: 11px; color: var(--text-muted); margin: 0;">
+                        Laporan otomatis ini diterbitkan oleh Super Admin Mathverse sesuai email yang didaftarkan orang tua.
+                    </p>
+                </div>
+            </div>
+
+            <div style="background: #F4F4F5; padding: 12px 20px; display: flex; justify-content: flex-end;">
+                <button type="button" onclick="closeModal('modal-email-report')" class="btn btn-outline" style="font-size: 12px; padding: 6px 16px;">
+                    Tutup Preview Email
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL 9: LUPA KATA SANDI -->
+    <div id="modal-forgot" class="modal-backdrop" style="display:none;">
+        <div class="mv-card" style="width: 100%; max-width: 400px; padding: 26px;">
+            <h3 style="font-size:18px; font-weight:800; margin-bottom:8px;">Atur Ulang Kata Sandi</h3>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">
+                Masukkan email orang tua atau username anak yang terdaftar untuk menerima tautan pemulihan kata sandi.
+            </p>
+            <div class="form-group">
+                <label class="form-label">Email atau Username</label>
+                <input type="text" id="inp-forgot-ident" class="form-input pill-input" placeholder="contoh: sinta.dewi@gmail.com">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+                <button type="button" onclick="closeModal('modal-forgot')" class="btn btn-outline">Batal</button>
+                <button type="button" onclick="handleForgotSubmit()" class="btn btn-primary">Kirim Tautan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST BANNER GLOBAL -->
+    <div id="toast-banner" class="toast-banner" style="display:none;">
+        <span id="toast-icon">✨</span>
+        <span id="toast-message">Pesan notifikasi</span>
+    </div>
+
+
+
+<script>
+/* =========================================================================
+   MATHVERSE STATE OBJECT (DATABASE SIMULASI IN-MEMORY)
+   ========================================================================= */
+const state = {
+    currentView: 'landing',
+    currentMaterialId: 2, // 1: Pecahan, 2: KPK & FPB, 3: Bangun Ruang
+
+    // 1. Data Siswa Aktif
+    student: {
+        name: 'Alya Putri',
+        username: 'alya_math',
+        grade: 'Kelas 5 SD',
+        world: 'Dunia 2 · Zona Petualang',
+        gender: 'Perempuan',
+        parentEmail: 'sinta.dewi@gmail.com',
+        plan: 'free', // 'free' atau 'premium'
+        streak: 5,
+        xp: 1500,
+        coins: 140,
+        avatar: '🦉',
+        ownedAvatars: ['🦉']
+    },
+
+    // 2. Data Materi Pembelajaran (Masing-masing memiliki Cerita/Materi, Video, Latihan, dan Kuis)
+    materials: {
+        1: {
+            id: 1,
+            grade: 'Kelas 4 SD',
+            name: 'Materi 1 · Pecahan Senilai & Desimal',
+            world: 'Dunia 1 · Zona Penjelajah',
+            desc: 'Belajar pecahan dengan potongan kue & pizza. 15 menit.',
+            videoTitle: 'Video Pembahasan: Konsep Dasar Pecahan Senilai',
+            host: 'Kak Mourin Aulia Renata',
+            illustration: '🍕 🍰 🥧',
+            heading: 'Petualangan Potongan Pizza: Konsep Pecahan Senilai',
+            story: 'Bunda memotong pizza menjadi 4 bagian sama besar. Alya memakan 2 potong (2/4). Apakah porsi pizza yang dimakan Alya sama nilainya dengan 1/2 bagian pizza?',
+            conceptNotes: [
+                'Pecahan senilai memiliki nilai yang sama meski angka pembilang dan penyebut berbeda.',
+                '1/2 = 2/4 = 3/6 = 4/8.',
+                'Kalikan atau bagikan pembilang dan penyebut dengan angka yang sama.'
+            ],
+            exerciseQuestion: 'Pecahan berapakah yang senilai dengan 2/3 jika pembilang dan penyebut sama-sama dikalikan 3?',
+            exerciseAnswer: '6/9',
+            exerciseHint: 'Kalikan pembilang (2x3) dan penyebut (3x3).',
+            quizQuestion: 'Manakah pecahan berikut yang senilai dengan 2/3?',
+            quizOptions: ['4/9', '6/9', '5/6', '8/15'],
+            quizCorrect: 1
+        },
+        2: {
+            id: 2,
+            grade: 'Kelas 5 SD',
+            name: 'Materi 2 · KPK & FPB Soal Cerita',
+            world: 'Dunia 2 · Zona Petualang',
+            desc: 'Belajar KPK lewat lampu mercusuar & jadwal piket. 15 menit.',
+            videoTitle: 'Video Pembahasan: Trik Cepat Soal Cerita KPK & FPB',
+            host: 'Kak Farhana Wahidiyah',
+            illustration: '💡 🏮 ⏱️',
+            heading: 'Petualangan Lampu Mercusuar: Konsep KPK',
+            story: 'Di sebuah pulau karang, Lampu Merah menyala tiap 6 detik sekali, sedangkan Lampu Biru menyala tiap 8 detik sekali. Pada detik keberapakah kedua lampu akan menyala bersamaan?',
+            conceptNotes: [
+                'Kelipatan 6: 6, 12, 18, 24, 30, 36, ...',
+                'Kelipatan 8: 8, 16, 24, 32, 40, ...',
+                'KPK(6, 8) = 24. Kedua lampu menyala bersamaan pada detik ke-24!'
+            ],
+            exerciseQuestion: 'Bima berlatih renang tiap 4 hari, Doni tiap 6 hari. Jika mereka berenang bersama hari ini, berapa hari lagi mereka berenang bersama kembali?',
+            exerciseAnswer: '12',
+            exerciseHint: 'Cari KPK dari 4 dan 6 (kelipatan terkecil yang sama).',
+            quizQuestion: 'Lampu merah menyala tiap 6 detik, lampu biru tiap 8 detik. Pada detik keberapakah kedua lampu akan menyala bersamaan untuk pertama kali?',
+            quizOptions: ['Detik ke-14', 'Detik ke-24', 'Detik ke-48', 'Detik ke-12'],
+            quizCorrect: 1
+        },
+        3: {
+            id: 3,
+            grade: 'Kelas 6 SD',
+            name: 'Materi 3 · Bangun Ruang Kubus & Balok',
+            world: 'Dunia 3 · Zona Master',
+            desc: 'Visualisasi 3D kubus, balok, dan jaring-jaring. 15 menit.',
+            videoTitle: 'Video Pembahasan: Menghitung Volume & Jaring-jaring Kubus',
+            host: 'Kak Rifalsya Dwi Putra S',
+            illustration: '🎲 📦 📐',
+            heading: 'Petualangan Kotak Misteri: Volume Kubus & Balok',
+            story: 'Sebuah kotak harta karun berbentuk kubus memiliki panjang rusuk 5 cm. Berapakah volume ruang di dalam kotak harta tersebut?',
+            conceptNotes: [
+                'Rumus Volume Kubus = rusuk x rusuk x rusuk (s³).',
+                'Volume = 5 x 5 x 5 = 125 cm³.',
+                'Kubus memiliki 6 sisi persegi yang kongruen dan 12 rusuk sama panjang.'
+            ],
+            exerciseQuestion: 'Jika sebuah kubus memiliki panjang rusuk 4 cm, berapakah volumenya (dalam cm³)?',
+            exerciseAnswer: '64',
+            exerciseHint: 'Gunakan rumus Volume = s x s x s = 4 x 4 x 4.',
+            quizQuestion: 'Berapakah jumlah sisi datar pada sebuah kubus?',
+            quizOptions: ['4 sisi', '6 sisi', '8 sisi', '12 sisi'],
+            quizCorrect: 1
+        }
+    },
+
+    // 3. Toko Kostum / Avatar
+    costumes: [
+        { id: 'owl', icon: '🦉', name: 'Burung Hantu Juara', price: 0, desc: 'Avatar resmi petualang' },
+        { id: 'astro', icon: '🚀', name: 'Astronot Cilik', price: 50, desc: 'Penjelajah galaksi angka' },
+        { id: 'wizard', icon: '🧙‍♂️', name: 'Penyihir Angka', price: 100, desc: 'Master trik matematika' },
+        { id: 'crown', icon: '👑', name: 'Mahkota Emas', price: 120, desc: 'Raja/Ratu ranking 1' },
+        { id: 'cat', icon: '🐱', name: 'Kucing Pintar', price: 75, desc: 'Cerdik dan gesit berhitung' }
+    ],
+
+    // 4. Tiga Fasilitator Resmi (Pendiri Pengajar)
+    facilitators: {
+        mourin: {
+            id: 'mourin',
+            name: 'Kak Mourin Aulia Renata',
+            nim: '20240803028',
+            grade: 'Kelas 4 SD',
+            email: 'mourin@mathverse.id',
+            roleName: 'Fasilitator Kelas 4 SD'
+        },
+        farhana: {
+            id: 'farhana',
+            name: 'Kak Farhana Wahidiyah',
+            nim: '20240803091',
+            grade: 'Kelas 5 SD',
+            email: 'farhana@mathverse.id',
+            roleName: 'Fasilitator Kelas 5 SD'
+        },
+        rifalsya: {
+            id: 'rifalsya',
+            name: 'Kak Rifalsya Dwi Putra S',
+            nim: '20240803101',
+            grade: 'Kelas 6 SD',
+            email: 'rifalsya@mathverse.id',
+            roleName: 'Fasilitator Kelas 6 SD'
+        }
+    },
+    currentFacilitatorKey: 'mourin',
+
+    // 5. Jadwal Live Class (Dibuat Admin, Dilengkapi Fasilitator)
+    liveSessions: [
+        {
+            id: 1,
+            grade: 'Kelas 4 SD',
+            day: 'Jumat, 5 Desember 2026',
+            time: '15:30 - 16:45 WIB',
+            topic: 'Pecahan Senilai &amp; Operasi Hitung',
+            host: 'Kak Mourin Aulia Renata',
+            zoomLink: 'https://zoom.us/j/88392019484',
+            pptLink: 'https://drive.google.com/mathverse-pecahan.pptx',
+            youtubeLink: 'https://youtu.be/mathverse-pecahan-4'
+        },
+        {
+            id: 2,
+            grade: 'Kelas 5 SD',
+            day: 'Sabtu, 6 Desember 2026',
+            time: '09:00 - 10:15 WIB',
+            topic: 'Kupas Tuntas Soal Cerita KPK &amp; FPB',
+            host: 'Kak Farhana Wahidiyah',
+            zoomLink: 'https://zoom.us/j/88392019485',
+            pptLink: 'https://drive.google.com/mathverse-kpk-fpb.pptx',
+            youtubeLink: 'https://youtu.be/mathverse-kpk-5'
+        },
+        {
+            id: 3,
+            grade: 'Kelas 6 SD',
+            day: 'Minggu, 7 Desember 2026',
+            time: '10:00 - 11:15 WIB',
+            topic: 'Volume &amp; Luas Permukaan Bangun Ruang',
+            host: 'Kak Rifalsya Dwi Putra S',
+            zoomLink: 'https://zoom.us/j/88392019486',
+            pptLink: 'https://drive.google.com/mathverse-bangun.pptx',
+            youtubeLink: 'https://youtu.be/mathverse-bangun-6'
+        }
+    ],
+
+    // 6. Tabel Video YouTube
+    videoList: [
+        {
+            id: 1,
+            title: 'Trik Cepat Soal Cerita KPK &amp; FPB',
+            grade: 'Kelas 5 SD',
+            host: 'Kak Farhana Wahidiyah',
+            url: 'https://youtu.be/kpk-fpb-trik',
+            verified: true
+        },
+        {
+            id: 2,
+            title: 'Visualisasi Bangun Ruang 3 Dimensi',
+            grade: 'Kelas 6 SD',
+            host: 'Kak Rifalsya Dwi Putra S',
+            url: 'https://youtu.be/bangun-ruang-3d',
+            verified: true
+        },
+        {
+            id: 3,
+            title: 'Konsep Dasar &amp; Pembuktian Pecahan Senilai',
+            grade: 'Kelas 4 SD',
+            host: 'Kak Mourin Aulia Renata',
+            url: 'https://youtu.be/pecahan-senilai-dasar',
+            verified: false
+        }
+    ],
+
+    // 7. Tabel User Pengguna
+    users: [
+        {
+            name: 'Alya Putri',
+            username: 'alya_math',
+            grade: 'Kelas 5 SD',
+            parentEmail: 'sinta.dewi@gmail.com',
+            plan: 'free',
+            xp: 1500,
+            streak: 5
+        },
+        {
+            name: 'Bima Satria',
+            username: 'bima_sd4',
+            grade: 'Kelas 4 SD',
+            parentEmail: 'hendra.satria@yahoo.com',
+            plan: 'premium',
+            xp: 2200,
+            streak: 8
+        },
+        {
+            name: 'Citra Kirana',
+            username: 'citra_k6',
+            grade: 'Kelas 6 SD',
+            parentEmail: 'rina.kirana@gmail.com',
+            plan: 'free',
+            xp: 980,
+            streak: 3
+        }
+    ],
+
+    // 8. Data Progress Siswa Per Kelas (Read-Only Fasilitator)
+    studentProgress: [
+        {
+            name: 'Bima Satria',
+            grade: 'Kelas 4 SD',
+            username: 'bima_sd4',
+            plan: 'premium',
+            pecahan: 95,
+            kpk: 90,
+            bangun: 85,
+            avg: 90.0,
+            liveAttendance: 'Hadir 4/4 Sesi'
+        },
+        {
+            name: 'Dewi Lestari',
+            grade: 'Kelas 4 SD',
+            username: 'dewi_sd4',
+            plan: 'free',
+            pecahan: 85,
+            kpk: 80,
+            bangun: 80,
+            avg: 81.6,
+            liveAttendance: 'Free (Belum Ikut)'
+        },
+        {
+            name: 'Alya Putri',
+            grade: 'Kelas 5 SD',
+            username: 'alya_math',
+            plan: 'free',
+            pecahan: 90,
+            kpk: 85,
+            bangun: 80,
+            avg: 85.0,
+            liveAttendance: 'Free (Belum Ikut)'
+        },
+        {
+            name: 'Doni Pratama',
+            grade: 'Kelas 5 SD',
+            username: 'doni_sd5',
+            plan: 'premium',
+            pecahan: 100,
+            kpk: 95,
+            bangun: 90,
+            avg: 95.0,
+            liveAttendance: 'Hadir 5/5 Sesi'
+        },
+        {
+            name: 'Citra Kirana',
+            grade: 'Kelas 6 SD',
+            username: 'citra_k6',
+            plan: 'free',
+            pecahan: 80,
+            kpk: 75,
+            bangun: 85,
+            avg: 80.0,
+            liveAttendance: 'Free (Belum Ikut)'
+        }
+    ],
+
+    // Kuis Aktif
+    currentQuiz: {
+        materialId: 2,
+        selectedIndex: null,
+        correctIndex: 1
+    }
+};
+
+
+/* =========================================================================
+   ROUTING & SWITCH VIEW (MANIPULASI DOM DENGAN CLASS .HIDDEN / DISPLAY)
+   ========================================================================= */
+const allViews = [
+    'landing',
+    'register',
+    'login',
+    'onboard-1',
+    'onboard-2',
+    'student',
+    'profile',
+    'guru-login',
+    'guru',
+    'admin-login',
+    'admin-dashboard'
+];
+
+function switchView(viewName) {
+    state.currentView = viewName;
+
+    allViews.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) {
+            if (v === viewName) {
+                el.classList.remove('hidden');
+                el.style.display = 'block';
+            } else {
+                el.classList.add('hidden');
+                el.style.display = 'none';
+            }
+        }
+    });
+
+    try {
+        window.location.hash = '#/' + viewName;
+    } catch(e) {}
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    refreshAllUI();
+}
+
+function scrollToElement(elemId) {
+    const el = document.getElementById(elemId);
+    if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+
+/* =========================================================================
+   REFRESH ALL UI (SYNCHRONIZE STATE KE SELURUH ELEMEN DOM)
+   ========================================================================= */
+function refreshAllUI() {
+    // 1. Topbar & Header Gamifikasi Siswa
+    const stdHeaderGrade = document.getElementById('student-header-grade');
+    if (stdHeaderGrade) stdHeaderGrade.textContent = state.student.grade;
+
+    const stdStreak = document.getElementById('student-header-streak');
+    if (stdStreak) stdStreak.textContent = state.student.streak;
+
+    const stdXp = document.getElementById('student-header-xp');
+    if (stdXp) stdXp.textContent = state.student.xp + ' XP';
+
+    const stdCoins = document.getElementById('student-header-coins');
+    if (stdCoins) stdCoins.textContent = state.student.coins;
+
+    const topAvatar = document.getElementById('student-topbar-avatar');
+    if (topAvatar) topAvatar.textContent = state.student.avatar;
+
+    const planTag = document.getElementById('student-plan-badge-tag');
+    if (planTag) {
+        if (state.student.plan === 'premium') {
+            planTag.className = 'badge-pill badge-purple-soft';
+            planTag.textContent = 'Paket: Premium ⭐ (Aktif)';
+        } else {
+            planTag.className = 'badge-pill badge-yellow';
+            planTag.textContent = 'Paket: Free (Gratis)';
+        }
+    }
+
+    const duniaSubWorld = document.getElementById('dunia-sub-world');
+    if (duniaSubWorld) duniaSubWorld.textContent = state.student.world;
+
+    // 2. Refresh Materi Aktif di Dashboard Siswa
+    selectActiveMaterial(state.currentMaterialId, false);
+
+    // 3. Halaman Profil
+    const profAvatar = document.getElementById('profile-avatar-display');
+    if (profAvatar) profAvatar.textContent = state.student.avatar;
+
+    const profName = document.getElementById('profile-display-name');
+    if (profName) profName.textContent = state.student.name;
+
+    const profGrade = document.getElementById('profile-display-grade');
+    if (profGrade) profGrade.textContent = state.student.grade;
+
+    const profPlan = document.getElementById('profile-display-plan');
+    if (profPlan) {
+        if (state.student.plan === 'premium') {
+            profPlan.className = 'badge-pill badge-purple-soft';
+            profPlan.textContent = 'Paket Premium ⭐';
+        } else {
+            profPlan.className = 'badge-pill badge-yellow';
+            profPlan.textContent = 'Paket Free';
+        }
+    }
+
+    const profStreak = document.getElementById('profile-stat-streak');
+    if (profStreak) profStreak.textContent = state.student.streak + ' Hari';
+
+    const profXp = document.getElementById('profile-stat-xp');
+    if (profXp) profXp.textContent = state.student.xp + ' XP';
+
+    const profCoins = document.getElementById('profile-stat-coins');
+    if (profCoins) profCoins.textContent = state.student.coins + ' Koin';
+
+    // 4. Toko Kostum Modal
+    const modalCoins = document.getElementById('modal-costume-coins');
+    if (modalCoins) modalCoins.textContent = state.student.coins;
+    renderCostumes();
+
+    // 5. Portal Fasilitator
+    renderFacilitatorPortal();
+
+    // 6. Portal Admin
+    renderAdminPortal();
+}
+
+
+/* =========================================================================
+   ONBOARDING LOGIC (03 PILIH KELAS & 04 SIAP BELAJAR)
+   ========================================================================= */
+function selectOnboardGrade(grade) {
+    state.student.grade = grade;
+    if (grade === 'Kelas 4 SD') {
+        state.student.world = 'Dunia 1 · Zona Penjelajah';
+        state.currentMaterialId = 1;
+        document.getElementById('gcard-4').classList.add('selected');
+        document.getElementById('gcard-5').classList.remove('selected');
+        document.getElementById('gcard-6').classList.remove('selected');
+        document.getElementById('radio-dot-4').textContent = '✓';
+        document.getElementById('radio-dot-5').textContent = '';
+        document.getElementById('radio-dot-6').textContent = '';
+    } else if (grade === 'Kelas 5 SD') {
+        state.student.world = 'Dunia 2 · Zona Petualang';
+        state.currentMaterialId = 2;
+        document.getElementById('gcard-4').classList.remove('selected');
+        document.getElementById('gcard-5').classList.add('selected');
+        document.getElementById('gcard-6').classList.remove('selected');
+        document.getElementById('radio-dot-4').textContent = '';
+        document.getElementById('radio-dot-5').textContent = '✓';
+        document.getElementById('radio-dot-6').textContent = '';
+    } else {
+        state.student.world = 'Dunia 3 · Zona Master';
+        state.currentMaterialId = 3;
+        document.getElementById('gcard-4').classList.remove('selected');
+        document.getElementById('gcard-5').classList.remove('selected');
+        document.getElementById('gcard-6').classList.add('selected');
+        document.getElementById('radio-dot-4').textContent = '';
+        document.getElementById('radio-dot-5').textContent = '';
+        document.getElementById('radio-dot-6').textContent = '✓';
+    }
+}
+
+function goOnboardStep2() {
+    const ob2Grade = document.getElementById('ob2-grade-title');
+    const ob2World = document.getElementById('ob2-world-title');
+    const ob2Icon = document.getElementById('ob2-icon');
+
+    if (ob2Grade) ob2Grade.textContent = state.student.grade;
+    if (ob2World) ob2World.textContent = state.student.world;
+    if (ob2Icon) {
+        if (state.student.grade === 'Kelas 4 SD') ob2Icon.textContent = '🧭';
+        else if (state.student.grade === 'Kelas 5 SD') ob2Icon.textContent = '🚩';
+        else ob2Icon.textContent = '👑';
+    }
+
+    switchView('onboard-2');
+}
+
+function finishOnboardingAndGoStudent() {
+    switchView('student');
+    showToast('🎉 Selamat datang di ' + state.student.world + '! Ayo mulai misi pertamamu!');
+}
+
+
+/* =========================================================================
+   AUTH HANDLERS (REGISTRASI ORANG TUA & LOGIN)
+   ========================================================================= */
+function selectPlanAndRegister(plan) {
+    state.student.plan = plan;
+    switchView('register');
+    showToast(plan === 'premium' ? 'Paket Premium dipilih!' : 'Paket Free dipilih!');
+}
+
+function handleGoogleRegisterMock() {
+    state.student.name = 'Alya Putri';
+    state.student.parentEmail = 'bunda.sinta@gmail.com';
+    showToast('Berhasil terhubung dengan Google! Silakan pilih kelas.');
+    switchView('onboard-1');
+}
+
+function handleRegisterSubmit(event) {
+    if (event) event.preventDefault();
+
+    const name = document.getElementById('reg-child-name').value.trim() || 'Alya Putri';
+    const parentEmail = document.getElementById('reg-parent-email').value.trim() || 'sinta.dewi@gmail.com';
+
+    state.student.name = name;
+    state.student.parentEmail = parentEmail;
+
+    // Tambah ke data users
+    const existing = state.users.find(u => u.name === name);
+    if (!existing) {
+        state.users.unshift({
+            name: name,
+            username: name.toLowerCase().replace(/\s+/g, '_'),
+            grade: state.student.grade,
+            parentEmail: parentEmail,
+            plan: state.student.plan,
+            xp: 1500,
+            streak: 5
+        });
+    }
+
+    showToast('Akun berhasil dibuat! Lanjutkan ke pemilihan kelas.');
+    switchView('onboard-1');
+}
+
+function handleLoginSubmit(event) {
+    if (event) event.preventDefault();
+    const ident = document.getElementById('login-identifier').value.trim();
+    if (ident) {
+        showToast('👋 Selamat datang kembali, ' + state.student.name + '!');
+        switchView('student');
+    }
+}
+
+function handleLogout() {
+    showToast('Anda telah keluar. Sampai jumpa lagi!');
+    switchView('landing');
+}
+
+function togglePassVisibility(inputId, btnId) {
+    const input = document.getElementById(inputId);
+    const btn = document.getElementById(btnId);
+    if (input && btn) {
+        if (input.type === 'password') {
+            input.type = 'text';
+            btn.textContent = 'Sembunyikan';
+        } else {
+            input.type = 'password';
+            btn.textContent = 'Tampilkan';
+        }
+    }
+}
+
+
+/* =========================================================================
+   ALUR DUOLINGO PER-MATERI: MATERI, VIDEO, LATIHAN, KUIS
+   ========================================================================= */
+function selectActiveMaterial(id, doToast) {
+    state.currentMaterialId = id;
+    const mat = state.materials[id] || state.materials[2];
+
+    const activeMateriName = document.getElementById('active-materi-name');
+    if (activeMateriName) activeMateriName.textContent = mat.name;
+
+    const cardMateriDesc = document.getElementById('card-materi-desc');
+    if (cardMateriDesc) cardMateriDesc.textContent = mat.desc;
+
+    const materiVideoTitle = document.getElementById('materi-video-card-title');
+    if (materiVideoTitle) materiVideoTitle.textContent = mat.videoTitle;
+
+    const materiVideoHost = document.getElementById('materi-video-host-name');
+    if (materiVideoHost) materiVideoHost.textContent = mat.host;
+
+    const timelineTitle = document.getElementById('timeline-materi-title');
+    if (timelineTitle) timelineTitle.textContent = mat.name;
+
+    // Update Tab Buttons
+    for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById('mat-tab-btn-' + i);
+        if (btn) {
+            if (i === id) btn.classList.add('active');
+            else btn.classList.remove('active');
+        }
+    }
+
+    if (doToast) {
+        showToast('Beralih ke ' + mat.name);
+    }
+}
+
+function openReadingModal() {
+    const mat = state.materials[state.currentMaterialId];
+    if (!mat) return;
+
+    document.getElementById('modal-reading-tag-title').textContent = mat.name;
+    document.getElementById('modal-reading-illustration').innerHTML = '<div style="font-size:54px;">' + mat.illustration + '</div>';
+    document.getElementById('modal-reading-heading').textContent = mat.heading;
+    document.getElementById('modal-reading-story').innerHTML = mat.story;
+
+    const modal = document.getElementById('modal-reading');
+    if (modal) modal.style.display = 'flex';
+}
+
+function openExerciseModal() {
+    const mat = state.materials[state.currentMaterialId];
+    if (!mat) return;
+
+    document.getElementById('exercise-question-title').textContent = mat.exerciseQuestion;
+    document.getElementById('inp-exercise-answer').value = '';
+    const fb = document.getElementById('exercise-feedback-box');
+    fb.style.display = 'none';
+
+    const modal = document.getElementById('modal-exercise');
+    if (modal) modal.style.display = 'flex';
+}
+
+function checkExerciseAnswer() {
+    const mat = state.materials[state.currentMaterialId];
+    const val = document.getElementById('inp-exercise-answer').value.trim();
+    const fb = document.getElementById('exercise-feedback-box');
+
+    if (!val) {
+        fb.style.display = 'block';
+        fb.style.background = '#FEF2F2';
+        fb.style.color = '#991B1B';
+        fb.innerHTML = 'Ketik jawabanmu terlebih dahulu!';
+        return;
+    }
+
+    if (val === mat.exerciseAnswer || (mat.id === 1 && (val === '6/9' || val === '2/3'))) {
+        fb.style.display = 'block';
+        fb.style.background = '#ECFDF5';
+        fb.style.color = '#065F46';
+        fb.innerHTML = '🎉 Benar sekali! Langkah penyelesaianmu tepat. Kamu siap untuk Kuis Harian!';
+        showToast('Jawaban benar! +10 XP');
+        state.student.xp += 10;
+        refreshAllUI();
+    } else {
+        fb.style.display = 'block';
+        fb.style.background = '#FEF2F2';
+        fb.style.color = '#991B1B';
+        fb.innerHTML = 'Jawaban belum tepat. ' + mat.exerciseHint;
+    }
+}
+
+
+/* =========================================================================
+   KUIS EVALUASI INTERAKTIF (+50 XP, +20 KOIN)
+   ========================================================================= */
+function openQuizModal(materialId) {
+    if (materialId) state.currentMaterialId = materialId;
+    const mat = state.materials[state.currentMaterialId];
+
+    state.currentQuiz.materialId = state.currentMaterialId;
+    state.currentQuiz.selectedIndex = null;
+    state.currentQuiz.correctIndex = mat.quizCorrect;
+
+    const modal = document.getElementById('modal-quiz');
+    if (modal) modal.style.display = 'flex';
+
+    document.getElementById('quiz-step-reading').style.display = 'block';
+    document.getElementById('quiz-step-questions').style.display = 'none';
+    document.getElementById('quiz-step-result').style.display = 'none';
+
+    document.getElementById('quiz-modal-level-title').textContent = mat.name;
+    document.getElementById('quiz-material-title').textContent = mat.heading;
+    document.getElementById('quiz-material-desc').innerHTML = mat.story;
+}
+
+function startQuizQuestions() {
+    const mat = state.materials[state.currentMaterialId];
+
+    document.getElementById('quiz-step-reading').style.display = 'none';
+    document.getElementById('quiz-step-questions').style.display = 'block';
+
+    const questionText = document.getElementById('quiz-question-text');
+    const optionsContainer = document.getElementById('quiz-options-container');
+    const feedbackBox = document.getElementById('quiz-feedback-box');
+    feedbackBox.style.display = 'none';
+
+    questionText.textContent = mat.quizQuestion;
+    state.currentQuiz.correctIndex = mat.quizCorrect;
+
+    optionsContainer.innerHTML = mat.quizOptions.map((opt, idx) => `
+        <button type="button" onclick="selectQuizAnswer(${idx})" id="quiz-opt-btn-${idx}" class="btn btn-outline" style="text-align:left; padding:12px 18px; font-size:13.5px; font-weight:700; border-radius:12px; display:flex; align-items:center; justify-content:space-between;">
+            <span>${String.fromCharCode(65 + idx)}. ${opt}</span>
+        </button>
+    `).join('');
+}
+
+function selectQuizAnswer(idx) {
+    state.currentQuiz.selectedIndex = idx;
+    const isCorrect = idx === state.currentQuiz.correctIndex;
+    const feedbackBox = document.getElementById('quiz-feedback-box');
+
+    for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById('quiz-opt-btn-' + i);
+        if (btn) {
+            btn.style.borderColor = 'var(--border-light)';
+            btn.style.background = '#FFFFFF';
+        }
+    }
+
+    const clickedBtn = document.getElementById('quiz-opt-btn-' + idx);
+    if (isCorrect) {
+        if (clickedBtn) {
+            clickedBtn.style.borderColor = '#10B981';
+            clickedBtn.style.background = '#ECFDF5';
+        }
+        feedbackBox.style.display = 'block';
+        feedbackBox.style.background = '#ECFDF5';
+        feedbackBox.style.color = '#065F46';
+        feedbackBox.style.border = '1px solid #A7F3D0';
+        feedbackBox.innerHTML = '🎉 Jawaban Benar! Pemahaman konsepmu sangat baik.';
+
+        setTimeout(() => {
+            document.getElementById('quiz-step-questions').style.display = 'none';
+            document.getElementById('quiz-step-result').style.display = 'block';
+        }, 900);
+    } else {
+        if (clickedBtn) {
+            clickedBtn.style.borderColor = '#EF4444';
+            clickedBtn.style.background = '#FEF2F2';
+        }
+        feedbackBox.style.display = 'block';
+        feedbackBox.style.background = '#FEF2F2';
+        feedbackBox.style.color = '#991B1B';
+        feedbackBox.style.border = '1px solid #FECACA';
+        feedbackBox.innerHTML = 'Jawaban kurang tepat. Periksa kembali kelipatan atau perhitungannya!';
+    }
+}
+
+function claimQuizRewardAndClose() {
+    state.student.xp += 50;
+    state.student.coins += 20;
+    closeModal('modal-quiz');
+    refreshAllUI();
+    showToast('✨ Hadiah +50 XP & +20 Koin berhasil ditambahkan!');
+}
+
+
+/* =========================================================================
+   PREMIUM UPGRADE & AKSES LIVE ZOOM / VIDEO
+   ========================================================================= */
+function openUpgradeModal() {
+    const modal = document.getElementById('modal-upgrade');
+    if (modal) modal.style.display = 'flex';
+}
+
+function handleConfirmUpgrade() {
+    state.student.plan = 'premium';
+    const u = state.users.find(x => x.username === state.student.username);
+    if (u) u.plan = 'premium';
+
+    closeModal('modal-upgrade');
+    refreshAllUI();
+    showToast('🎉 Selamat! Akun Anda kini berstatus PREMIUM! Akses Zoom dan Video telah dibuka!');
+}
+
+function handleStudentZoomClick() {
+    if (state.student.plan === 'premium') {
+        const modal = document.getElementById('modal-zoom');
+        if (modal) modal.style.display = 'flex';
+    } else {
+        showToast('⚠️ Sesi Live Class Zoom hanya untuk paket Premium. Silakan upgrade!');
+        openUpgradeModal();
+    }
+}
+
+function handleStudentVideoClick() {
+    if (state.student.plan === 'premium') {
+        const mat = state.materials[state.currentMaterialId];
+        if (mat) {
+            document.getElementById('modal-video-title').textContent = mat.videoTitle;
+            document.getElementById('modal-video-host').textContent = mat.host;
+        }
+        const modal = document.getElementById('modal-video');
+        if (modal) modal.style.display = 'flex';
+    } else {
+        showToast('⚠️ Video pembahasan eksklusif hanya untuk paket Premium. Silakan upgrade!');
+        openUpgradeModal();
+    }
+}
+
+
+/* =========================================================================
+   TOKO KOSTUM / AVATAR
+   ========================================================================= */
+function openCostumeModal() {
+    const modal = document.getElementById('modal-costume');
+    if (modal) {
+        modal.style.display = 'flex';
+        renderCostumes();
+    }
+}
+
+function renderCostumes() {
+    const container = document.getElementById('costume-items-container');
+    if (!container) return;
+
+    container.innerHTML = state.costumes.map(item => {
+        const isEquipped = state.student.avatar === item.icon;
+        const isOwned = state.student.ownedAvatars.includes(item.icon) || item.price === 0;
+
+        let actionButton = '';
+        if (isEquipped) {
+            actionButton = '<span class="badge-pill badge-purple-soft" style="font-size:11px;">✓ Terpasang</span>';
+        } else if (isOwned) {
+            actionButton = '<button type="button" onclick="equipCostume(\'' + item.icon + '\')" class="btn btn-primary" style="padding: 6px 14px; font-size:11.5px;">Pakai</button>';
+        } else {
+            actionButton = '<button type="button" onclick="buyCostume(\'' + item.id + '\')" class="btn btn-yellow" style="padding: 6px 14px; font-size:11.5px;">Beli (' + item.price + ' 🪙)</button>';
+        }
+
+        return `
+            <div class="mv-card" style="padding: 14px; display:flex; align-items:center; gap: 12px; border: 1.5px solid var(--border-light);">
+                <div style="font-size: 36px; width: 50px; height: 50px; display:flex; align-items:center; justify-content:center; background:#FAF5FF; border-radius:50%; border:2px solid var(--primary-border);">
+                    ${item.icon}
+                </div>
+                <div style="flex:1;">
+                    <strong style="font-size: 13px; display:block; color:var(--text-dark);">${item.name}</strong>
+                    <span style="font-size: 11px; color:var(--text-muted); display:block; margin-bottom:4px;">${item.desc}</span>
+                    <div>${actionButton}</div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function equipCostume(icon) {
+    state.student.avatar = icon;
+    refreshAllUI();
+    showToast('Avatar berhasil diganti menjadi ' + icon + '!');
+}
+
+function buyCostume(id) {
+    const item = state.costumes.find(c => c.id === id);
+    if (!item) return;
+
+    if (state.student.coins < item.price) {
+        showToast('Koin tidak cukup! Selesaikan kuis untuk mengumpulkan koin.');
+        return;
+    }
+
+    state.student.coins -= item.price;
+    state.student.ownedAvatars.push(item.icon);
+    state.student.avatar = item.icon;
+    refreshAllUI();
+    showToast('🎉 Berhasil membeli ' + item.name + ' seharga ' + item.price + ' Koin!');
+}
+
+
+/* =========================================================================
+   PORTAL FASILITATOR (PENDIRI SEBAGAI PENGAJAR)
+   ========================================================================= */
+function handleGuruSelectChange() {
+    const sel = document.getElementById('guru-login-select');
+    const emailInput = document.getElementById('guru-login-email');
+    if (sel && emailInput) {
+        const key = sel.value;
+        const fac = state.facilitators[key];
+        if (fac) {
+            emailInput.value = fac.email;
+        }
+    }
+}
+
+function handleGuruLoginSubmit(event) {
+    if (event) event.preventDefault();
+    const sel = document.getElementById('guru-login-select');
+    const key = sel ? sel.value : 'mourin';
+    state.currentFacilitatorKey = key;
+    switchView('guru');
+    showToast('Selamat datang, ' + state.facilitators[key].name + '!');
+}
+
+function switchGuruSubTab(tab) {
+    const tabJadwal = document.getElementById('guru-subpage-jadwal');
+    const tabProgress = document.getElementById('guru-subpage-progress');
+    const btnJadwal = document.getElementById('guru-tab-btn-jadwal');
+    const btnProgress = document.getElementById('guru-tab-btn-progress');
+
+    if (tab === 'jadwal') {
+        if (tabJadwal) tabJadwal.style.display = 'block';
+        if (tabProgress) tabProgress.style.display = 'none';
+        if (btnJadwal) btnJadwal.classList.add('active');
+        if (btnProgress) btnProgress.classList.remove('active');
+    } else {
+        if (tabJadwal) tabJadwal.style.display = 'none';
+        if (tabProgress) tabProgress.style.display = 'block';
+        if (btnJadwal) btnJadwal.classList.remove('active');
+        if (btnProgress) btnProgress.classList.add('active');
+    }
+}
+
+function renderFacilitatorPortal() {
+    const fac = state.facilitators[state.currentFacilitatorKey] || state.facilitators.mourin;
+
+    const nameDisplay = document.getElementById('guru-name-display');
+    if (nameDisplay) nameDisplay.textContent = fac.name;
+
+    const gradeDisplay = document.getElementById('guru-grade-display');
+    if (gradeDisplay) gradeDisplay.textContent = 'Pengajar ' + fac.grade;
+
+    const greeting = document.getElementById('guru-banner-greeting');
+    if (greeting) greeting.innerHTML = 'Halo, ' + fac.name.split(' ')[0] + ' ' + fac.name.split(' ')[1] + '! Anda mengampu ' + fac.grade;
+
+    const progressTag = document.getElementById('guru-progress-class-tag');
+    if (progressTag) progressTag.textContent = fac.grade;
+
+    const schedContainer = document.getElementById('guru-schedules-cards-container');
+    if (schedContainer) {
+        const mySessions = state.liveSessions.filter(s => s.grade === fac.grade || s.host.includes(fac.name.split(' ')[1]));
+        if (mySessions.length === 0) {
+            schedContainer.innerHTML = '<div style="padding:20px; text-align:center; color:var(--text-muted);">Belum ada jadwal live dari Admin untuk kelas Anda.</div>';
+        } else {
+            schedContainer.innerHTML = mySessions.map(s => `
+                <div class="mv-card" style="padding: 20px; border: 1.5px solid var(--border-light);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; flex-wrap:wrap; gap:8px;">
+                        <div>
+                            <span class="badge-pill badge-yellow" style="font-size:10.5px;">${s.grade}</span>
+                            <h3 style="font-size:16px; font-weight:800; margin: 4px 0 2px 0;">${s.topic}</h3>
+                            <span style="font-size:12px; color:var(--text-muted);">🗓️ ${s.day} · ⏰ ${s.time}</span>
+                        </div>
+                        <span class="badge-pill badge-purple-soft" style="font-size:11px;">Ditugaskan Admin</span>
+                    </div>
+
+                    <div class="grid-2" style="gap:12px; margin-bottom:14px;">
+                        <div>
+                            <label class="form-label" style="font-size:11.5px;">Tautan Zoom Meeting</label>
+                            <input type="url" id="guru-sched-zoom-${s.id}" class="form-input" value="${s.zoomLink}" placeholder="https://zoom.us/j/...">
+                        </div>
+                        <div>
+                            <label class="form-label" style="font-size:11.5px;">Tautan Materi PPT / Video YouTube</label>
+                            <input type="url" id="guru-sched-ppt-${s.id}" class="form-input" value="${s.pptLink}" placeholder="https://drive.google.com/...">
+                        </div>
+                    </div>
+
+                    <div style="text-align:right;">
+                        <button type="button" onclick="handleSaveGuruSchedule(${s.id})" class="btn btn-primary" style="padding: 8px 18px; font-size:12px; font-weight:800;">
+                            💾 Simpan Perubahan Jadwal
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+
+    const tbody = document.getElementById('guru-students-tbody');
+    if (tbody) {
+        const classStudents = state.studentProgress.filter(st => st.grade === fac.grade);
+        tbody.innerHTML = classStudents.map(st => `
+            <tr>
+                <td><strong>${st.name}</strong></td>
+                <td><code>@${st.username}</code></td>
+                <td>
+                    <span class="badge-pill ${st.plan === 'premium' ? 'badge-purple-soft' : 'badge-yellow'}" style="font-size:10px;">
+                        ${st.plan.toUpperCase()}
+                    </span>
+                </td>
+                <td><strong style="color: #10B981;">${st.pecahan}</strong></td>
+                <td><strong style="color: #10B981;">${st.kpk}</strong></td>
+                <td><strong style="color: #6366F1;">${st.bangun}</strong></td>
+                <td><strong>${st.avg.toFixed(1)}</strong></td>
+                <td><span style="font-size:11.5px; color:var(--text-muted);">${st.liveAttendance}</span></td>
+            </tr>
+        `).join('');
+    }
+}
+
+function handleSaveGuruSchedule(schedId) {
+    const zoomInp = document.getElementById('guru-sched-zoom-' + schedId);
+    const pptInp = document.getElementById('guru-sched-ppt-' + schedId);
+    const s = state.liveSessions.find(x => x.id === schedId);
+    if (s && zoomInp && pptInp) {
+        s.zoomLink = zoomInp.value;
+        s.pptLink = pptInp.value;
+        showToast('✓ Tautan Zoom & Materi untuk sesi #' + schedId + ' berhasil disimpan!');
+    }
+}
+
+
+/* =========================================================================
+   PORTAL ADMIN (SUPER ADMINISTRATOR: 3 TABEL KENDALI)
+   ========================================================================= */
+function handleAdminLoginSubmit(event) {
+    if (event) event.preventDefault();
+    const email = document.getElementById('inp-admin-login-email').value.trim();
+    if (email) {
+        switchView('admin-dashboard');
+        showToast('Selamat datang di Super Admin Mathverse!');
+    }
+}
+
+function switchAdminSubTab(tab) {
+    const pages = ['jadwal', 'video', 'users'];
+    pages.forEach(p => {
+        const pageEl = document.getElementById('adm-subpage-' + p);
+        const btnEl = document.getElementById('adm-tab-btn-' + p);
+        if (p === tab) {
+            if (pageEl) pageEl.style.display = 'block';
+            if (btnEl) btnEl.classList.add('active');
+        } else {
+            if (pageEl) pageEl.style.display = 'none';
+            if (btnEl) btnEl.classList.remove('active');
+        }
+    });
+}
+
+function handleAdminGradeSelectChange() {
+    const gradeSel = document.getElementById('adm-input-grade');
+    const hostSel = document.getElementById('adm-input-host');
+    if (gradeSel && hostSel) {
+        if (gradeSel.value === 'Kelas 4 SD') hostSel.value = 'Kak Mourin Aulia Renata';
+        else if (gradeSel.value === 'Kelas 5 SD') hostSel.value = 'Kak Farhana Wahidiyah';
+        else if (gradeSel.value === 'Kelas 6 SD') hostSel.value = 'Kak Rifalsya Dwi Putra S';
+    }
+}
+
+function handleAdminCreateSchedule(event) {
+    if (event) event.preventDefault();
+
+    const grade = document.getElementById('adm-input-grade').value;
+    const host = document.getElementById('adm-input-host').value;
+    const day = document.getElementById('adm-input-day').value.trim();
+    const time = document.getElementById('adm-input-time').value.trim();
+    const topic = document.getElementById('adm-input-topic').value.trim();
+
+    const newId = state.liveSessions.length > 0 ? Math.max(...state.liveSessions.map(s => s.id)) + 1 : 1;
+    state.liveSessions.push({
+        id: newId,
+        grade: grade,
+        host: host,
+        day: day,
+        time: time,
+        topic: topic,
+        zoomLink: 'https://zoom.us/j/mathverse-' + newId,
+        pptLink: 'https://drive.google.com/mathverse-sesi-' + newId,
+        youtubeLink: ''
+    });
+
+    renderAdminPortal();
+    showToast('✓ Jadwal Live Class baru berhasil diterbitkan untuk ' + host + '!');
+}
+
+function handleAdminDeleteSchedule(id) {
+    if (confirm('Apakah Anda yakin ingin menghapus jadwal live ini?')) {
+        state.liveSessions = state.liveSessions.filter(s => s.id !== id);
+        renderAdminPortal();
+        showToast('Jadwal berhasil dihapus!');
+    }
+}
+
+function handleAdminVerifyVideo(id) {
+    const v = state.videoList.find(x => x.id === id);
+    if (v) {
+        v.verified = !v.verified;
+        renderAdminPortal();
+        showToast(v.verified ? '✓ Video ' + v.title + ' telah disetujui (ACC)!' : 'Status verifikasi video dibatalkan.');
+    }
+}
+
+function handleAdminToggleUserPremium(username) {
+    const u = state.users.find(x => x.username === username);
+    if (u) {
+        u.plan = u.plan === 'premium' ? 'free' : 'premium';
+        if (username === state.student.username) {
+            state.student.plan = u.plan;
+        }
+        renderAdminPortal();
+        refreshAllUI();
+        showToast('Status paket user ' + u.name + ' diubah menjadi ' + u.plan.toUpperCase() + '!');
+    }
+}
+
+function handleAdminSendAllMonthlyEmails() {
+    const modal = document.getElementById('modal-email-report');
+    if (modal) {
+        modal.style.display = 'flex';
+        showToast('Preview laporan bulanan ke orang tua dibuka.');
+    }
+}
+
+function renderAdminPortal() {
+    const countTag = document.getElementById('adm-count-schedules');
+    if (countTag) countTag.textContent = state.liveSessions.length + ' Jadwal Aktif';
+
+    const tbodySched = document.getElementById('table-admin-schedules');
+    if (tbodySched) {
+        tbodySched.innerHTML = state.liveSessions.map(s => `
+            <tr>
+                <td><span class="badge-pill badge-yellow" style="font-size:10px;">${s.grade}</span></td>
+                <td><strong>${s.day}</strong></td>
+                <td><code>${s.time}</code></td>
+                <td>${s.topic}</td>
+                <td><strong>${s.host}</strong></td>
+                <td><a href="${s.zoomLink}" target="_blank" style="color:var(--primary); font-size:11.5px; text-decoration:none;">Buka Link ↗</a></td>
+                <td>
+                    <button type="button" onclick="handleAdminDeleteSchedule(${s.id})" class="btn btn-outline" style="padding:4px 10px; font-size:11px; color:#DC2626; border-color:#FECACA;">
+                        Hapus
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    const tbodyVideo = document.getElementById('table-admin-videos');
+    if (tbodyVideo) {
+        tbodyVideo.innerHTML = state.videoList.map(v => `
+            <tr>
+                <td><strong>${v.title}</strong></td>
+                <td><span class="badge-pill badge-yellow" style="font-size:10px;">${v.grade}</span></td>
+                <td>${v.host}</td>
+                <td><a href="${v.url}" target="_blank" style="color:var(--primary); font-size:11.5px; text-decoration:none;">Buka YouTube ↗</a></td>
+                <td>
+                    <span class="badge-pill ${v.verified ? 'badge-success' : 'badge-yellow'}" style="font-size:10.5px;">
+                        ${v.verified ? '✓ Terverifikasi (ACC)' : 'Menunggu Review'}
+                    </span>
+                </td>
+                <td>
+                    <button type="button" onclick="handleAdminVerifyVideo(${v.id})" class="btn ${v.verified ? 'btn-outline' : 'btn-primary'}" style="padding:5px 12px; font-size:11px;">
+                        ${v.verified ? 'Batalkan ACC' : 'ACC Video ✓'}
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    const tbodyUsers = document.getElementById('table-admin-users');
+    if (tbodyUsers) {
+        tbodyUsers.innerHTML = state.users.map(u => `
+            <tr>
+                <td><strong>${u.name}</strong></td>
+                <td><code>@${u.username}</code></td>
+                <td>${u.grade}</td>
+                <td>${u.parentEmail}</td>
+                <td>
+                    <span class="badge-pill ${u.plan === 'premium' ? 'badge-purple-soft' : 'badge-yellow'}" style="font-size:10.5px;">
+                        ${u.plan === 'premium' ? 'PREMIUM ⭐' : 'FREE'}
+                    </span>
+                </td>
+                <td><strong>${u.xp} XP</strong></td>
+                <td>
+                    <button type="button" onclick="handleAdminToggleUserPremium('${u.username}')" class="btn ${u.plan === 'premium' ? 'btn-outline' : 'btn-yellow'}" style="padding:5px 12px; font-size:11px; font-weight:800;">
+                        ${u.plan === 'premium' ? 'Turunkan ke Free' : 'ACC Jadi Premium ⭐'}
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+}
+
+
+/* =========================================================================
+   MODAL UTILITIES & TOAST BANNER
+   ========================================================================= */
+function closeModal(modalId) {
+    const el = document.getElementById(modalId);
+    if (el) el.style.display = 'none';
+}
+
+function openForgotModal() {
+    const el = document.getElementById('modal-forgot');
+    if (el) el.style.display = 'flex';
+}
+
+function handleForgotSubmit() {
+    const ident = document.getElementById('inp-forgot-ident');
+    if (ident && ident.value.trim()) {
+        closeModal('modal-forgot');
+        showToast('Tautan pemulihan kata sandi telah dikirimkan ke email terdaftar.');
+    }
+}
+
+let toastTimer = null;
+function showToast(msg, icon) {
+    const banner = document.getElementById('toast-banner');
+    const msgEl = document.getElementById('toast-message');
+    const iconEl = document.getElementById('toast-icon');
+    if (!banner || !msgEl) return;
+
+    if (icon && iconEl) iconEl.textContent = icon;
+    msgEl.innerHTML = msg;
+    banner.style.display = 'flex';
+
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        banner.style.display = 'none';
+    }, 4000);
+}
+
+
+/* =========================================================================
+   INITIALIZATION UPON DOM LOAD
+   ========================================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+    let initialView = 'landing';
+    const hash = window.location.hash.replace('#/', '').replace('#', '');
+    const pathname = window.location.pathname.toLowerCase();
+
+    if (pathname.includes('admin') || hash === 'admin' || hash === 'admin-dashboard') {
+        initialView = 'admin-login';
+    } else if (hash && allViews.includes(hash)) {
+        initialView = hash;
+    }
+
+    switchView(initialView);
+    refreshAllUI();
+});
+</script>
+
+
+</body>
 </html>

@@ -1,0 +1,284 @@
+// generator/view_admin.js
+// 5. PANEL ADMIN TERPISAH (LOGIN ADMIN & 3 TABEL: JADWAL LIVE, VERIFIKASI VIDEO, KELOLA USER & ACC PREMIUM)
+module.exports = `
+    <!-- =========================================================================
+         VIEW 5A: LOGIN ADMIN TERPISAH
+         ========================================================================= -->
+    <section id="view-admin-login" class="hidden" style="display:none; min-height: 100vh; background: var(--bg-cream);">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="mv-brand" onclick="switchView('landing')">
+                    <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                    <span>Mathverse</span>
+                    <span class="badge-pill badge-yellow" style="font-size: 11px;">Akses Administrator</span>
+                </div>
+                <div>
+                    <button type="button" onclick="switchView('landing')" class="btn btn-outline" style="padding: 7px 16px; font-size: 12px; font-weight:700;">
+                        ← Kembali ke Web Publik
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="auth-split-layout">
+            <!-- Kolom Kiri Hero Admin -->
+            <div class="auth-hero-panel" style="background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%);">
+                <div>
+                    <span class="badge-pill badge-yellow">Internal System Control</span>
+                </div>
+
+                <div style="text-align:center; padding: 24px 0;">
+                    <div style="font-size: 72px;">🛡️</div>
+                </div>
+
+                <div>
+                    <h2 style="font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 8px;">Portal Khusus Administrator</h2>
+                    <p class="serif-accent" style="color: var(--yellow); font-size: 15px; margin-bottom: 10px;">Pengendali jadwal, persetujuan video, dan aktivasi premium.</p>
+                    <p style="font-size: 12px; color: #C7D2FE;">Halaman ini terpisah dari portal publik dan hanya dapat diakses oleh administrator resmi Mathverse.</p>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan Form Login Admin -->
+            <div class="mv-card" style="padding: 30px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                    <div style="margin-bottom: 16px;">
+                        <span class="badge-pill badge-purple-soft">Login Super Admin</span>
+                    </div>
+
+                    <h1 style="font-size: 24px; font-weight: 800; margin-bottom: 4px;">Super Administrator</h1>
+                    <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 24px;">
+                        Masukkan email administrator dan kata sandi untuk membuka dashboard kendali penuh.
+                    </p>
+
+                    <form id="form-admin-login-standalone" onsubmit="handleAdminLoginSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label">Email Administrator</label>
+                            <input type="email" id="inp-admin-login-email" class="form-input pill-input" value="admin@mathverse.id" placeholder="admin@mathverse.id" required>
+                            <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 4px;">
+                                Akun master: <code>admin@mathverse.id</code>
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Kata Sandi</label>
+                            <div class="pass-wrap">
+                                <input type="password" id="inp-admin-login-pass" class="form-input pill-input" value="admin123" placeholder="Masukkan kata sandi" style="padding-right: 84px;" required>
+                                <button type="button" id="btn-toggle-admin-pass" onclick="togglePassVisibility('inp-admin-login-pass', 'btn-toggle-admin-pass')" class="pass-toggle-btn">Tampilkan</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width:100%; padding: 13px; margin-top: 8px; font-size: 13.5px; font-weight:800;">
+                            Buka Dashboard Admin ↗
+                        </button>
+                    </form>
+                </div>
+
+                <div style="margin-top: 24px; text-align: center; border-top: 1px solid var(--border-light); padding-top: 14px;">
+                    <a href="javascript:void(0)" onclick="switchView('landing')" style="font-size: 12px; color: var(--primary); text-decoration: none; font-weight: 700;">
+                        ← Kembali ke Halaman Publik (Landing Page)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================================================================
+         VIEW 5B: DASHBOARD ADMIN (3 TABEL UTAMA SESUAI PROMPT)
+         ========================================================================= -->
+    <section id="view-admin-dashboard" class="hidden" style="display:none; min-height: 100vh; background: var(--bg-cream);">
+        <!-- Topbar Admin -->
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div style="display:flex; align-items:center; gap: 12px;">
+                    <div class="mv-brand" onclick="switchView('admin-dashboard')">
+                        <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
+                        <span>Mathverse</span>
+                    </div>
+                    <span class="badge-pill badge-yellow">Super Admin</span>
+                    <span style="font-size: 11.5px; color: var(--text-muted); font-weight: 700;">Pengendali Penuh Sistem</span>
+                </div>
+
+                <div style="display:flex; align-items:center; gap: 12px;">
+                    <span style="font-size: 12.5px; font-weight: 800; color: var(--text-dark);">admin@mathverse.id</span>
+                    <button type="button" onclick="switchView('admin-login')" class="btn btn-outline" style="padding: 6px 14px; font-size: 12px; font-weight:700;">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sub-Navigation Tab Admin: 3 Tab Sesuai Prompt -->
+        <div style="background:#FFFFFF; border-bottom: 1px solid var(--border-light); position: sticky; top: 0; z-index: 50;">
+            <div class="container" style="display:flex; justify-content:space-between; align-items:center; padding: 8px 16px; overflow-x:auto;">
+                <div class="nav-pills" style="margin: 0; flex-wrap:nowrap; white-space:nowrap; gap: 8px;">
+                    <button id="adm-tab-btn-jadwal" type="button" onclick="switchAdminSubTab('jadwal')" class="nav-pill active">
+                        📹 1. Jadwal Live Class
+                    </button>
+                    <button id="adm-tab-btn-video" type="button" onclick="switchAdminSubTab('video')" class="nav-pill">
+                        ▶️ 2. Verifikasi Video YouTube
+                    </button>
+                    <button id="adm-tab-btn-users" type="button" onclick="switchAdminSubTab('users')" class="nav-pill">
+                        👥 3. Kelola User &amp; ACC Premium
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <main class="container" style="padding-top: 24px; padding-bottom: 60px; max-width: 980px;">
+
+            <!-- ==================== TABEL 1: JADWAL LIVE CLASS ==================== -->
+            <div id="adm-subpage-jadwal" class="admin-subpage">
+                <!-- Form Tambah Jadwal Baru -->
+                <div class="mv-card" style="padding: 22px; margin-bottom: 24px;">
+                    <span class="badge-pill badge-purple-soft" style="margin-bottom:6px;">Wewenang Super Admin</span>
+                    <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 4px;">Tambah Jadwal Live Class Baru</h3>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
+                        Tentukan kelas, hari/tanggal, jam tayang, topik, dan tugaskan ke salah satu dari 3 Fasilitator resmi.
+                    </p>
+
+                    <form id="form-adm-create-sched" onsubmit="handleAdminCreateSchedule(event)">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Tingkat Kelas</label>
+                                <select id="adm-input-grade" class="form-input" required onchange="handleAdminGradeSelectChange()">
+                                    <option value="Kelas 4 SD">Kelas 4 SD</option>
+                                    <option value="Kelas 5 SD" selected>Kelas 5 SD</option>
+                                    <option value="Kelas 6 SD">Kelas 6 SD</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tugaskan ke Fasilitator</label>
+                                <select id="adm-input-host" class="form-input" required>
+                                    <option value="Kak Mourin Aulia Renata">Kak Mourin Aulia Renata (Kelas 4)</option>
+                                    <option value="Kak Farhana Wahidiyah" selected>Kak Farhana Wahidiyah (Kelas 5)</option>
+                                    <option value="Kak Rifalsya Dwi Putra S">Kak Rifalsya Dwi Putra S (Kelas 6)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Hari &amp; Tanggal</label>
+                                <input type="text" id="adm-input-day" class="form-input" placeholder="contoh: Sabtu, 6 Desember 2026" value="Sabtu, 6 Desember 2026" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Waktu Pelaksanaan</label>
+                                <input type="text" id="adm-input-time" class="form-input" placeholder="contoh: 09:00 - 10:15 WIB" value="09:00 - 10:15 WIB" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Topik Pembahasan</label>
+                            <input type="text" id="adm-input-topic" class="form-input" placeholder="contoh: Kupas Tuntas KPK &amp; FPB Soal Cerita" value="Kupas Tuntas KPK &amp; FPB Soal Cerita" required>
+                        </div>
+
+                        <div style="text-align: right;">
+                            <button type="submit" class="btn btn-primary" style="padding: 10px 24px; font-weight: 800;">
+                                + Terbitkan Jadwal Live 🚀
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabel Jadwal Live Class -->
+                <div class="mv-card" style="padding: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+                        <h3 style="font-size: 16px; font-weight: 800; margin: 0;">Daftar Jadwal Live Class Aktif</h3>
+                        <span class="badge-pill badge-yellow" id="adm-count-schedules">3 Jadwal</span>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Kelas</th>
+                                    <th>Hari / Tanggal</th>
+                                    <th>Waktu</th>
+                                    <th>Topik</th>
+                                    <th>Fasilitator</th>
+                                    <th>Link Zoom</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-admin-schedules">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ==================== TABEL 2: VERIFIKASI VIDEO YOUTUBE ==================== -->
+            <div id="adm-subpage-video" class="admin-subpage" style="display:none;">
+                <div class="mv-card" style="padding: 24px;">
+                    <div style="margin-bottom: 16px;">
+                        <span class="badge-pill badge-yellow" style="margin-bottom:4px;">Kontrol Kualitas Materi</span>
+                        <h2 style="font-size: 18px; font-weight: 800;">2. Verifikasi Video Materi YouTube</h2>
+                        <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
+                            Periksa kelayakan rekaman dan materi video yang diunggah oleh para Fasilitator sebelum diterbitkan ke siswa Premium.
+                        </p>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Judul Video Pembahasan</th>
+                                    <th>Tingkat</th>
+                                    <th>Fasilitator Pengunggah</th>
+                                    <th>Tautan Video</th>
+                                    <th>Status Verifikasi</th>
+                                    <th>Aksi Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-admin-videos">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ==================== TABEL 3: KELOLA USER & ACC PREMIUM ==================== -->
+            <div id="adm-subpage-users" class="admin-subpage" style="display:none;">
+                <div class="mv-card" style="padding: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <span class="badge-pill badge-purple-soft" style="margin-bottom:4px;">Manajemen Pelanggan</span>
+                            <h2 style="font-size: 18px; font-weight: 800; margin: 0;">3. Kelola Pengguna &amp; ACC Status Premium</h2>
+                            <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
+                                Lihat seluruh akun siswa yang terdaftar oleh orang tua, dan ubah / ACC status paket langganan ke Premium.
+                            </p>
+                        </div>
+                        <button type="button" onclick="handleAdminSendAllMonthlyEmails()" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px; font-weight:700;">
+                            ✉️ Kirim Laporan Bulanan ke Semua Ortu
+                        </button>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Siswa</th>
+                                    <th>Username</th>
+                                    <th>Kelas</th>
+                                    <th>Email Orang Tua</th>
+                                    <th>Status Paket</th>
+                                    <th>Total XP</th>
+                                    <th>Tindakan / ACC</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-admin-users">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </section>
+`;

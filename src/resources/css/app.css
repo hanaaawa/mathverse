@@ -1,9 +1,38 @@
 @import 'tailwindcss';
+@import './global.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Fonts from Kigen */
+    --font-sans: 'Quicksand', ui-sans-serif, system-ui, sans-serif;
+    --font-quicksand: 'Quicksand', sans-serif;
+    --font-courgette: 'Courgette', cursive;
+
+    /* Primary & Secondary Brand Colors (Kigen Design System) */
+    --color-primary: #704fe6;
+    --color-primary-hover: #9b84ee;
+    --color-primary-soft: #dec8fe;
+    --color-secondary: #ffb802;
+    --color-secondary-hover: #ffbe17;
+    --color-secondary-soft: #ffd25d;
+    --color-black: #121212;
+    --color-grey: #636363;
+
+    /* Spacing Scale Tokens */
+    --spacing-1: 4px;
+    --spacing-2: 8px;
+    --spacing-3: 12px;
+    --spacing-4: 16px;
+    --spacing-5: 20px;
+    --spacing-6: 24px;
+    --spacing-7: 28px;
+    --spacing-8: 32px;
+    --spacing-10: 40px;
+    --spacing-12: 48px;
+    --spacing-16: 64px;
+    --spacing-20: 80px;
+    --spacing-24: 96px;
 }
