@@ -20,6 +20,62 @@ const fullSingleFileHtml = `<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mathverse — Petualangan Belajar Matematika SD</title>
     ${cssContent}
+    <style id="mathverse-animations">
+        /* Animasi transisi halus Fade-In + Slide-Up (0.3s, opacity 0->1, Y 20px->0) */
+        @keyframes mvFadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .mv-animate-in {
+            animation: mvFadeSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* Efek :hover & :active (mengecil halus saat diklik) pada tombol Sidebar & Quiz */
+        .lms-sidebar-btn,
+        .quiz-action-btn,
+        .dq-choice-btn {
+            transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+        .lms-sidebar-btn:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(99, 68, 232, 0.14);
+        }
+        .lms-sidebar-btn:active {
+            transform: scale(0.96);
+        }
+        .quiz-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(99, 68, 232, 0.26);
+        }
+        .quiz-action-btn:active {
+            transform: scale(0.96);
+        }
+        .dq-choice-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: #6344E8 !important;
+            box-shadow: 0 6px 16px rgba(99, 68, 232, 0.16);
+        }
+        .dq-choice-btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+        .quiz-card-interactive {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .quiz-card-interactive:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(99, 68, 232, 0.18);
+        }
+        .quiz-card-interactive:active {
+            transform: scale(0.98);
+        }
+    </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>

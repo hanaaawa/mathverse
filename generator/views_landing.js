@@ -213,7 +213,7 @@ module.exports = `
                                     <span style="color: var(--primary); font-weight: 800;">✓</span> <strong>Live Class Zoom Mingguan</strong> Bersama Fasilitator
                                 </li>
                                 <li style="display:flex; align-items:center; gap: 8px;">
-                                    <span style="color: var(--primary); font-weight: 800;">✓</span> <strong>Kuis &amp; Latihan Soal Tanpa Batas</strong>
+                                    <span style="color: var(--primary); font-weight: 800;">✓</span> <strong>Quiz Interaktif Tanpa Batas</strong>
                                 </li>
                                 <li style="display:flex; align-items:center; gap: 8px;">
                                     <span style="color: var(--primary); font-weight: 800;">✓</span> Laporan Bulanan Terperinci ke Email Orang Tua

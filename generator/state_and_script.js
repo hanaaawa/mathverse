@@ -318,6 +318,14 @@ const allViews = [
     'admin-dashboard'
 ];
 
+// Helper animasi halus Fade-In + Slide-Up (CSS murni .mv-animate-in, 0.3s)
+function triggerFadeSlideUp(el) {
+    if (!el) return;
+    el.classList.remove('mv-animate-in');
+    void el.offsetWidth; // Force reflow agar animasi selalu berulang dengan mulus
+    el.classList.add('mv-animate-in');
+}
+
 function switchView(viewName, skipHashUpdate) {
     state.currentView = viewName;
 
@@ -327,9 +335,11 @@ function switchView(viewName, skipHashUpdate) {
             if (v === viewName) {
                 el.classList.remove('hidden');
                 el.style.display = 'block';
+                triggerFadeSlideUp(el);
             } else {
                 el.classList.add('hidden');
                 el.style.display = 'none';
+                el.classList.remove('mv-animate-in');
             }
         }
     });
@@ -1195,21 +1205,23 @@ async function claimQuizRewardAndClose() {
 
 /* =========================================================================
    ALUR 1: NAVIGASI SIDEBAR DASHBOARD SISWA (GAYA CEREBRUM / LMS)
-   Berfungsi untuk berpindah antar tab di kanan (Beranda, Materi, LatSol, Live Class)
-   menggunakan toggle class .hidden
+   Berfungsi untuk berpindah antar tab di kanan (Beranda, Materi, Quiz, Live Class)
+   menggunakan toggle class .hidden + animasi Fade-In & Slide-Up (0.3s)
    ========================================================================= */
 function switchStudentLmsTab(tabName) {
-    const tabs = ['beranda', 'materi', 'latsol', 'live'];
+    const normalizedTab = tabName === 'latsol' ? 'quiz' : tabName;
+    const tabs = ['beranda', 'materi', 'quiz', 'live'];
 
     tabs.forEach(t => {
         const panel = document.getElementById('student-lms-' + t);
         const navBtn = document.getElementById('lms-nav-' + t);
 
-        if (t === tabName) {
-            // Tampilkan konten tab yang dipilih (hapus class .hidden)
+        if (t === normalizedTab) {
+            // Tampilkan konten tab yang dipilih + jalankan animasi Fade-In & Slide-Up
             if (panel) {
                 panel.classList.remove('hidden');
                 panel.style.display = 'block';
+                triggerFadeSlideUp(panel);
             }
             // Highlight tombol menu aktif di Sidebar kiri menjadi ungu (.btn-primary)
             if (navBtn) {
@@ -1222,6 +1234,7 @@ function switchStudentLmsTab(tabName) {
             if (panel) {
                 panel.classList.add('hidden');
                 panel.style.display = 'none';
+                panel.classList.remove('mv-animate-in');
             }
             // Kembalikan tombol menu lain menjadi .btn-outline
             if (navBtn) {
@@ -1235,10 +1248,20 @@ function switchStudentLmsTab(tabName) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Shortcut membuka Modal Baca Materi dari kotak-kotak Materi di Dashboard
+// Shortcut membuka Modal Baca Materi dari Dashboard + update progres Misi Harian
 function openMaterialById(materialId) {
     selectActiveMaterial(materialId, false);
     openReadingModal();
+
+    const readBar = document.getElementById('mission-read-bar');
+    const readStatus = document.getElementById('mission-read-status');
+    const readBadge = document.getElementById('mission-read-badge');
+    if (readBar) readBar.style.width = '100%';
+    if (readStatus) readStatus.textContent = '✓ Misi tercapai! Kamu sudah membaca rangkuman materi hari ini.';
+    if (readBadge) {
+        readBadge.className = 'badge-pill badge-success';
+        readBadge.textContent = '✓ Selesai';
+    }
 }
 
 // Shortcut membuka Video Pembahasan (terhubung dengan cek Premium & Xendit)
@@ -1249,13 +1272,13 @@ function openVideoById(materialId) {
 
 
 /* =========================================================================
-   ALUR 2: DATA & LOGIKA KUIS INTERAKTIF GAYA DUOLINGO (FULLSCREEN MODE GAME)
-   Alur Perpindahan Layar:
+   ALUR 2: DATA & LOGIKA QUIZ INTERAKTIF GAYA DUOLINGO (FULLSCREEN MODE GAME)
+   Alur Perpindahan Layar (disertai animasi Fade-In & Slide-Up 0.3s):
    Dashboard Siswa (#view-student)
-     --> [Klik Kuis KPK & FPB]
+     --> [Klik Mulai Kuis KPK & FPB]
      --> Sembunyikan Sidebar & Dashboard (.hidden), tampilkan #view-quiz-game
      --> Jawab 5 Soal (+10 XP jika benar warna HIJAU, salah warna MERAH)
-     --> [Klik Lanjut] sampai soal ke-5
+     --> [Klik Lanjut] sampai soal ke-5 (setiap soal masuk dengan Slide-Up halus)
      --> Tampilkan layar "Kuis Selesai!" (#dq-finish-stage) + simpan XP ke profil
      --> [Klik Kembali ke Dashboard] --> kembali ke #view-student
    ========================================================================= */
@@ -1263,7 +1286,7 @@ function openVideoById(materialId) {
 // Array of Objects berisi 5 pertanyaan per topik (pilihan ganda A, B, C)
 const duolingoQuizBank = {
     kpk_fpb: {
-        title: 'Kuis KPK & FPB',
+        title: 'Quiz KPK & FPB',
         level: 'Level 1',
         questions: [
             {
@@ -1299,7 +1322,7 @@ const duolingoQuizBank = {
         ]
     },
     pecahan: {
-        title: 'Kuis Pecahan',
+        title: 'Quiz Pecahan',
         level: 'Level 1',
         questions: [
             {
@@ -1335,7 +1358,7 @@ const duolingoQuizBank = {
         ]
     },
     bangun_ruang: {
-        title: 'Kuis Bangun Ruang',
+        title: 'Quiz Bangun Ruang',
         level: 'Level 1',
         questions: [
             {
@@ -1457,17 +1480,21 @@ function renderDuolingoQuestion() {
         nextBtnEl.textContent = (idx + 1 < total) ? 'Lanjut ➔' : 'Lihat Hasil Kuis 🏆';
     }
 
-    // Render 3 tombol pilihan ganda besar (A, B, C) menggunakan class bawaan .btn .btn-outline
+    // Render 3 tombol pilihan ganda besar (A, B, C) dengan efek :hover & :active (.dq-choice-btn)
     const optionsContainer = document.getElementById('dq-options-container');
     if (optionsContainer) {
         const letters = ['A', 'B', 'C'];
         optionsContainer.innerHTML = q.options.map((optText, optIdx) => {
-            return '<button type="button" id="dq-opt-' + optIdx + '" onclick="selectDuolingoAnswer(' + optIdx + ')" class="btn btn-outline" style="width:100%; justify-content:flex-start; padding: 16px 20px; font-size: 17px; font-weight: 800; border-radius: 16px; border: 2px solid var(--border-light); background: #FFFFFF; color: var(--text-dark); gap: 14px; transition: all 0.2s ease;">'
+            return '<button type="button" id="dq-opt-' + optIdx + '" onclick="selectDuolingoAnswer(' + optIdx + ')" class="btn btn-outline dq-choice-btn" style="width:100%; justify-content:flex-start; padding: 16px 20px; font-size: 17px; font-weight: 800; border-radius: 16px; border: 2px solid var(--border-light); background: #FFFFFF; color: var(--text-dark); gap: 14px;">'
                 + '<span style="width: 36px; height: 36px; border-radius: 50%; background: #F5F3FF; color: var(--primary); display:inline-flex; align-items:center; justify-content:center; font-size: 15px; font-weight: 800; flex-shrink:0;">' + letters[optIdx] + '</span>'
                 + '<span>' + optText + '</span>'
                 + '</button>';
         }).join('');
     }
+
+    // Mainkan animasi Fade-In & Slide-Up halus pada kartu soal setiap pindah pertanyaan
+    const qCardEl = document.getElementById('dq-question-card');
+    triggerFadeSlideUp(qCardEl);
 }
 
 // LANGKAH 3: Cek Jawaban Siswa
@@ -1484,7 +1511,10 @@ function selectDuolingoAnswer(choiceIdx) {
     // Kunci semua tombol pilihan setelah dijawab
     for (let i = 0; i < q.options.length; i++) {
         const btn = document.getElementById('dq-opt-' + i);
-        if (btn) btn.style.cursor = 'default';
+        if (btn) {
+            btn.disabled = true;
+            btn.style.cursor = 'default';
+        }
     }
 
     const clickedBtn = document.getElementById('dq-opt-' + choiceIdx);
@@ -1565,7 +1595,7 @@ async function showDuolingoFinishScreen() {
     const earnedXp = duolingoQuizState.sessionXp;
     const earnedCoins = duolingoQuizState.correctCount >= 3 ? 20 : 10;
 
-    // Sembunyikan stage soal, tampilkan stage "Kuis Selesai!"
+    // Sembunyikan stage soal, tampilkan stage "Kuis Selesai!" dengan animasi Fade-In & Slide-Up
     const qStage = document.getElementById('dq-question-stage');
     const fStage = document.getElementById('dq-finish-stage');
     if (qStage) {
@@ -1575,7 +1605,21 @@ async function showDuolingoFinishScreen() {
     if (fStage) {
         fStage.classList.remove('hidden');
         fStage.style.display = 'block';
+        triggerFadeSlideUp(fStage);
     }
+
+    // Update progres Misi Harian & Banner "Lanjutkan Belajar" di halaman Beranda
+    const missionBar = document.getElementById('mission-quiz-bar');
+    const missionStatus = document.getElementById('mission-quiz-status');
+    const missionBadge = document.getElementById('mission-quiz-badge');
+    const continueBar = document.getElementById('beranda-continue-bar');
+    if (missionBar) missionBar.style.width = '100%';
+    if (missionStatus) missionStatus.textContent = '✓ Misi Harian tercapai! 1 / 1 Quiz selesai hari ini.';
+    if (missionBadge) {
+        missionBadge.className = 'badge-pill badge-success';
+        missionBadge.textContent = '✓ Selesai';
+    }
+    if (continueBar) continueBar.style.width = '100%';
 
     // Isi rincian Total Skor, XP Didapat, dan Bonus Koin
     const scoreEl = document.getElementById('dq-final-score');
