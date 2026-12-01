@@ -310,6 +310,7 @@ const allViews = [
     'onboard-1',
     'onboard-2',
     'student',
+    'quiz-game',
     'profile',
     'guru-login',
     'guru',
@@ -372,6 +373,15 @@ function refreshAllUI() {
 
     const topAvatar = document.getElementById('student-topbar-avatar');
     if (topAvatar) topAvatar.textContent = state.student.avatar;
+
+    const sidebarAvatar = document.getElementById('student-sidebar-avatar');
+    if (sidebarAvatar) sidebarAvatar.textContent = state.student.avatar;
+
+    const sidebarName = document.getElementById('student-sidebar-name');
+    if (sidebarName) sidebarName.textContent = state.student.name;
+
+    const sidebarGrade = document.getElementById('student-sidebar-grade');
+    if (sidebarGrade) sidebarGrade.textContent = state.student.grade;
 
     const stdWelcomeName = document.getElementById('student-welcome-name');
     if (stdWelcomeName) stdWelcomeName.textContent = state.student.name;
@@ -1147,6 +1157,438 @@ async function claimQuizRewardAndClose() {
     closeModal('modal-quiz');
     refreshAllUI();
     showToast('✨ Hadiah +50 XP & +20 Koin berhasil ditambahkan & disimpan!');
+}
+
+
+/* =========================================================================
+   ALUR 1: NAVIGASI SIDEBAR DASHBOARD SISWA (GAYA CEREBRUM / LMS)
+   Berfungsi untuk berpindah antar tab di kanan (Beranda, Materi, LatSol, Live Class)
+   menggunakan toggle class .hidden
+   ========================================================================= */
+function switchStudentLmsTab(tabName) {
+    const tabs = ['beranda', 'materi', 'latsol', 'live'];
+
+    tabs.forEach(t => {
+        const panel = document.getElementById('student-lms-' + t);
+        const navBtn = document.getElementById('lms-nav-' + t);
+
+        if (t === tabName) {
+            // Tampilkan konten tab yang dipilih (hapus class .hidden)
+            if (panel) {
+                panel.classList.remove('hidden');
+                panel.style.display = 'block';
+            }
+            // Highlight tombol menu aktif di Sidebar kiri menjadi ungu (.btn-primary)
+            if (navBtn) {
+                navBtn.classList.remove('btn-outline');
+                navBtn.classList.add('btn-primary');
+                navBtn.style.fontWeight = '800';
+            }
+        } else {
+            // Sembunyikan tab lainnya (tambah class .hidden)
+            if (panel) {
+                panel.classList.add('hidden');
+                panel.style.display = 'none';
+            }
+            // Kembalikan tombol menu lain menjadi .btn-outline
+            if (navBtn) {
+                navBtn.classList.remove('btn-primary');
+                navBtn.classList.add('btn-outline');
+                navBtn.style.fontWeight = '700';
+            }
+        }
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Shortcut membuka Modal Baca Materi dari kotak-kotak Materi di Dashboard
+function openMaterialById(materialId) {
+    selectActiveMaterial(materialId, false);
+    openReadingModal();
+}
+
+// Shortcut membuka Video Pembahasan (terhubung dengan cek Premium & Xendit)
+function openVideoById(materialId) {
+    selectActiveMaterial(materialId, false);
+    handleStudentVideoClick();
+}
+
+
+/* =========================================================================
+   ALUR 2: DATA & LOGIKA KUIS INTERAKTIF GAYA DUOLINGO (FULLSCREEN MODE GAME)
+   Alur Perpindahan Layar:
+   Dashboard Siswa (#view-student)
+     --> [Klik Kuis KPK & FPB]
+     --> Sembunyikan Sidebar & Dashboard (.hidden), tampilkan #view-quiz-game
+     --> Jawab 5 Soal (+10 XP jika benar warna HIJAU, salah warna MERAH)
+     --> [Klik Lanjut] sampai soal ke-5
+     --> Tampilkan layar "Kuis Selesai!" (#dq-finish-stage) + simpan XP ke profil
+     --> [Klik Kembali ke Dashboard] --> kembali ke #view-student
+   ========================================================================= */
+
+// Array of Objects berisi 5 pertanyaan per topik (pilihan ganda A, B, C)
+const duolingoQuizBank = {
+    kpk_fpb: {
+        title: 'Kuis KPK & FPB',
+        level: 'Level 1',
+        questions: [
+            {
+                question: 'Berapakah KPK dari 4 dan 6?',
+                options: ['12', '24', '10'],
+                correctIndex: 0,
+                explanation: 'Kelipatan 4 = 4, 8, 12... dan kelipatan 6 = 6, 12... Jadi KPK-nya adalah 12!'
+            },
+            {
+                question: 'Berapakah FPB dari 12 dan 18?',
+                options: ['3', '6', '9'],
+                correctIndex: 1,
+                explanation: 'Faktor persekutuan terbesar yang bisa membagi habis 12 dan 18 adalah 6.'
+            },
+            {
+                question: 'Lampu A menyala setiap 3 detik dan Lampu B setiap 5 detik. Setiap berapa detik keduanya menyala bersamaan?',
+                options: ['8 detik', '15 detik', '30 detik'],
+                correctIndex: 1,
+                explanation: 'KPK dari 3 dan 5 adalah 3 × 5 = 15 detik!'
+            },
+            {
+                question: 'Berapakah FPB dari 20 dan 30?',
+                options: ['10', '5', '15'],
+                correctIndex: 0,
+                explanation: 'Faktor terbesar yang membagi habis 20 dan 30 adalah 10.'
+            },
+            {
+                question: 'Berapakah KPK dari 6 dan 8?',
+                options: ['14', '48', '24'],
+                correctIndex: 2,
+                explanation: 'Kelipatan 6 = 6, 12, 18, 24... dan kelipatan 8 = 8, 16, 24... Jadi KPK-nya 24!'
+            }
+        ]
+    },
+    pecahan: {
+        title: 'Kuis Pecahan',
+        level: 'Level 1',
+        questions: [
+            {
+                question: 'Pecahan manakah yang senilai dengan 1/2?',
+                options: ['2/4', '2/3', '1/4'],
+                correctIndex: 0,
+                explanation: '1/2 dikali 2 pada pembilang dan penyebut menghasilkan 2/4.'
+            },
+            {
+                question: 'Berapakah hasil dari 1/4 + 2/4?',
+                options: ['3/8', '3/4', '2/4'],
+                correctIndex: 1,
+                explanation: 'Penyebut sudah sama (4), cukup jumlahkan pembilang: 1 + 2 = 3, jadi 3/4.'
+            },
+            {
+                question: 'Bentuk paling sederhana dari pecahan 4/8 adalah...',
+                options: ['1/4', '2/3', '1/2'],
+                correctIndex: 2,
+                explanation: 'Bagi pembilang dan penyebut dengan 4: 4÷4 = 1 dan 8÷4 = 2, hasilnya 1/2.'
+            },
+            {
+                question: 'Berapakah hasil dari 5/6 - 2/6?',
+                options: ['3/6', '3/0', '7/6'],
+                correctIndex: 0,
+                explanation: '5 - 2 = 3 dengan penyebut tetap 6, hasilnya 3/6 (atau 1/2).'
+            },
+            {
+                question: 'Manakah pecahan yang nilainya PALING BESAR?',
+                options: ['1/5', '1/2', '1/4'],
+                correctIndex: 1,
+                explanation: 'Jika pembilangnya sama (1), semakin kecil penyebutnya maka nilainya makin besar. Jadi 1/2 paling besar!'
+            }
+        ]
+    },
+    bangun_ruang: {
+        title: 'Kuis Bangun Ruang',
+        level: 'Level 1',
+        questions: [
+            {
+                question: 'Sebuah kubus memiliki panjang rusuk 5 cm. Berapakah volumenya?',
+                options: ['25 cm³', '125 cm³', '100 cm³'],
+                correctIndex: 1,
+                explanation: 'Volume kubus = s × s × s = 5 × 5 × 5 = 125 cm³.'
+            },
+            {
+                question: 'Berapakah jumlah sisi yang dimiliki sebuah bangun kubus?',
+                options: ['6 sisi', '4 sisi', '8 sisi'],
+                correctIndex: 0,
+                explanation: 'Kubus memiliki 6 sisi berbentuk persegi yang sama besar.'
+            },
+            {
+                question: 'Sebuah balok memiliki panjang 6 cm, lebar 3 cm, dan tinggi 2 cm. Berapakah volumenya?',
+                options: ['11 cm³', '24 cm³', '36 cm³'],
+                correctIndex: 2,
+                explanation: 'Volume balok = p × l × t = 6 × 3 × 2 = 36 cm³.'
+            },
+            {
+                question: 'Bangun ruang yang memiliki alas dan tutup berbentuk lingkaran adalah...',
+                options: ['Tabung', 'Kubus', 'Limas'],
+                correctIndex: 0,
+                explanation: 'Tabung memiliki alas dan tutup berbentuk lingkaran yang sejajar.'
+            },
+            {
+                question: 'Berapakah jumlah rusuk pada sebuah bangun balok?',
+                options: ['8 rusuk', '12 rusuk', '6 rusuk'],
+                correctIndex: 1,
+                explanation: 'Balok (seperti kubus) memiliki tepat 12 rusuk.'
+            }
+        ]
+    }
+};
+
+// State khusus sesi Kuis Gaya Duolingo yang sedang berlangsung
+const duolingoQuizState = {
+    topicKey: 'kpk_fpb',
+    currentIndex: 0,
+    sessionXp: 0,
+    correctCount: 0,
+    answered: false,
+    rewardSaved: false
+};
+
+// LANGKAH 1 PERPINDAHAN LAYAR: Dashboard Siswa --> Layar Kuis Fullscreen (#view-quiz-game)
+function startDuolingoQuiz(topicKey) {
+    const selectedQuiz = duolingoQuizBank[topicKey] || duolingoQuizBank.kpk_fpb;
+
+    // Reset state kuis ke soal pertama (indeks 0)
+    duolingoQuizState.topicKey = topicKey && duolingoQuizBank[topicKey] ? topicKey : 'kpk_fpb';
+    duolingoQuizState.currentIndex = 0;
+    duolingoQuizState.sessionXp = 0;
+    duolingoQuizState.correctCount = 0;
+    duolingoQuizState.answered = false;
+    duolingoQuizState.rewardSaved = false;
+
+    // Set label topik & level pada header dan lingkaran tengah Duolingo
+    const topicLabel = document.getElementById('dq-topic-label');
+    const levelBadge = document.getElementById('dq-level-badge');
+    const sessionXpEl = document.getElementById('dq-session-xp');
+    if (topicLabel) topicLabel.textContent = selectedQuiz.title;
+    if (levelBadge) levelBadge.textContent = selectedQuiz.level;
+    if (sessionXpEl) sessionXpEl.textContent = '+0 XP';
+
+    // Pastikan Stage Pertanyaan tampil & Stage Selesai tersembunyi (.hidden)
+    const qStage = document.getElementById('dq-question-stage');
+    const fStage = document.getElementById('dq-finish-stage');
+    if (qStage) {
+        qStage.classList.remove('hidden');
+        qStage.style.display = 'block';
+    }
+    if (fStage) {
+        fStage.classList.add('hidden');
+        fStage.style.display = 'none';
+    }
+
+    // SEMBUNYIKAN Sidebar & Dashboard Siswa (.hidden), TAMPILKAN Layar Mode Game Kuis!
+    switchView('quiz-game');
+
+    // Render soal ke-1 dari 5
+    renderDuolingoQuestion();
+}
+
+// LANGKAH 2: Render Soal Aktif, Progress Bar (Soal ke-X dari 5), dan 3 Pilihan Ganda Besar
+function renderDuolingoQuestion() {
+    const quiz = duolingoQuizBank[duolingoQuizState.topicKey];
+    const total = quiz.questions.length;
+    const idx = duolingoQuizState.currentIndex;
+    const q = quiz.questions[idx];
+
+    duolingoQuizState.answered = false;
+
+    // Update Progress Bar di atas layar
+    const percent = Math.round(((idx + 1) / total) * 100);
+    const fillEl = document.getElementById('dq-progress-fill');
+    const progressTextEl = document.getElementById('dq-progress-text');
+    const qChipEl = document.getElementById('dq-q-chip');
+    const qTextEl = document.getElementById('dq-question-text');
+    const xpPopupEl = document.getElementById('dq-xp-popup');
+    const feedbackEl = document.getElementById('dq-feedback-box');
+    const nextBtnEl = document.getElementById('dq-next-btn');
+
+    if (fillEl) fillEl.style.width = percent + '%';
+    if (progressTextEl) progressTextEl.textContent = 'Soal ' + (idx + 1) + ' dari ' + total;
+    if (qChipEl) qChipEl.textContent = 'Pertanyaan ' + (idx + 1) + ' dari ' + total;
+    if (qTextEl) qTextEl.textContent = q.question;
+    if (xpPopupEl) xpPopupEl.textContent = '';
+
+    // Sembunyikan feedback & tombol "Lanjut" sampai siswa memilih jawaban
+    if (feedbackEl) {
+        feedbackEl.classList.add('hidden');
+        feedbackEl.style.display = 'none';
+    }
+    if (nextBtnEl) {
+        nextBtnEl.classList.add('hidden');
+        nextBtnEl.style.display = 'none';
+        nextBtnEl.textContent = (idx + 1 < total) ? 'Lanjut ➔' : 'Lihat Hasil Kuis 🏆';
+    }
+
+    // Render 3 tombol pilihan ganda besar (A, B, C) menggunakan class bawaan .btn .btn-outline
+    const optionsContainer = document.getElementById('dq-options-container');
+    if (optionsContainer) {
+        const letters = ['A', 'B', 'C'];
+        optionsContainer.innerHTML = q.options.map((optText, optIdx) => {
+            return '<button type="button" id="dq-opt-' + optIdx + '" onclick="selectDuolingoAnswer(' + optIdx + ')" class="btn btn-outline" style="width:100%; justify-content:flex-start; padding: 16px 20px; font-size: 17px; font-weight: 800; border-radius: 16px; border: 2px solid var(--border-light); background: #FFFFFF; color: var(--text-dark); gap: 14px; transition: all 0.2s ease;">'
+                + '<span style="width: 36px; height: 36px; border-radius: 50%; background: #F5F3FF; color: var(--primary); display:inline-flex; align-items:center; justify-content:center; font-size: 15px; font-weight: 800; flex-shrink:0;">' + letters[optIdx] + '</span>'
+                + '<span>' + optText + '</span>'
+                + '</button>';
+        }).join('');
+    }
+}
+
+// LANGKAH 3: Cek Jawaban Siswa
+// Benar -> Tombol berubah HIJAU + Muncul "+10 XP"
+// Salah -> Tombol berubah MERAH + Tampilkan tombol "Lanjut"
+function selectDuolingoAnswer(choiceIdx) {
+    if (duolingoQuizState.answered) return; // Cegah klik ganda
+    duolingoQuizState.answered = true;
+
+    const quiz = duolingoQuizBank[duolingoQuizState.topicKey];
+    const q = quiz.questions[duolingoQuizState.currentIndex];
+    const isCorrect = (choiceIdx === q.correctIndex);
+
+    // Kunci semua tombol pilihan setelah dijawab
+    for (let i = 0; i < q.options.length; i++) {
+        const btn = document.getElementById('dq-opt-' + i);
+        if (btn) btn.style.cursor = 'default';
+    }
+
+    const clickedBtn = document.getElementById('dq-opt-' + choiceIdx);
+    const correctBtn = document.getElementById('dq-opt-' + q.correctIndex);
+    const xpPopupEl = document.getElementById('dq-xp-popup');
+    const sessionXpEl = document.getElementById('dq-session-xp');
+    const feedbackEl = document.getElementById('dq-feedback-box');
+    const nextBtnEl = document.getElementById('dq-next-btn');
+
+    if (isCorrect) {
+        // JAWABAN BENAR: Tombol jadi HIJAU & tambah +10 XP
+        duolingoQuizState.sessionXp += 10;
+        duolingoQuizState.correctCount += 1;
+
+        if (clickedBtn) {
+            clickedBtn.style.background = '#10B981';
+            clickedBtn.style.borderColor = '#059669';
+            clickedBtn.style.color = '#FFFFFF';
+        }
+        if (xpPopupEl) xpPopupEl.textContent = '✨ +10 XP!';
+        if (sessionXpEl) sessionXpEl.textContent = '+' + duolingoQuizState.sessionXp + ' XP';
+
+        if (feedbackEl) {
+            feedbackEl.classList.remove('hidden');
+            feedbackEl.style.display = 'block';
+            feedbackEl.style.background = '#ECFDF5';
+            feedbackEl.style.color = '#065F46';
+            feedbackEl.style.border = '1.5px solid #A7F3D0';
+            feedbackEl.innerHTML = '🎉 Hebat! Jawaban Benar · <strong>+10 XP</strong><div style="font-size:12.5px; font-weight:600; margin-top:4px;">' + q.explanation + '</div>';
+        }
+    } else {
+        // JAWABAN SALAH: Tombol yang diklik jadi MERAH
+        if (clickedBtn) {
+            clickedBtn.style.background = '#EF4444';
+            clickedBtn.style.borderColor = '#DC2626';
+            clickedBtn.style.color = '#FFFFFF';
+        }
+        // Beri garis hijau tipis pada jawaban yang benar agar siswa tahu jawabannya
+        if (correctBtn) {
+            correctBtn.style.borderColor = '#10B981';
+            correctBtn.style.background = '#ECFDF5';
+        }
+        if (xpPopupEl) xpPopupEl.textContent = 'Tetap semangat! 💪';
+
+        if (feedbackEl) {
+            feedbackEl.classList.remove('hidden');
+            feedbackEl.style.display = 'block';
+            feedbackEl.style.background = '#FEF2F2';
+            feedbackEl.style.color = '#991B1B';
+            feedbackEl.style.border = '1.5px solid #FECACA';
+            feedbackEl.innerHTML = '❌ Kurang tepat! Jawaban benarnya adalah <strong>' + q.options[q.correctIndex] + '</strong>.<div style="font-size:12.5px; font-weight:600; margin-top:4px;">' + q.explanation + '</div>';
+        }
+    }
+
+    // Tampilkan tombol "Lanjut" untuk pindah ke soal berikutnya
+    if (nextBtnEl) {
+        nextBtnEl.classList.remove('hidden');
+        nextBtnEl.style.display = 'inline-flex';
+    }
+}
+
+// LANGKAH 4: Tombol "Lanjut" -> Pindah ke soal berikutnya atau Layar "Kuis Selesai!"
+function nextDuolingoQuestion() {
+    const quiz = duolingoQuizBank[duolingoQuizState.topicKey];
+    if (duolingoQuizState.currentIndex + 1 < quiz.questions.length) {
+        duolingoQuizState.currentIndex += 1;
+        renderDuolingoQuestion();
+    } else {
+        showDuolingoFinishScreen();
+    }
+}
+
+// LANGKAH 5 PERPINDAHAN LAYAR: Soal ke-5 Selesai --> Layar "Kuis Selesai!" (#dq-finish-stage)
+async function showDuolingoFinishScreen() {
+    const quiz = duolingoQuizBank[duolingoQuizState.topicKey];
+    const total = quiz.questions.length;
+    const score = Math.round((duolingoQuizState.correctCount / total) * 100);
+    const earnedXp = duolingoQuizState.sessionXp;
+    const earnedCoins = duolingoQuizState.correctCount >= 3 ? 20 : 10;
+
+    // Sembunyikan stage soal, tampilkan stage "Kuis Selesai!"
+    const qStage = document.getElementById('dq-question-stage');
+    const fStage = document.getElementById('dq-finish-stage');
+    if (qStage) {
+        qStage.classList.add('hidden');
+        qStage.style.display = 'none';
+    }
+    if (fStage) {
+        fStage.classList.remove('hidden');
+        fStage.style.display = 'block';
+    }
+
+    // Isi rincian Total Skor, XP Didapat, dan Bonus Koin
+    const scoreEl = document.getElementById('dq-final-score');
+    const correctEl = document.getElementById('dq-final-correct');
+    const xpEl = document.getElementById('dq-final-xp');
+    const coinsEl = document.getElementById('dq-final-coins');
+    const subtitleEl = document.getElementById('dq-finish-subtitle');
+
+    if (scoreEl) scoreEl.textContent = score + ' / 100';
+    if (correctEl) correctEl.textContent = duolingoQuizState.correctCount + ' dari ' + total + ' Benar';
+    if (xpEl) xpEl.textContent = '+' + earnedXp + ' XP';
+    if (coinsEl) coinsEl.textContent = '+' + earnedCoins + ' 🪙';
+    if (subtitleEl) {
+        subtitleEl.textContent = score >= 80
+            ? 'Luar biasa! Kamu menguasai ' + quiz.title + ' dengan sangat baik!'
+            : 'Bagus sekali! Terus berlatih agar skormu mencapai 100!';
+    }
+
+    // Tambahkan XP & Koin ke profil siswa + simpan permanen ke localStorage & Supabase
+    if (!duolingoQuizState.rewardSaved) {
+        duolingoQuizState.rewardSaved = true;
+        state.student.xp += earnedXp;
+        state.student.coins += earnedCoins;
+        saveToStorage();
+        refreshAllUI();
+        await syncProfileToSupabase();
+    }
+}
+
+// LANGKAH 6A: Tombol "X" di pojok kiri atas layar kuis -> Keluar kembali ke Dashboard
+function exitDuolingoQuiz() {
+    switchView('student');
+    showToast('Kembali ke Dashboard Siswa.');
+}
+
+// LANGKAH 6B: Tombol "Kembali ke Dashboard" di layar "Kuis Selesai!" -> Kembali ke Dashboard Siswa
+function finishDuolingoQuizToDashboard() {
+    switchView('student');
+    switchStudentLmsTab('beranda');
+    refreshAllUI();
+    showToast('🏆 Kuis selesai! +' + duolingoQuizState.sessionXp + ' XP telah ditambahkan ke profilmu!');
+}
+
+// Bonus: Tombol "Main Lagi" di layar Kuis Selesai
+function replayCurrentDuolingoQuiz() {
+    startDuolingoQuiz(duolingoQuizState.topicKey);
 }
 
 
