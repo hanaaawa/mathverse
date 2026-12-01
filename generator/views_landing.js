@@ -8,20 +8,20 @@ module.exports = `
         <!-- Navbar Publik -->
         <header class="topbar" style="position: sticky; top: 0; z-index: 100;">
             <div class="topbar-inner">
-                <div class="mv-brand" onclick="switchView('landing'); window.scrollTo(0,0);">
+                <div class="mv-brand" onclick="switchView('landing'); setLandingNavActive('beranda'); window.scrollTo({top:0, behavior:'smooth'});">
                     <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
                     <span>Mathverse</span>
                 </div>
 
                 <!-- Menu Tengah -->
                 <nav class="nav-pills" style="margin: 0; gap: 8px;">
-                    <button type="button" onclick="switchView('landing'); window.scrollTo(0,0);" class="nav-pill active">
+                    <button type="button" id="landing-nav-beranda" onclick="switchView('landing'); setLandingNavActive('beranda'); window.scrollTo({top:0, behavior:'smooth'});" class="nav-pill active">
                         Beranda
                     </button>
-                    <button type="button" onclick="scrollToElement('sec-tentang')" class="nav-pill">
+                    <button type="button" id="landing-nav-tentang" onclick="scrollToElement('sec-tentang', 'tentang')" class="nav-pill">
                         Tentang Kami
                     </button>
-                    <button type="button" onclick="scrollToElement('sec-paket')" class="nav-pill">
+                    <button type="button" id="landing-nav-paket" onclick="scrollToElement('sec-paket', 'paket')" class="nav-pill">
                         Paket Belajar
                     </button>
                 </nav>

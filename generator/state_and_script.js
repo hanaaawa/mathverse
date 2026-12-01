@@ -346,12 +346,45 @@ function switchView(viewName, skipHashUpdate) {
     refreshAllUI();
 }
 
-function scrollToElement(elemId) {
+function setLandingNavActive(navKey) {
+    const keys = ['beranda', 'tentang', 'paket'];
+    keys.forEach(k => {
+        const btn = document.getElementById('landing-nav-' + k);
+        if (btn) {
+            if (k === navKey) btn.classList.add('active');
+            else btn.classList.remove('active');
+        }
+    });
+}
+
+let landingScrollLockUntil = 0;
+function scrollToElement(elemId, navKey) {
+    if (navKey) {
+        setLandingNavActive(navKey);
+        landingScrollLockUntil = Date.now() + 800;
+    }
     const el = document.getElementById(elemId);
     if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 }
+
+// Otomatis ubah warna menu navbar (Beranda / Tentang Kami / Paket Belajar) saat user scroll
+window.addEventListener('scroll', () => {
+    if (state.currentView !== 'landing' || Date.now() < landingScrollLockUntil) return;
+    const secTentang = document.getElementById('sec-tentang');
+    const secPaket = document.getElementById('sec-paket');
+    if (!secTentang || !secPaket) return;
+
+    const scrollPos = window.scrollY + 180;
+    if (scrollPos >= secPaket.offsetTop) {
+        setLandingNavActive('paket');
+    } else if (scrollPos >= secTentang.offsetTop) {
+        setLandingNavActive('tentang');
+    } else {
+        setLandingNavActive('beranda');
+    }
+});
 
 
 /* =========================================================================

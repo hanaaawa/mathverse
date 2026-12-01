@@ -1153,20 +1153,20 @@
         <!-- Navbar Publik -->
         <header class="topbar" style="position: sticky; top: 0; z-index: 100;">
             <div class="topbar-inner">
-                <div class="mv-brand" onclick="switchView('landing'); window.scrollTo(0,0);">
+                <div class="mv-brand" onclick="switchView('landing'); setLandingNavActive('beranda'); window.scrollTo({top:0, behavior:'smooth'});">
                     <div class="mv-logo-grid"><span></span><span></span><span></span><span></span></div>
                     <span>Mathverse</span>
                 </div>
 
                 <!-- Menu Tengah -->
                 <nav class="nav-pills" style="margin: 0; gap: 8px;">
-                    <button type="button" onclick="switchView('landing'); window.scrollTo(0,0);" class="nav-pill active">
+                    <button type="button" id="landing-nav-beranda" onclick="switchView('landing'); setLandingNavActive('beranda'); window.scrollTo({top:0, behavior:'smooth'});" class="nav-pill active">
                         Beranda
                     </button>
-                    <button type="button" onclick="scrollToElement('sec-tentang')" class="nav-pill">
+                    <button type="button" id="landing-nav-tentang" onclick="scrollToElement('sec-tentang', 'tentang')" class="nav-pill">
                         Tentang Kami
                     </button>
-                    <button type="button" onclick="scrollToElement('sec-paket')" class="nav-pill">
+                    <button type="button" id="landing-nav-paket" onclick="scrollToElement('sec-paket', 'paket')" class="nav-pill">
                         Paket Belajar
                     </button>
                 </nav>
@@ -4075,12 +4075,45 @@ function switchView(viewName, skipHashUpdate) {
     refreshAllUI();
 }
 
-function scrollToElement(elemId) {
+function setLandingNavActive(navKey) {
+    const keys = ['beranda', 'tentang', 'paket'];
+    keys.forEach(k => {
+        const btn = document.getElementById('landing-nav-' + k);
+        if (btn) {
+            if (k === navKey) btn.classList.add('active');
+            else btn.classList.remove('active');
+        }
+    });
+}
+
+let landingScrollLockUntil = 0;
+function scrollToElement(elemId, navKey) {
+    if (navKey) {
+        setLandingNavActive(navKey);
+        landingScrollLockUntil = Date.now() + 800;
+    }
     const el = document.getElementById(elemId);
     if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 }
+
+// Otomatis ubah warna menu navbar (Beranda / Tentang Kami / Paket Belajar) saat user scroll
+window.addEventListener('scroll', () => {
+    if (state.currentView !== 'landing' || Date.now() < landingScrollLockUntil) return;
+    const secTentang = document.getElementById('sec-tentang');
+    const secPaket = document.getElementById('sec-paket');
+    if (!secTentang || !secPaket) return;
+
+    const scrollPos = window.scrollY + 180;
+    if (scrollPos >= secPaket.offsetTop) {
+        setLandingNavActive('paket');
+    } else if (scrollPos >= secTentang.offsetTop) {
+        setLandingNavActive('tentang');
+    } else {
+        setLandingNavActive('beranda');
+    }
+});
 
 
 /* =========================================================================
