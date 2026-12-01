@@ -353,69 +353,129 @@ module.exports = `
 
 
                 <!-- ===============================================================
-                     TAB 3: QUIZ (ARENA QUIZ INTERAKTIF MODE GAME DUOLINGO)
+                     TAB 3: QUIZ — JALUR BULAT BERKELOK GAYA DUOLINGO
+                     Setiap bulatan = 1 Level berisi 5 Soal Interaktif!
                      =============================================================== -->
                 <div id="student-lms-quiz" class="hidden" style="display:none;">
-                    <div style="margin-bottom: 20px;">
-                        <h2 style="font-size: 22px; font-weight: 800; color: var(--text-dark); margin: 0 0 4px 0;">
-                            🎯 Quiz — Arena Permainan Matematika
-                        </h2>
-                        <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
-                            Pilih paket Quiz di bawah ini untuk masuk ke <strong>Mode Game Layar Penuh</strong> (5 soal · +10 XP tiap jawaban benar).
-                        </p>
+
+                    <!-- Selector Unit / Bab Materi (Unit 1 Pecahan, Unit 2 KPK & FPB, Unit 3 Bangun Ruang) -->
+                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: 12px; margin-bottom: 18px;">
+                        <div style="display:flex; gap: 8px; flex-wrap:wrap;">
+                            <button type="button" id="duo-unit-tab-pecahan" onclick="selectDuolingoUnit('pecahan')" class="btn btn-outline quiz-action-btn" style="padding: 9px 16px; font-size: 13px; font-weight: 800; border-radius: 999px;">
+                                🍕 Unit 1 · Pecahan
+                            </button>
+                            <button type="button" id="duo-unit-tab-kpk_fpb" onclick="selectDuolingoUnit('kpk_fpb')" class="btn btn-primary quiz-action-btn" style="padding: 9px 16px; font-size: 13px; font-weight: 800; border-radius: 999px;">
+                                🔢 Unit 2 · KPK &amp; FPB
+                            </button>
+                            <button type="button" id="duo-unit-tab-bangun_ruang" onclick="selectDuolingoUnit('bangun_ruang')" class="btn btn-outline quiz-action-btn" style="padding: 9px 16px; font-size: 13px; font-weight: 800; border-radius: 999px;">
+                                📦 Unit 3 · Bangun Ruang
+                            </button>
+                        </div>
+                        <span class="badge-pill badge-yellow" style="font-size: 11.5px; font-weight: 800;">⭐ 5 Bulatan · 5 Soal per Bulatan</span>
                     </div>
 
-                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
-                        <!-- Quiz Utama: KPK & FPB -->
-                        <div class="mv-card quiz-card-interactive" onclick="startDuolingoQuiz('kpk_fpb')" style="padding: 24px; cursor:pointer; border: 2px solid #FFCE47; background: linear-gradient(135deg, #6344E8 0%, #4C2FD6 100%); color: #FFFFFF; box-shadow: 0 12px 28px rgba(99,68,232,0.26); display:flex; flex-direction:column; justify-content:space-between; gap: 16px;">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-                                    <span class="badge-pill badge-yellow" style="font-size: 11px; font-weight: 800;">🎮 Mode Game · Level 1</span>
-                                    <span style="font-size: 12px; font-weight: 800; color: #FFCE47;">⚡ +50 XP Max</span>
+                    <!-- Layout 2 Kolom Persis Gaya Duolingo (Kiri: Banner Unit + Jalur Bulat Berkelok, Kanan: Liga & Misi Harian) -->
+                    <div style="display:flex; flex-wrap:wrap; gap: 24px; align-items:flex-start;">
+
+                        <!-- KOLOM KIRI: BANNER UNIT UNGU + JALUR BULAT-BULAT BERKELOK -->
+                        <div style="flex: 1.65 1 400px; min-width: 280px;">
+
+                            <!-- Banner Unit Gaya Duolingo (Ungu Mathverse + Tombol Buku Panduan) -->
+                            <div style="background: linear-gradient(135deg, #6344E8 0%, #5838CC 100%); color: #FFFFFF; border-radius: 20px; padding: 20px 24px; margin-bottom: 34px; box-shadow: 0 6px 0 #4326B0, 0 12px 26px rgba(99,68,232,0.25); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 14px;">
+                                <div>
+                                    <div id="duo-unit-sub" style="font-size: 12px; font-weight: 800; letter-spacing: 0.6px; color: #FEF08A; text-transform: uppercase; margin-bottom: 4px;">
+                                        ← BAGIAN 1, UNIT 2 · 5 LEVEL (25 SOAL)
+                                    </div>
+                                    <h2 id="duo-unit-title" style="font-size: 21px; font-weight: 800; color: #FFFFFF; margin: 0;">
+                                        KPK &amp; FPB — Petualangan Kelipatan
+                                    </h2>
                                 </div>
-                                <h3 style="font-size: 20px; font-weight: 800; color: #FFFFFF; margin: 0 0 8px 0;">Quiz KPK &amp; FPB</h3>
-                                <p style="font-size: 13px; color: #E0E7FF; margin: 0; line-height: 1.5;">
-                                    5 soal pilihan ganda interaktif seputar KPK, FPB, dan soal cerita kehidupan sehari-hari.
-                                </p>
+
+                                <button type="button" onclick="openCurrentUnitGuide()" class="btn quiz-action-btn" style="background: rgba(255,255,255,0.16); color: #FFFFFF; border: 2px solid rgba(255,255,255,0.45); border-bottom-width: 4px; padding: 10px 16px; font-size: 12.5px; font-weight: 800; border-radius: 14px; display:inline-flex; align-items:center; gap: 8px;">
+                                    <span>📖</span> <span>BUKU PANDUAN</span>
+                                </button>
                             </div>
-                            <button type="button" onclick="event.stopPropagation(); startDuolingoQuiz('kpk_fpb')" class="btn btn-yellow quiz-action-btn" style="width:100%; padding: 12px; font-size: 13.5px; font-weight: 800; border-radius: 14px;">
-                                Mulai Kuis KPK &amp; FPB 🚀
-                            </button>
+
+                            <!-- Jalur Bulat-Bulat Berkelok (Dirender Dinamis oleh JS: 5 Bulatan Level + Peti Bonus + Maskot) -->
+                            <div id="duo-path-container" style="position:relative; padding: 14px 10px 44px; min-height: 540px;"></div>
                         </div>
 
-                        <!-- Quiz 2: Pecahan -->
-                        <div class="mv-card quiz-card-interactive" onclick="startDuolingoQuiz('pecahan')" style="padding: 24px; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap: 16px;">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-                                    <span class="badge-pill badge-purple-soft" style="font-size: 11px; font-weight: 800;">🎯 Quiz · 5 Soal</span>
-                                    <span style="font-size: 12px; font-weight: 800; color: var(--primary);">⚡ +50 XP Max</span>
+                        <!-- KOLOM KANAN: LIGA MATHVERSE & MISI HARIAN (GAYA DUOLINGO) -->
+                        <div style="flex: 1 1 260px; min-width: 250px; display:flex; flex-direction:column; gap: 18px;">
+
+                            <!-- Kartu Liga -->
+                            <div class="mv-card" style="padding: 20px; border: 1.5px solid #E4E4E7; border-radius: 20px; background: #FFFFFF;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+                                    <strong style="font-size: 15.5px; color: #18181B;">Liga Safir 🏆</strong>
+                                    <button type="button" onclick="switchView('profile')" style="background:none; border:none; color: #6344E8; font-size: 12px; font-weight: 800; cursor:pointer;">LIHAT LIGA</button>
                                 </div>
-                                <h3 style="font-size: 20px; font-weight: 800; margin: 0 0 8px 0;">Quiz Pecahan</h3>
-                                <p style="font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5;">
-                                    5 soal pecahan senilai, menyederhanakan pecahan, dan penjumlahan pecahan.
-                                </p>
+                                <div style="display:flex; align-items:center; gap: 14px;">
+                                    <div style="width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #6344E8 0%, #9B84EE 100%); color: #FFCE47; font-size: 26px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow: 0 4px 12px rgba(99,68,232,0.25);">
+                                        🛡️
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 14.5px; font-weight: 800; color: #18181B; margin-bottom: 2px;">Kamu di peringkat #3</div>
+                                        <div style="font-size: 12px; color: #636363; line-height: 1.4;">Selesaikan bulatan Quiz untuk naik ke peringkat #1 minggu ini!</div>
+                                    </div>
+                                </div>
                             </div>
-                            <button type="button" onclick="event.stopPropagation(); startDuolingoQuiz('pecahan')" class="btn btn-primary quiz-action-btn" style="width:100%; padding: 12px; font-size: 13.5px; font-weight: 800; border-radius: 14px;">
-                                Mulai Quiz Pecahan 🎮
-                            </button>
+
+                            <!-- Kartu Misi Harian (Dengan Bar Progres & Peti Harta Karun) -->
+                            <div class="mv-card" style="padding: 20px; border: 1.5px solid #E4E4E7; border-radius: 20px; background: #FFFFFF;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
+                                    <strong style="font-size: 15.5px; color: #18181B;">Misi Harian</strong>
+                                    <button type="button" onclick="switchStudentLmsTab('beranda')" style="background:none; border:none; color: #6344E8; font-size: 12px; font-weight: 800; cursor:pointer;">LIHAT SEMUA</button>
+                                </div>
+
+                                <div style="display:flex; flex-direction:column; gap: 16px;">
+                                    <!-- Misi Quiz 1 -->
+                                    <div style="display:flex; align-items:center; gap: 12px;">
+                                        <div style="font-size: 26px; flex-shrink:0;">🔥</div>
+                                        <div style="flex:1;">
+                                            <div style="font-size: 13px; font-weight: 800; color: #18181B; margin-bottom: 6px;">Perpanjang runtunanmu</div>
+                                            <div style="display:flex; align-items:center; gap: 8px;">
+                                                <div style="flex:1; height: 14px; background: #F4F4F5; border-radius: 999px; overflow:hidden; position:relative;">
+                                                    <div style="width: 100%; height: 100%; background: #FFCE47; border-radius: 999px;"></div>
+                                                    <span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size: 10px; font-weight: 800; color: #18181B;">1 / 1</span>
+                                                </div>
+                                                <span style="font-size: 18px;">🎁</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Misi Quiz 2 -->
+                                    <div style="display:flex; align-items:center; gap: 12px;">
+                                        <div style="font-size: 26px; flex-shrink:0;">🎯</div>
+                                        <div style="flex:1;">
+                                            <div style="font-size: 13px; font-weight: 800; color: #18181B; margin-bottom: 6px;">Selesaikan 1 bulatan Quiz</div>
+                                            <div style="display:flex; align-items:center; gap: 8px;">
+                                                <div style="flex:1; height: 14px; background: #F4F4F5; border-radius: 999px; overflow:hidden; position:relative;">
+                                                    <div id="duo-side-mission-bar" style="width: 0%; height: 100%; background: #6344E8; border-radius: 999px; transition: width 0.35s ease;"></div>
+                                                    <span id="duo-side-mission-text" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size: 10px; font-weight: 800; color: #52525B;">0 / 1</span>
+                                                </div>
+                                                <span style="font-size: 18px;">🎁</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Misi Quiz 3 -->
+                                    <div style="display:flex; align-items:center; gap: 12px;">
+                                        <div style="font-size: 26px; flex-shrink:0;">⚡</div>
+                                        <div style="flex:1;">
+                                            <div style="font-size: 13px; font-weight: 800; color: #18181B; margin-bottom: 6px;">Kumpulkan 50 XP dari Quiz</div>
+                                            <div style="display:flex; align-items:center; gap: 8px;">
+                                                <div style="flex:1; height: 14px; background: #F4F4F5; border-radius: 999px; overflow:hidden; position:relative;">
+                                                    <div id="duo-side-xp-bar" style="width: 0%; height: 100%; background: #10B981; border-radius: 999px; transition: width 0.35s ease;"></div>
+                                                    <span id="duo-side-xp-text" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size: 10px; font-weight: 800; color: #52525B;">0 / 50</span>
+                                                </div>
+                                                <span style="font-size: 18px;">🎁</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- Quiz 3: Bangun Ruang -->
-                        <div class="mv-card quiz-card-interactive" onclick="startDuolingoQuiz('bangun_ruang')" style="padding: 24px; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap: 16px;">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-                                    <span class="badge-pill badge-purple-soft" style="font-size: 11px; font-weight: 800;">🎯 Quiz · 5 Soal</span>
-                                    <span style="font-size: 12px; font-weight: 800; color: var(--primary);">⚡ +50 XP Max</span>
-                                </div>
-                                <h3 style="font-size: 20px; font-weight: 800; margin: 0 0 8px 0;">Quiz Bangun Ruang</h3>
-                                <p style="font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5;">
-                                    5 soal menghitung volume kubus, balok, serta mengenal sisi dan rusuk bangun ruang.
-                                </p>
-                            </div>
-                            <button type="button" onclick="event.stopPropagation(); startDuolingoQuiz('bangun_ruang')" class="btn btn-primary quiz-action-btn" style="width:100%; padding: 12px; font-size: 13.5px; font-weight: 800; border-radius: 14px;">
-                                Mulai Quiz Bangun Ruang 🎮
-                            </button>
-                        </div>
                     </div>
                 </div>
 
@@ -515,17 +575,17 @@ module.exports = `
                     <div id="dq-xp-popup" style="min-height: 30px; font-size: 20px; font-weight: 800; color: #FFCE47; text-shadow: 0 2px 8px rgba(0,0,0,0.28);"></div>
                 </div>
 
-                <div id="dq-question-card" class="mv-card" style="padding: 30px 26px; border-radius: 26px; background: #FFFFFF; color: var(--text-dark); box-shadow: 0 20px 50px rgba(24,24,27,0.26); border: 2px solid rgba(255,255,255,0.7);">
+                <div id="dq-question-card" class="mv-card" style="padding: 30px 26px; border-radius: 26px; background: #FFFFFF; color: #18181B; box-shadow: 0 20px 50px rgba(24,24,27,0.26); border: 2px solid #EDE9FE;">
                     <div style="text-align:center; margin-bottom: 22px;">
-                        <span id="dq-q-chip" class="badge-pill badge-purple-soft" style="font-size: 11.5px; margin-bottom: 10px; display:inline-block;">
+                        <span id="dq-q-chip" class="badge-pill badge-purple-soft" style="font-size: 11.5px; margin-bottom: 10px; display:inline-block; color: #5838CC;">
                             Pertanyaan 1 dari 5
                         </span>
-                        <h2 id="dq-question-text" style="font-size: 24px; font-weight: 800; color: var(--text-dark); line-height: 1.35; margin: 0;">
+                        <h2 id="dq-question-text" style="font-size: 24px; font-weight: 800; color: #18181B; line-height: 1.35; margin: 0;">
                             Berapakah KPK dari 4 dan 6?
                         </h2>
                     </div>
 
-                    <div id="dq-options-container" style="display:flex; flex-direction:column; gap: 14px; margin-bottom: 20px;"></div>
+                    <div id="dq-options-container" style="display:flex; flex-direction:column; gap: 14px; margin-bottom: 20px; color: #18181B;"></div>
 
                     <div id="dq-feedback-box" class="hidden" style="display:none; padding: 14px 18px; border-radius: 16px; font-size: 14px; font-weight: 800; margin-bottom: 18px; text-align:center;"></div>
 
@@ -540,47 +600,47 @@ module.exports = `
                  STAGE 2: LAYAR "KUIS SELESAI!" (SETELAH 5 SOAL SELESAI)
                  =============================================================== -->
             <div id="dq-finish-stage" class="hidden" style="display:none;">
-                <div class="mv-card" style="padding: 40px 28px; border-radius: 28px; text-align:center; background: #FFFFFF; color: var(--text-dark); box-shadow: 0 24px 56px rgba(24,24,27,0.3);">
+                <div class="mv-card" style="padding: 40px 28px; border-radius: 28px; text-align:center; background: #FFFFFF; color: #18181B; box-shadow: 0 24px 56px rgba(24,24,27,0.3);">
                     <div style="width: 110px; height: 110px; border-radius: 50%; background: #FFFBEB; border: 4px solid #FFCE47; font-size: 56px; display:flex; align-items:center; justify-content:center; margin: 0 auto 18px; box-shadow: 0 10px 26px rgba(255,206,71,0.35);">
                         🏆
                     </div>
 
-                    <span class="badge-pill badge-yellow" style="font-size: 12px; font-weight: 800; margin-bottom: 10px; display:inline-block;">
+                    <span id="dq-finish-badge" class="badge-pill badge-yellow" style="font-size: 12px; font-weight: 800; margin-bottom: 10px; display:inline-block; color: #18181B;">
                         🎉 Level 1 Selesai!
                     </span>
-                    <h1 style="font-size: 32px; font-weight: 800; color: var(--text-dark); margin: 0 0 8px 0;">
+                    <h1 style="font-size: 32px; font-weight: 800; color: #18181B; margin: 0 0 8px 0;">
                         Kuis Selesai!
                     </h1>
-                    <p id="dq-finish-subtitle" style="font-size: 14px; color: var(--text-muted); margin: 0 0 26px 0;">
+                    <p id="dq-finish-subtitle" style="font-size: 14px; color: #636363; margin: 0 0 26px 0;">
                         Keren sekali! Semua 5 soal berhasil kamu selesaikan.
                     </p>
 
                     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 28px;">
                         <div class="mv-card" style="padding: 18px 14px; background: #F5F3FF; border: 1.5px solid #DDD6FE;">
-                            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Total Skor</div>
-                            <div id="dq-final-score" style="font-size: 28px; font-weight: 800; color: var(--primary);">100</div>
+                            <div style="font-size: 12px; font-weight: 700; color: #636363; margin-bottom: 4px;">Total Skor</div>
+                            <div id="dq-final-score" style="font-size: 28px; font-weight: 800; color: #6344E8;">100</div>
                             <div id="dq-final-correct" style="font-size: 12px; font-weight: 700; color: #4C1D95;">5 dari 5 Benar</div>
                         </div>
 
                         <div class="mv-card" style="padding: 18px 14px; background: #ECFDF5; border: 1.5px solid #A7F3D0;">
-                            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">XP Didapat</div>
+                            <div style="font-size: 12px; font-weight: 700; color: #636363; margin-bottom: 4px;">XP Didapat</div>
                             <div id="dq-final-xp" style="font-size: 28px; font-weight: 800; color: #059669;">+50 XP</div>
                             <div style="font-size: 12px; font-weight: 700; color: #065F46;">Tersimpan ke Profil</div>
                         </div>
 
                         <div class="mv-card" style="padding: 18px 14px; background: #FFFBEB; border: 1.5px solid #FDE68A;">
-                            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Bonus Koin</div>
+                            <div style="font-size: 12px; font-weight: 700; color: #636363; margin-bottom: 4px;">Bonus Koin</div>
                             <div id="dq-final-coins" style="font-size: 28px; font-weight: 800; color: #B45309;">+20 🪙</div>
                             <div style="font-size: 12px; font-weight: 700; color: #92400E;">Hadiah Penyelesaian</div>
                         </div>
                     </div>
 
                     <div style="display:flex; gap: 12px; flex-wrap:wrap;">
-                        <button type="button" onclick="replayCurrentDuolingoQuiz()" class="btn btn-outline quiz-action-btn" style="flex:1; min-width: 160px; padding: 14px; font-size: 14px; font-weight: 800; border-radius: 14px;">
+                        <button type="button" onclick="replayCurrentDuolingoQuiz()" class="btn btn-outline quiz-action-btn" style="flex:1; min-width: 160px; padding: 14px; font-size: 14px; font-weight: 800; border-radius: 14px; color: #18181B; border: 2px solid #E4E4E7;">
                             🔄 Main Lagi
                         </button>
                         <button type="button" onclick="finishDuolingoQuizToDashboard()" class="btn btn-primary quiz-action-btn" style="flex:2; min-width: 200px; padding: 14px; font-size: 15px; font-weight: 800; border-radius: 14px; box-shadow: 0 8px 20px rgba(99,68,232,0.35);">
-                            Kembali ke Dashboard 🏠
+                            Kembali ke Jalur Quiz 🎯
                         </button>
                     </div>
                 </div>

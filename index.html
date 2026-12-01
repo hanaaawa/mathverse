@@ -1196,6 +1196,26 @@
         .quiz-card-interactive:active {
             transform: scale(0.98);
         }
+
+        /* Animasi Jalur Bulat Duolingo (Menu Quiz) */
+        @keyframes mvBounceFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .duo-start-bubble {
+            animation: mvBounceFloat 1.8s ease-in-out infinite;
+        }
+        .duo-node-btn {
+            transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
+            cursor: pointer;
+        }
+        .duo-node-btn:hover {
+            filter: brightness(1.06);
+            transform: translateY(-3px);
+        }
+        .duo-node-btn:active {
+            transform: translateY(4px) scale(0.96);
+        }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -2274,69 +2294,129 @@
 
 
                 <!-- ===============================================================
-                     TAB 3: QUIZ (ARENA QUIZ INTERAKTIF MODE GAME DUOLINGO)
+                     TAB 3: QUIZ — JALUR BULAT BERKELOK GAYA DUOLINGO
+                     Setiap bulatan = 1 Level berisi 5 Soal Interaktif!
                      =============================================================== -->
                 <div id="student-lms-quiz" class="hidden" style="display:none;">
-                    <div style="margin-bottom: 20px;">
-                        <h2 style="font-size: 22px; font-weight: 800; color: var(--text-dark); margin: 0 0 4px 0;">
-                            🎯 Quiz — Arena Permainan Matematika
-                        </h2>
-                        <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
-                            Pilih paket Quiz di bawah ini untuk masuk ke <strong>Mode Game Layar Penuh</strong> (5 soal · +10 XP tiap jawaban benar).
-                        </p>
+
+                    <!-- Selector Unit / Bab Materi (Unit 1 Pecahan, Unit 2 KPK & FPB, Unit 3 Bangun Ruang) -->
+                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: 12px; margin-bottom: 18px;">
+                        <div style="display:flex; gap: 8px; flex-wrap:wrap;">
+                            <button type="button" id="duo-unit-tab-pecahan" onclick="selectDuolingoUnit('pecahan')" class="btn btn-outline quiz-action-btn" style="padding: 9px 16px; font-size: 13px; font-weight: 800; border-radius: 999px;">
+                                🍕 Unit 1 · Pecahan
+                            </button>
+                            <button type="button" id="duo-unit-tab-kpk_fpb" onclick="selectDuolingoUnit('kpk_fpb')" class="btn btn-primary quiz-action-btn" style="padding: 9px 16px; font-size: 13px; font-weight: 800; border-radius: 999px;">
+                                🔢 Unit 2 · KPK &amp; FPB
+                            </button>
+                            <button type="button" id="duo-unit-tab-bangun_ruang" onclick="selectDuolingoUnit('bangun_ruang')" class="btn btn-outline quiz-action-btn" style="padding: 9px 16px; font-size: 13px; font-weight: 800; border-radius: 999px;">
+                                📦 Unit 3 · Bangun Ruang
+                            </button>
+                        </div>
+                        <span class="badge-pill badge-yellow" style="font-size: 11.5px; font-weight: 800;">⭐ 5 Bulatan · 5 Soal per Bulatan</span>
                     </div>
 
-                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
-                        <!-- Quiz Utama: KPK & FPB -->
-                        <div class="mv-card quiz-card-interactive" onclick="startDuolingoQuiz('kpk_fpb')" style="padding: 24px; cursor:pointer; border: 2px solid #FFCE47; background: linear-gradient(135deg, #6344E8 0%, #4C2FD6 100%); color: #FFFFFF; box-shadow: 0 12px 28px rgba(99,68,232,0.26); display:flex; flex-direction:column; justify-content:space-between; gap: 16px;">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-                                    <span class="badge-pill badge-yellow" style="font-size: 11px; font-weight: 800;">🎮 Mode Game · Level 1</span>
-                                    <span style="font-size: 12px; font-weight: 800; color: #FFCE47;">⚡ +50 XP Max</span>
+                    <!-- Layout 2 Kolom Persis Gaya Duolingo (Kiri: Banner Unit + Jalur Bulat Berkelok, Kanan: Liga & Misi Harian) -->
+                    <div style="display:flex; flex-wrap:wrap; gap: 24px; align-items:flex-start;">
+
+                        <!-- KOLOM KIRI: BANNER UNIT UNGU + JALUR BULAT-BULAT BERKELOK -->
+                        <div style="flex: 1.65 1 400px; min-width: 280px;">
+
+                            <!-- Banner Unit Gaya Duolingo (Ungu Mathverse + Tombol Buku Panduan) -->
+                            <div style="background: linear-gradient(135deg, #6344E8 0%, #5838CC 100%); color: #FFFFFF; border-radius: 20px; padding: 20px 24px; margin-bottom: 34px; box-shadow: 0 6px 0 #4326B0, 0 12px 26px rgba(99,68,232,0.25); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 14px;">
+                                <div>
+                                    <div id="duo-unit-sub" style="font-size: 12px; font-weight: 800; letter-spacing: 0.6px; color: #FEF08A; text-transform: uppercase; margin-bottom: 4px;">
+                                        ← BAGIAN 1, UNIT 2 · 5 LEVEL (25 SOAL)
+                                    </div>
+                                    <h2 id="duo-unit-title" style="font-size: 21px; font-weight: 800; color: #FFFFFF; margin: 0;">
+                                        KPK &amp; FPB — Petualangan Kelipatan
+                                    </h2>
                                 </div>
-                                <h3 style="font-size: 20px; font-weight: 800; color: #FFFFFF; margin: 0 0 8px 0;">Quiz KPK &amp; FPB</h3>
-                                <p style="font-size: 13px; color: #E0E7FF; margin: 0; line-height: 1.5;">
-                                    5 soal pilihan ganda interaktif seputar KPK, FPB, dan soal cerita kehidupan sehari-hari.
-                                </p>
+
+                                <button type="button" onclick="openCurrentUnitGuide()" class="btn quiz-action-btn" style="background: rgba(255,255,255,0.16); color: #FFFFFF; border: 2px solid rgba(255,255,255,0.45); border-bottom-width: 4px; padding: 10px 16px; font-size: 12.5px; font-weight: 800; border-radius: 14px; display:inline-flex; align-items:center; gap: 8px;">
+                                    <span>📖</span> <span>BUKU PANDUAN</span>
+                                </button>
                             </div>
-                            <button type="button" onclick="event.stopPropagation(); startDuolingoQuiz('kpk_fpb')" class="btn btn-yellow quiz-action-btn" style="width:100%; padding: 12px; font-size: 13.5px; font-weight: 800; border-radius: 14px;">
-                                Mulai Kuis KPK &amp; FPB 🚀
-                            </button>
+
+                            <!-- Jalur Bulat-Bulat Berkelok (Dirender Dinamis oleh JS: 5 Bulatan Level + Peti Bonus + Maskot) -->
+                            <div id="duo-path-container" style="position:relative; padding: 14px 10px 44px; min-height: 540px;"></div>
                         </div>
 
-                        <!-- Quiz 2: Pecahan -->
-                        <div class="mv-card quiz-card-interactive" onclick="startDuolingoQuiz('pecahan')" style="padding: 24px; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap: 16px;">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-                                    <span class="badge-pill badge-purple-soft" style="font-size: 11px; font-weight: 800;">🎯 Quiz · 5 Soal</span>
-                                    <span style="font-size: 12px; font-weight: 800; color: var(--primary);">⚡ +50 XP Max</span>
+                        <!-- KOLOM KANAN: LIGA MATHVERSE & MISI HARIAN (GAYA DUOLINGO) -->
+                        <div style="flex: 1 1 260px; min-width: 250px; display:flex; flex-direction:column; gap: 18px;">
+
+                            <!-- Kartu Liga -->
+                            <div class="mv-card" style="padding: 20px; border: 1.5px solid #E4E4E7; border-radius: 20px; background: #FFFFFF;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+                                    <strong style="font-size: 15.5px; color: #18181B;">Liga Safir 🏆</strong>
+                                    <button type="button" onclick="switchView('profile')" style="background:none; border:none; color: #6344E8; font-size: 12px; font-weight: 800; cursor:pointer;">LIHAT LIGA</button>
                                 </div>
-                                <h3 style="font-size: 20px; font-weight: 800; margin: 0 0 8px 0;">Quiz Pecahan</h3>
-                                <p style="font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5;">
-                                    5 soal pecahan senilai, menyederhanakan pecahan, dan penjumlahan pecahan.
-                                </p>
+                                <div style="display:flex; align-items:center; gap: 14px;">
+                                    <div style="width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #6344E8 0%, #9B84EE 100%); color: #FFCE47; font-size: 26px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow: 0 4px 12px rgba(99,68,232,0.25);">
+                                        🛡️
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 14.5px; font-weight: 800; color: #18181B; margin-bottom: 2px;">Kamu di peringkat #3</div>
+                                        <div style="font-size: 12px; color: #636363; line-height: 1.4;">Selesaikan bulatan Quiz untuk naik ke peringkat #1 minggu ini!</div>
+                                    </div>
+                                </div>
                             </div>
-                            <button type="button" onclick="event.stopPropagation(); startDuolingoQuiz('pecahan')" class="btn btn-primary quiz-action-btn" style="width:100%; padding: 12px; font-size: 13.5px; font-weight: 800; border-radius: 14px;">
-                                Mulai Quiz Pecahan 🎮
-                            </button>
+
+                            <!-- Kartu Misi Harian (Dengan Bar Progres & Peti Harta Karun) -->
+                            <div class="mv-card" style="padding: 20px; border: 1.5px solid #E4E4E7; border-radius: 20px; background: #FFFFFF;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
+                                    <strong style="font-size: 15.5px; color: #18181B;">Misi Harian</strong>
+                                    <button type="button" onclick="switchStudentLmsTab('beranda')" style="background:none; border:none; color: #6344E8; font-size: 12px; font-weight: 800; cursor:pointer;">LIHAT SEMUA</button>
+                                </div>
+
+                                <div style="display:flex; flex-direction:column; gap: 16px;">
+                                    <!-- Misi Quiz 1 -->
+                                    <div style="display:flex; align-items:center; gap: 12px;">
+                                        <div style="font-size: 26px; flex-shrink:0;">🔥</div>
+                                        <div style="flex:1;">
+                                            <div style="font-size: 13px; font-weight: 800; color: #18181B; margin-bottom: 6px;">Perpanjang runtunanmu</div>
+                                            <div style="display:flex; align-items:center; gap: 8px;">
+                                                <div style="flex:1; height: 14px; background: #F4F4F5; border-radius: 999px; overflow:hidden; position:relative;">
+                                                    <div style="width: 100%; height: 100%; background: #FFCE47; border-radius: 999px;"></div>
+                                                    <span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size: 10px; font-weight: 800; color: #18181B;">1 / 1</span>
+                                                </div>
+                                                <span style="font-size: 18px;">🎁</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Misi Quiz 2 -->
+                                    <div style="display:flex; align-items:center; gap: 12px;">
+                                        <div style="font-size: 26px; flex-shrink:0;">🎯</div>
+                                        <div style="flex:1;">
+                                            <div style="font-size: 13px; font-weight: 800; color: #18181B; margin-bottom: 6px;">Selesaikan 1 bulatan Quiz</div>
+                                            <div style="display:flex; align-items:center; gap: 8px;">
+                                                <div style="flex:1; height: 14px; background: #F4F4F5; border-radius: 999px; overflow:hidden; position:relative;">
+                                                    <div id="duo-side-mission-bar" style="width: 0%; height: 100%; background: #6344E8; border-radius: 999px; transition: width 0.35s ease;"></div>
+                                                    <span id="duo-side-mission-text" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size: 10px; font-weight: 800; color: #52525B;">0 / 1</span>
+                                                </div>
+                                                <span style="font-size: 18px;">🎁</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Misi Quiz 3 -->
+                                    <div style="display:flex; align-items:center; gap: 12px;">
+                                        <div style="font-size: 26px; flex-shrink:0;">⚡</div>
+                                        <div style="flex:1;">
+                                            <div style="font-size: 13px; font-weight: 800; color: #18181B; margin-bottom: 6px;">Kumpulkan 50 XP dari Quiz</div>
+                                            <div style="display:flex; align-items:center; gap: 8px;">
+                                                <div style="flex:1; height: 14px; background: #F4F4F5; border-radius: 999px; overflow:hidden; position:relative;">
+                                                    <div id="duo-side-xp-bar" style="width: 0%; height: 100%; background: #10B981; border-radius: 999px; transition: width 0.35s ease;"></div>
+                                                    <span id="duo-side-xp-text" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size: 10px; font-weight: 800; color: #52525B;">0 / 50</span>
+                                                </div>
+                                                <span style="font-size: 18px;">🎁</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- Quiz 3: Bangun Ruang -->
-                        <div class="mv-card quiz-card-interactive" onclick="startDuolingoQuiz('bangun_ruang')" style="padding: 24px; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap: 16px;">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-                                    <span class="badge-pill badge-purple-soft" style="font-size: 11px; font-weight: 800;">🎯 Quiz · 5 Soal</span>
-                                    <span style="font-size: 12px; font-weight: 800; color: var(--primary);">⚡ +50 XP Max</span>
-                                </div>
-                                <h3 style="font-size: 20px; font-weight: 800; margin: 0 0 8px 0;">Quiz Bangun Ruang</h3>
-                                <p style="font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5;">
-                                    5 soal menghitung volume kubus, balok, serta mengenal sisi dan rusuk bangun ruang.
-                                </p>
-                            </div>
-                            <button type="button" onclick="event.stopPropagation(); startDuolingoQuiz('bangun_ruang')" class="btn btn-primary quiz-action-btn" style="width:100%; padding: 12px; font-size: 13.5px; font-weight: 800; border-radius: 14px;">
-                                Mulai Quiz Bangun Ruang 🎮
-                            </button>
-                        </div>
                     </div>
                 </div>
 
@@ -2436,17 +2516,17 @@
                     <div id="dq-xp-popup" style="min-height: 30px; font-size: 20px; font-weight: 800; color: #FFCE47; text-shadow: 0 2px 8px rgba(0,0,0,0.28);"></div>
                 </div>
 
-                <div id="dq-question-card" class="mv-card" style="padding: 30px 26px; border-radius: 26px; background: #FFFFFF; color: var(--text-dark); box-shadow: 0 20px 50px rgba(24,24,27,0.26); border: 2px solid rgba(255,255,255,0.7);">
+                <div id="dq-question-card" class="mv-card" style="padding: 30px 26px; border-radius: 26px; background: #FFFFFF; color: #18181B; box-shadow: 0 20px 50px rgba(24,24,27,0.26); border: 2px solid #EDE9FE;">
                     <div style="text-align:center; margin-bottom: 22px;">
-                        <span id="dq-q-chip" class="badge-pill badge-purple-soft" style="font-size: 11.5px; margin-bottom: 10px; display:inline-block;">
+                        <span id="dq-q-chip" class="badge-pill badge-purple-soft" style="font-size: 11.5px; margin-bottom: 10px; display:inline-block; color: #5838CC;">
                             Pertanyaan 1 dari 5
                         </span>
-                        <h2 id="dq-question-text" style="font-size: 24px; font-weight: 800; color: var(--text-dark); line-height: 1.35; margin: 0;">
+                        <h2 id="dq-question-text" style="font-size: 24px; font-weight: 800; color: #18181B; line-height: 1.35; margin: 0;">
                             Berapakah KPK dari 4 dan 6?
                         </h2>
                     </div>
 
-                    <div id="dq-options-container" style="display:flex; flex-direction:column; gap: 14px; margin-bottom: 20px;"></div>
+                    <div id="dq-options-container" style="display:flex; flex-direction:column; gap: 14px; margin-bottom: 20px; color: #18181B;"></div>
 
                     <div id="dq-feedback-box" class="hidden" style="display:none; padding: 14px 18px; border-radius: 16px; font-size: 14px; font-weight: 800; margin-bottom: 18px; text-align:center;"></div>
 
@@ -2461,47 +2541,47 @@
                  STAGE 2: LAYAR "KUIS SELESAI!" (SETELAH 5 SOAL SELESAI)
                  =============================================================== -->
             <div id="dq-finish-stage" class="hidden" style="display:none;">
-                <div class="mv-card" style="padding: 40px 28px; border-radius: 28px; text-align:center; background: #FFFFFF; color: var(--text-dark); box-shadow: 0 24px 56px rgba(24,24,27,0.3);">
+                <div class="mv-card" style="padding: 40px 28px; border-radius: 28px; text-align:center; background: #FFFFFF; color: #18181B; box-shadow: 0 24px 56px rgba(24,24,27,0.3);">
                     <div style="width: 110px; height: 110px; border-radius: 50%; background: #FFFBEB; border: 4px solid #FFCE47; font-size: 56px; display:flex; align-items:center; justify-content:center; margin: 0 auto 18px; box-shadow: 0 10px 26px rgba(255,206,71,0.35);">
                         🏆
                     </div>
 
-                    <span class="badge-pill badge-yellow" style="font-size: 12px; font-weight: 800; margin-bottom: 10px; display:inline-block;">
+                    <span id="dq-finish-badge" class="badge-pill badge-yellow" style="font-size: 12px; font-weight: 800; margin-bottom: 10px; display:inline-block; color: #18181B;">
                         🎉 Level 1 Selesai!
                     </span>
-                    <h1 style="font-size: 32px; font-weight: 800; color: var(--text-dark); margin: 0 0 8px 0;">
+                    <h1 style="font-size: 32px; font-weight: 800; color: #18181B; margin: 0 0 8px 0;">
                         Kuis Selesai!
                     </h1>
-                    <p id="dq-finish-subtitle" style="font-size: 14px; color: var(--text-muted); margin: 0 0 26px 0;">
+                    <p id="dq-finish-subtitle" style="font-size: 14px; color: #636363; margin: 0 0 26px 0;">
                         Keren sekali! Semua 5 soal berhasil kamu selesaikan.
                     </p>
 
                     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 28px;">
                         <div class="mv-card" style="padding: 18px 14px; background: #F5F3FF; border: 1.5px solid #DDD6FE;">
-                            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Total Skor</div>
-                            <div id="dq-final-score" style="font-size: 28px; font-weight: 800; color: var(--primary);">100</div>
+                            <div style="font-size: 12px; font-weight: 700; color: #636363; margin-bottom: 4px;">Total Skor</div>
+                            <div id="dq-final-score" style="font-size: 28px; font-weight: 800; color: #6344E8;">100</div>
                             <div id="dq-final-correct" style="font-size: 12px; font-weight: 700; color: #4C1D95;">5 dari 5 Benar</div>
                         </div>
 
                         <div class="mv-card" style="padding: 18px 14px; background: #ECFDF5; border: 1.5px solid #A7F3D0;">
-                            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">XP Didapat</div>
+                            <div style="font-size: 12px; font-weight: 700; color: #636363; margin-bottom: 4px;">XP Didapat</div>
                             <div id="dq-final-xp" style="font-size: 28px; font-weight: 800; color: #059669;">+50 XP</div>
                             <div style="font-size: 12px; font-weight: 700; color: #065F46;">Tersimpan ke Profil</div>
                         </div>
 
                         <div class="mv-card" style="padding: 18px 14px; background: #FFFBEB; border: 1.5px solid #FDE68A;">
-                            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Bonus Koin</div>
+                            <div style="font-size: 12px; font-weight: 700; color: #636363; margin-bottom: 4px;">Bonus Koin</div>
                             <div id="dq-final-coins" style="font-size: 28px; font-weight: 800; color: #B45309;">+20 🪙</div>
                             <div style="font-size: 12px; font-weight: 700; color: #92400E;">Hadiah Penyelesaian</div>
                         </div>
                     </div>
 
                     <div style="display:flex; gap: 12px; flex-wrap:wrap;">
-                        <button type="button" onclick="replayCurrentDuolingoQuiz()" class="btn btn-outline quiz-action-btn" style="flex:1; min-width: 160px; padding: 14px; font-size: 14px; font-weight: 800; border-radius: 14px;">
+                        <button type="button" onclick="replayCurrentDuolingoQuiz()" class="btn btn-outline quiz-action-btn" style="flex:1; min-width: 160px; padding: 14px; font-size: 14px; font-weight: 800; border-radius: 14px; color: #18181B; border: 2px solid #E4E4E7;">
                             🔄 Main Lagi
                         </button>
                         <button type="button" onclick="finishDuolingoQuizToDashboard()" class="btn btn-primary quiz-action-btn" style="flex:2; min-width: 200px; padding: 14px; font-size: 15px; font-weight: 800; border-radius: 14px; box-shadow: 0 8px 20px rgba(99,68,232,0.35);">
-                            Kembali ke Dashboard 🏠
+                            Kembali ke Jalur Quiz 🎯
                         </button>
                     </div>
                 </div>
@@ -4190,8 +4270,9 @@ function refreshAllUI() {
     const duniaSubWorld = document.getElementById('dunia-sub-world');
     if (duniaSubWorld) duniaSubWorld.textContent = state.student.world;
 
-    // 2. Refresh Materi Aktif di Dashboard Siswa
+    // 2. Refresh Materi Aktif & Jalur Bulat Duolingo di Dashboard Siswa
     selectActiveMaterial(state.currentMaterialId, false);
+    if (typeof renderDuolingoPath === 'function') renderDuolingoPath();
 
     // 3. Halaman Profil
     const profAvatar = document.getElementById('profile-avatar-display');
@@ -4992,6 +5073,9 @@ function switchStudentLmsTab(tabName) {
         }
     });
 
+    if (normalizedTab === 'quiz' && typeof renderDuolingoPath === 'function') {
+        renderDuolingoPath();
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -5019,160 +5103,437 @@ function openVideoById(materialId) {
 
 
 /* =========================================================================
-   ALUR 2: DATA & LOGIKA QUIZ INTERAKTIF GAYA DUOLINGO (FULLSCREEN MODE GAME)
+   ALUR 2: JALUR BULAT BERKELOK GAYA DUOLINGO (5 BULATAN × 5 SOAL) & MODE GAME
    Alur Perpindahan Layar (disertai animasi Fade-In & Slide-Up 0.3s):
-   Dashboard Siswa (#view-student)
-     --> [Klik Mulai Kuis KPK & FPB]
+   Menu Quiz (#student-lms-quiz — Jalur Bulat-Bulat Berkelok)
+     --> [Klik Bulatan Level 1..5]
      --> Sembunyikan Sidebar & Dashboard (.hidden), tampilkan #view-quiz-game
      --> Jawab 5 Soal (+10 XP jika benar warna HIJAU, salah warna MERAH)
-     --> [Klik Lanjut] sampai soal ke-5 (setiap soal masuk dengan Slide-Up halus)
-     --> Tampilkan layar "Kuis Selesai!" (#dq-finish-stage) + simpan XP ke profil
-     --> [Klik Kembali ke Dashboard] --> kembali ke #view-student
+     --> [Klik Lanjut] sampai soal ke-5
+     --> Tampilkan layar "Kuis Selesai!" (#dq-finish-stage), tandai bulatan ✓
+     --> [Klik Kembali ke Jalur Quiz] --> bulatan berikutnya otomatis berlabel MULAI!
    ========================================================================= */
 
-// Array of Objects berisi 5 pertanyaan per topik (pilihan ganda A, B, C)
-const duolingoQuizBank = {
+// Bank Soal Lengkap: 3 Unit × 5 Bulatan Level × 5 Soal Unik per Bulatan!
+const duolingoUnits = {
     kpk_fpb: {
-        title: 'Quiz KPK & FPB',
-        level: 'Level 1',
-        questions: [
+        unitSub: '← BAGIAN 1, UNIT 2 · 5 BULATAN (25 SOAL)',
+        unitTitle: 'KPK & FPB — Petualangan Kelipatan',
+        materialId: 2,
+        levels: [
             {
-                question: 'Berapakah KPK dari 4 dan 6?',
-                options: ['12', '24', '10'],
-                correctIndex: 0,
-                explanation: 'Kelipatan 4 = 4, 8, 12... dan kelipatan 6 = 6, 12... Jadi KPK-nya adalah 12!'
+                label: 'Level 1',
+                title: 'Dasar KPK & FPB',
+                icon: '⭐',
+                questions: [
+                    { question: 'Berapakah KPK dari 4 dan 6?', options: ['12', '24', '10'], correctIndex: 0, explanation: 'Kelipatan 4 = 4, 8, 12... dan kelipatan 6 = 6, 12... Jadi KPK-nya adalah 12!' },
+                    { question: 'Berapakah FPB dari 12 dan 18?', options: ['3', '6', '9'], correctIndex: 1, explanation: 'Faktor persekutuan terbesar dari 12 dan 18 adalah 6.' },
+                    { question: 'Berapakah KPK dari 3 dan 5?', options: ['8', '15', '30'], correctIndex: 1, explanation: 'Karena 3 dan 5 bilangan prima, KPK-nya adalah 3 × 5 = 15.' },
+                    { question: 'Berapakah FPB dari 20 dan 30?', options: ['10', '5', '15'], correctIndex: 0, explanation: 'Bilangan terbesar yang membagi habis 20 dan 30 adalah 10.' },
+                    { question: 'Berapakah KPK dari 6 dan 8?', options: ['14', '48', '24'], correctIndex: 2, explanation: 'Kelipatan 6 = 6, 12, 18, 24 dan kelipatan 8 = 8, 16, 24. Jadi KPK-nya 24!' }
+                ]
             },
             {
-                question: 'Berapakah FPB dari 12 dan 18?',
-                options: ['3', '6', '9'],
-                correctIndex: 1,
-                explanation: 'Faktor persekutuan terbesar yang bisa membagi habis 12 dan 18 adalah 6.'
+                label: 'Level 2',
+                title: 'Faktor & Kelipatan',
+                icon: '📖',
+                questions: [
+                    { question: 'Manakah yang merupakan kelipatan dari 7?', options: ['21', '25', '32'], correctIndex: 0, explanation: '7 × 3 = 21, jadi 21 adalah kelipatan dari 7.' },
+                    { question: 'Berapakah KPK dari 5 dan 10?', options: ['5', '10', '15'], correctIndex: 1, explanation: 'Karena 10 habis dibagi 5, KPK dari 5 dan 10 adalah 10.' },
+                    { question: 'Berapakah FPB dari 16 dan 24?', options: ['4', '6', '8'], correctIndex: 2, explanation: 'Faktor terbesar yang membagi habis 16 dan 24 adalah 8.' },
+                    { question: 'Faktorisasi prima dari 12 adalah...', options: ['2² × 3', '2 × 6', '3² × 2'], correctIndex: 0, explanation: '12 = 4 × 3 = 2 × 2 × 3 = 2² × 3.' },
+                    { question: 'Berapakah KPK dari 8 dan 12?', options: ['16', '24', '36'], correctIndex: 1, explanation: 'Kelipatan 8 = 8, 16, 24 dan kelipatan 12 = 12, 24. Jadi KPK-nya 24.' }
+                ]
             },
             {
-                question: 'Lampu A menyala setiap 3 detik dan Lampu B setiap 5 detik. Setiap berapa detik keduanya menyala bersamaan?',
-                options: ['8 detik', '15 detik', '30 detik'],
-                correctIndex: 1,
-                explanation: 'KPK dari 3 dan 5 adalah 3 × 5 = 15 detik!'
+                label: 'Level 3',
+                title: 'Soal Cerita Seru',
+                icon: '⚡',
+                questions: [
+                    { question: 'Lampu A menyala tiap 4 detik & Lampu B tiap 6 detik. Kapan keduanya menyala bersama lagi?', options: ['10 detik', '12 detik', '18 detik'], correctIndex: 1, explanation: 'KPK dari 4 dan 6 adalah 12 detik.' },
+                    { question: 'Ibu punya 12 apel dan 18 jeruk untuk dibagikan sama rata. Maksimal berapa kantong yang bisa dibuat?', options: ['6 kantong', '4 kantong', '9 kantong'], correctIndex: 0, explanation: 'FPB dari 12 dan 18 adalah 6 kantong.' },
+                    { question: 'Alya les tiap 3 hari & Bima tiap 4 hari. Jika hari ini bersama, berapa hari lagi mereka bertemu?', options: ['7 hari', '12 hari', '16 hari'], correctIndex: 1, explanation: 'KPK dari 3 dan 4 adalah 12 hari.' },
+                    { question: 'Ada 24 permen dan 36 cokelat dibagikan sama banyak. Maksimal berapa anak yang menerima?', options: ['6 anak', '8 anak', '12 anak'], correctIndex: 2, explanation: 'FPB dari 24 dan 36 adalah 12 anak.' },
+                    { question: 'Bus A berangkat tiap 10 menit & Bus B tiap 15 menit. Setiap berapa menit keduanya berangkat bersama?', options: ['25 menit', '30 menit', '45 menit'], correctIndex: 1, explanation: 'KPK dari 10 dan 15 adalah 30 menit.' }
+                ]
             },
             {
-                question: 'Berapakah FPB dari 20 dan 30?',
-                options: ['10', '5', '15'],
-                correctIndex: 0,
-                explanation: 'Faktor terbesar yang membagi habis 20 dan 30 adalah 10.'
+                label: 'Level 4',
+                title: 'Tantangan Cepat',
+                icon: '🔥',
+                questions: [
+                    { question: 'Berapakah FPB dari 15 dan 25?', options: ['5', '10', '15'], correctIndex: 0, explanation: '15 = 3 × 5 dan 25 = 5 × 5, jadi FPB-nya 5.' },
+                    { question: 'Berapakah KPK dari 9 dan 12?', options: ['24', '36', '48'], correctIndex: 1, explanation: 'Kelipatan 9 = 9, 18, 27, 36 dan kelipatan 12 = 12, 24, 36.' },
+                    { question: 'Berapakah FPB dari 18 dan 27?', options: ['3', '6', '9'], correctIndex: 2, explanation: 'Faktor terbesar yang membagi habis 18 dan 27 adalah 9.' },
+                    { question: 'Berapakah KPK dari 4, 6, dan 8?', options: ['24', '16', '32'], correctIndex: 0, explanation: '24 habis dibagi 4, 6, dan 8 sekaligus!' },
+                    { question: 'Berapakah FPB dari 14 dan 21?', options: ['3', '7', '14'], correctIndex: 1, explanation: '14 = 2 × 7 dan 21 = 3 × 7, maka FPB-nya adalah 7.' }
+                ]
             },
             {
-                question: 'Berapakah KPK dari 6 dan 8?',
-                options: ['14', '48', '24'],
-                correctIndex: 2,
-                explanation: 'Kelipatan 6 = 6, 12, 18, 24... dan kelipatan 8 = 8, 16, 24... Jadi KPK-nya 24!'
+                label: 'Level 5',
+                title: 'Boss Akhir Unit',
+                icon: '🏆',
+                questions: [
+                    { question: 'Berapakah KPK dari 12 dan 15?', options: ['30', '45', '60'], correctIndex: 2, explanation: '12 × 5 = 60 dan 15 × 4 = 60. Jadi KPK-nya adalah 60!' },
+                    { question: 'Berapakah FPB dari 32 dan 48?', options: ['16', '8', '12'], correctIndex: 0, explanation: '32 = 16 × 2 dan 48 = 16 × 3, maka FPB-nya adalah 16.' },
+                    { question: 'Tiga lonceng berbunyi tiap 2, 3, dan 4 menit. Kapan ketiganya berbunyi bersamaan?', options: ['6 menit', '12 menit', '24 menit'], correctIndex: 1, explanation: 'KPK dari 2, 3, dan 4 adalah 12 menit.' },
+                    { question: 'Pak Budi punya 30 buku dan 45 pensil. Jumlah paket terbanyak yang sama rata adalah...', options: ['10 paket', '15 paket', '20 paket'], correctIndex: 1, explanation: 'FPB dari 30 dan 45 adalah 15 paket.' },
+                    { question: 'Jika KPK(6, 10) = A dan FPB(6, 10) = B, berapakah A + B?', options: ['32', '28', '36'], correctIndex: 0, explanation: 'KPK(6,10) = 30 dan FPB(6,10) = 2, sehingga 30 + 2 = 32!' }
+                ]
             }
         ]
     },
     pecahan: {
-        title: 'Quiz Pecahan',
-        level: 'Level 1',
-        questions: [
+        unitSub: '← BAGIAN 1, UNIT 1 · 5 BULATAN (25 SOAL)',
+        unitTitle: 'Pecahan — Petualangan Pizza & Angka',
+        materialId: 1,
+        levels: [
             {
-                question: 'Pecahan manakah yang senilai dengan 1/2?',
-                options: ['2/4', '2/3', '1/4'],
-                correctIndex: 0,
-                explanation: '1/2 dikali 2 pada pembilang dan penyebut menghasilkan 2/4.'
+                label: 'Level 1',
+                title: 'Pecahan Senilai',
+                icon: '⭐',
+                questions: [
+                    { question: 'Pecahan manakah yang senilai dengan 1/2?', options: ['2/4', '2/3', '1/4'], correctIndex: 0, explanation: '1/2 × 2/2 = 2/4.' },
+                    { question: 'Berapakah hasil dari 1/4 + 2/4?', options: ['3/8', '3/4', '2/4'], correctIndex: 1, explanation: 'Penyebut sama (4), jumlahkan pembilang: 1 + 2 = 3 -> 3/4.' },
+                    { question: 'Bentuk paling sederhana dari 4/8 adalah...', options: ['1/4', '2/3', '1/2'], correctIndex: 2, explanation: 'Bagi pembilang dan penyebut dengan 4: 4÷4=1, 8÷4=2 -> 1/2.' },
+                    { question: 'Berapakah hasil dari 5/6 - 2/6?', options: ['3/6', '3/0', '7/6'], correctIndex: 0, explanation: '5 - 2 = 3 dengan penyebut tetap 6 -> 3/6.' },
+                    { question: 'Manakah pecahan yang nilainya PALING BESAR?', options: ['1/5', '1/2', '1/4'], correctIndex: 1, explanation: 'Semakin kecil penyebut saat pembilang sama, nilainya makin besar (1/2).' }
+                ]
             },
             {
-                question: 'Berapakah hasil dari 1/4 + 2/4?',
-                options: ['3/8', '3/4', '2/4'],
-                correctIndex: 1,
-                explanation: 'Penyebut sudah sama (4), cukup jumlahkan pembilang: 1 + 2 = 3, jadi 3/4.'
+                label: 'Level 2',
+                title: 'Menyederhanakan',
+                icon: '📖',
+                questions: [
+                    { question: 'Bentuk sederhana dari 6/9 adalah...', options: ['2/3', '1/3', '3/4'], correctIndex: 0, explanation: 'Bagi pembilang dan penyebut dengan 3 -> 2/3.' },
+                    { question: 'Pecahan senilai dengan 2/5 adalah...', options: ['3/10', '4/10', '6/10'], correctIndex: 1, explanation: '2/5 × 2/2 = 4/10.' },
+                    { question: 'Bentuk sederhana dari 10/15 adalah...', options: ['1/3', '3/5', '2/3'], correctIndex: 2, explanation: 'Bagi 5: 10÷5=2 dan 15÷5=3 -> 2/3.' },
+                    { question: '3/6 sama nilainya dengan...', options: ['1/2', '1/3', '2/3'], correctIndex: 0, explanation: '3 adalah setengah dari 6, jadi 3/6 = 1/2.' },
+                    { question: 'Pecahan senilai dengan 3/4 adalah...', options: ['6/12', '9/12', '8/12'], correctIndex: 1, explanation: '3/4 × 3/3 = 9/12.' }
+                ]
             },
             {
-                question: 'Bentuk paling sederhana dari pecahan 4/8 adalah...',
-                options: ['1/4', '2/3', '1/2'],
-                correctIndex: 2,
-                explanation: 'Bagi pembilang dan penyebut dengan 4: 4÷4 = 1 dan 8÷4 = 2, hasilnya 1/2.'
+                label: 'Level 3',
+                title: 'Tambah & Kurang',
+                icon: '⚡',
+                questions: [
+                    { question: 'Berapakah hasil 1/2 + 1/4?', options: ['2/6', '3/4', '2/4'], correctIndex: 1, explanation: '1/2 = 2/4, lalu 2/4 + 1/4 = 3/4.' },
+                    { question: 'Berapakah hasil 3/5 + 1/5?', options: ['4/5', '4/10', '2/5'], correctIndex: 0, explanation: '3 + 1 = 4 dengan penyebut tetap 5 -> 4/5.' },
+                    { question: 'Berapakah hasil 7/8 - 3/8?', options: ['4/0', '5/8', '4/8'], correctIndex: 2, explanation: '7 - 3 = 4, penyebut tetap 8 -> 4/8 (atau 1/2).' },
+                    { question: 'Berapakah hasil 1 - 1/4?', options: ['3/4', '1/4', '2/4'], correctIndex: 0, explanation: '1 = 4/4, maka 4/4 - 1/4 = 3/4.' },
+                    { question: 'Berapakah hasil 1/3 + 1/6?', options: ['2/9', '3/6', '2/6'], correctIndex: 1, explanation: '1/3 = 2/6, lalu 2/6 + 1/6 = 3/6 (atau 1/2).' }
+                ]
             },
             {
-                question: 'Berapakah hasil dari 5/6 - 2/6?',
-                options: ['3/6', '3/0', '7/6'],
-                correctIndex: 0,
-                explanation: '5 - 2 = 3 dengan penyebut tetap 6, hasilnya 3/6 (atau 1/2).'
+                label: 'Level 4',
+                title: 'Desimal & Persen',
+                icon: '🔥',
+                questions: [
+                    { question: 'Bentuk desimal dari 1/2 adalah...', options: ['0,5', '0,2', '0,25'], correctIndex: 0, explanation: '1 ÷ 2 = 0,5.' },
+                    { question: 'Bentuk persen dari 1/4 adalah...', options: ['20%', '25%', '40%'], correctIndex: 1, explanation: '1/4 × 100% = 25%.' },
+                    { question: 'Bentuk desimal dari 3/4 adalah...', options: ['0,34', '0,5', '0,75'], correctIndex: 2, explanation: '3 ÷ 4 = 0,75.' },
+                    { question: '50% jika diubah ke pecahan biasa adalah...', options: ['1/2', '1/5', '2/5'], correctIndex: 0, explanation: '50/100 disederhanakan menjadi 1/2.' },
+                    { question: 'Bentuk desimal dari 1/5 adalah...', options: ['0,5', '0,2', '0,15'], correctIndex: 1, explanation: '1 ÷ 5 = 0,2.' }
+                ]
             },
             {
-                question: 'Manakah pecahan yang nilainya PALING BESAR?',
-                options: ['1/5', '1/2', '1/4'],
-                correctIndex: 1,
-                explanation: 'Jika pembilangnya sama (1), semakin kecil penyebutnya maka nilainya makin besar. Jadi 1/2 paling besar!'
+                label: 'Level 5',
+                title: 'Boss Akhir Pecahan',
+                icon: '🏆',
+                questions: [
+                    { question: 'Bentuk pecahan biasa dari 1 1/2 adalah...', options: ['2/2', '3/2', '4/2'], correctIndex: 1, explanation: '(1 × 2 + 1) / 2 = 3/2.' },
+                    { question: 'Rina makan 2/8 pizza dan Budi 3/8 pizza. Total yang dimakan adalah...', options: ['5/8', '5/16', '6/8'], correctIndex: 0, explanation: '2/8 + 3/8 = 5/8 bagian pizza.' },
+                    { question: 'Berapakah hasil dari 2/3 × 3/4?', options: ['5/7', '6/7', '6/12'], correctIndex: 2, explanation: '(2×3)/(3×4) = 6/12 (atau 1/2).' },
+                    { question: 'Sisa kue jika 3/5 bagian sudah dimakan adalah...', options: ['2/5', '3/5', '1/5'], correctIndex: 0, explanation: '5/5 - 3/5 = 2/5 bagian.' },
+                    { question: 'Manakah yang sama dengan 75%?', options: ['2/4', '3/4', '4/5'], correctIndex: 1, explanation: '75/100 disederhanakan menjadi 3/4.' }
+                ]
             }
         ]
     },
     bangun_ruang: {
-        title: 'Quiz Bangun Ruang',
-        level: 'Level 1',
-        questions: [
+        unitSub: '← BAGIAN 1, UNIT 3 · 5 BULATAN (25 SOAL)',
+        unitTitle: 'Bangun Ruang — Petualangan 3D',
+        materialId: 3,
+        levels: [
             {
-                question: 'Sebuah kubus memiliki panjang rusuk 5 cm. Berapakah volumenya?',
-                options: ['25 cm³', '125 cm³', '100 cm³'],
-                correctIndex: 1,
-                explanation: 'Volume kubus = s × s × s = 5 × 5 × 5 = 125 cm³.'
+                label: 'Level 1',
+                title: 'Mengenal Kubus',
+                icon: '⭐',
+                questions: [
+                    { question: 'Kubus dengan rusuk 5 cm memiliki volume sebesar...', options: ['25 cm³', '125 cm³', '100 cm³'], correctIndex: 1, explanation: 'Volume kubus = 5 × 5 × 5 = 125 cm³.' },
+                    { question: 'Berapakah jumlah sisi pada bangun kubus?', options: ['6 sisi', '4 sisi', '8 sisi'], correctIndex: 0, explanation: 'Kubus memiliki 6 sisi persegi yang sama besar.' },
+                    { question: 'Berapakah jumlah rusuk pada bangun kubus?', options: ['8 rusuk', '10 rusuk', '12 rusuk'], correctIndex: 2, explanation: 'Kubus memiliki 12 rusuk sama panjang.' },
+                    { question: 'Kubus dengan rusuk 3 cm memiliki volume...', options: ['27 cm³', '9 cm³', '18 cm³'], correctIndex: 0, explanation: '3 × 3 × 3 = 27 cm³.' },
+                    { question: 'Jumlah titik sudut pada kubus adalah...', options: ['6 titik', '8 titik', '12 titik'], correctIndex: 1, explanation: 'Kubus memiliki 8 titik sudut (4 atas, 4 bawah).' }
+                ]
             },
             {
-                question: 'Berapakah jumlah sisi yang dimiliki sebuah bangun kubus?',
-                options: ['6 sisi', '4 sisi', '8 sisi'],
-                correctIndex: 0,
-                explanation: 'Kubus memiliki 6 sisi berbentuk persegi yang sama besar.'
+                label: 'Level 2',
+                title: 'Volume Balok',
+                icon: '📖',
+                questions: [
+                    { question: 'Balok panjang 6 cm, lebar 3 cm, tinggi 2 cm. Volumenya adalah...', options: ['11 cm³', '24 cm³', '36 cm³'], correctIndex: 2, explanation: 'V = p × l × t = 6 × 3 × 2 = 36 cm³.' },
+                    { question: 'Balok panjang 10 cm, lebar 4 cm, tinggi 5 cm. Volumenya adalah...', options: ['200 cm³', '100 cm³', '150 cm³'], correctIndex: 0, explanation: '10 × 4 × 5 = 200 cm³.' },
+                    { question: 'Rumus volume balok yang benar adalah...', options: ['p + l + t', 'p × l × t', '2 × (p + l)'], correctIndex: 1, explanation: 'Volume balok = panjang × lebar × tinggi.' },
+                    { question: 'Balok ukuran 5 cm × 4 cm × 3 cm memiliki volume...', options: ['60 cm³', '40 cm³', '50 cm³'], correctIndex: 0, explanation: '5 × 4 × 3 = 60 cm³.' },
+                    { question: 'Berapakah jumlah sisi pada sebuah balok?', options: ['4 sisi', '6 sisi', '8 sisi'], correctIndex: 1, explanation: 'Balok memiliki 6 sisi berbentuk persegi panjang.' }
+                ]
             },
             {
-                question: 'Sebuah balok memiliki panjang 6 cm, lebar 3 cm, dan tinggi 2 cm. Berapakah volumenya?',
-                options: ['11 cm³', '24 cm³', '36 cm³'],
-                correctIndex: 2,
-                explanation: 'Volume balok = p × l × t = 6 × 3 × 2 = 36 cm³.'
+                label: 'Level 3',
+                title: 'Tabung & Kerucut',
+                icon: '⚡',
+                questions: [
+                    { question: 'Bangun ruang dengan alas & tutup lingkaran adalah...', options: ['Tabung', 'Kubus', 'Limas'], correctIndex: 0, explanation: 'Tabung memiliki alas dan tutup berbentuk lingkaran.' },
+                    { question: 'Bangun ruang yang berbentuk seperti topi ulang tahun adalah...', options: ['Prisma', 'Kerucut', 'Balok'], correctIndex: 1, explanation: 'Topi ulang tahun berbentuk kerucut.' },
+                    { question: 'Bola sepak memiliki berapa titik sudut?', options: ['1 titik', '2 titik', '0 titik'], correctIndex: 2, explanation: 'Bola adalah bangun lengkung tanpa titik sudut.' },
+                    { question: 'Nilai pendekatan π (pi) untuk jari-jari kelipatan 7 adalah...', options: ['22/7', '7/22', '3,5'], correctIndex: 0, explanation: 'π = 22/7 memudahkan perhitungan kelipatan 7.' },
+                    { question: 'Tabung memiliki berapa sisi total?', options: ['2 sisi', '3 sisi', '4 sisi'], correctIndex: 1, explanation: 'Tabung punya 3 sisi: alas, tutup, dan selimut.' }
+                ]
             },
             {
-                question: 'Bangun ruang yang memiliki alas dan tutup berbentuk lingkaran adalah...',
-                options: ['Tabung', 'Kubus', 'Limas'],
-                correctIndex: 0,
-                explanation: 'Tabung memiliki alas dan tutup berbentuk lingkaran yang sejajar.'
+                label: 'Level 4',
+                title: 'Luas Permukaan',
+                icon: '🔥',
+                questions: [
+                    { question: 'Luas 1 sisi kubus dengan rusuk 4 cm adalah...', options: ['16 cm²', '8 cm²', '64 cm²'], correctIndex: 0, explanation: 'Luas persegi = s × s = 4 × 4 = 16 cm².' },
+                    { question: 'Luas permukaan kubus (6 × s²) dengan rusuk 2 cm adalah...', options: ['12 cm²', '24 cm²', '8 cm²'], correctIndex: 1, explanation: '6 × 2 × 2 = 24 cm².' },
+                    { question: 'Kubus dengan volume 64 cm³ memiliki panjang rusuk...', options: ['3 cm', '6 cm', '4 cm'], correctIndex: 2, explanation: '4 × 4 × 4 = 64, jadi rusuknya 4 cm.' },
+                    { question: 'Jika volume balok 100 cm³, p=10 cm, l=5 cm, maka tingginya...', options: ['2 cm', '4 cm', '5 cm'], correctIndex: 0, explanation: 't = 100 ÷ (10 × 5) = 100 ÷ 50 = 2 cm.' },
+                    { question: 'Luas permukaan kubus rusuk 5 cm adalah...', options: ['125 cm²', '150 cm²', '100 cm²'], correctIndex: 1, explanation: '6 × 5 × 5 = 150 cm².' }
+                ]
             },
             {
-                question: 'Berapakah jumlah rusuk pada sebuah bangun balok?',
-                options: ['8 rusuk', '12 rusuk', '6 rusuk'],
-                correctIndex: 1,
-                explanation: 'Balok (seperti kubus) memiliki tepat 12 rusuk.'
+                label: 'Level 5',
+                title: 'Boss Akhir 3D',
+                icon: '🏆',
+                questions: [
+                    { question: 'Akuarium balok 10 cm × 5 cm × 8 cm dapat menampung air sebanyak...', options: ['200 cm³', '400 cm³', '300 cm³'], correctIndex: 1, explanation: '10 × 5 × 8 = 400 cm³.' },
+                    { question: 'Kardus kubus rusuk 10 cm memiliki volume...', options: ['1.000 cm³', '100 cm³', '600 cm³'], correctIndex: 0, explanation: '10 × 10 × 10 = 1.000 cm³ (1 liter!).' },
+                    { question: 'Dua kubus identik rusuk 3 cm ditumpuk. Total volumenya adalah...', options: ['27 cm³', '36 cm³', '54 cm³'], correctIndex: 2, explanation: '1 kubus = 27 cm³, maka 2 kubus = 54 cm³.' },
+                    { question: 'Bangun prisma segitiga memiliki berapa sisi total?', options: ['5 sisi', '6 sisi', '4 sisi'], correctIndex: 0, explanation: '2 sisi segitiga (alas & tutup) + 3 sisi tegak = 5 sisi.' },
+                    { question: 'Volume balok 8 cm × 5 cm × 4 cm adalah...', options: ['120 cm³', '160 cm³', '200 cm³'], correctIndex: 1, explanation: '8 × 5 × 4 = 160 cm³.' }
+                ]
             }
         ]
     }
 };
 
-// State khusus sesi Kuis Gaya Duolingo yang sedang berlangsung
+// State Jalur Duolingo & Sesi Quiz Aktif
 const duolingoQuizState = {
+    activeUnitKey: 'kpk_fpb',
     topicKey: 'kpk_fpb',
+    levelIndex: 0,
     currentIndex: 0,
     sessionXp: 0,
     correctCount: 0,
     answered: false,
-    rewardSaved: false
+    rewardSaved: false,
+    completedNodes: {},   // contoh: { 'kpk_fpb_0': true }
+    claimedChests: {},    // contoh: { 'kpk_fpb': true }
+    dailyQuizzesDone: 0,
+    dailyQuizXp: 0
 };
 
-// LANGKAH 1 PERPINDAHAN LAYAR: Dashboard Siswa --> Layar Kuis Fullscreen (#view-quiz-game)
-function startDuolingoQuiz(topicKey) {
-    const selectedQuiz = duolingoQuizBank[topicKey] || duolingoQuizBank.kpk_fpb;
+// Muat progres bulatan selesai dari localStorage
+try {
+    const savedDuo = localStorage.getItem('mv_duo_progress');
+    if (savedDuo) {
+        const parsedDuo = JSON.parse(savedDuo);
+        if (parsedDuo.completedNodes) duolingoQuizState.completedNodes = parsedDuo.completedNodes;
+        if (parsedDuo.claimedChests) duolingoQuizState.claimedChests = parsedDuo.claimedChests;
+        if (typeof parsedDuo.dailyQuizzesDone === 'number') duolingoQuizState.dailyQuizzesDone = parsedDuo.dailyQuizzesDone;
+        if (typeof parsedDuo.dailyQuizXp === 'number') duolingoQuizState.dailyQuizXp = parsedDuo.dailyQuizXp;
+    }
+} catch (e) {}
 
-    // Reset state kuis ke soal pertama (indeks 0)
-    duolingoQuizState.topicKey = topicKey && duolingoQuizBank[topicKey] ? topicKey : 'kpk_fpb';
+function saveDuoProgress() {
+    try {
+        localStorage.setItem('mv_duo_progress', JSON.stringify({
+            completedNodes: duolingoQuizState.completedNodes,
+            claimedChests: duolingoQuizState.claimedChests,
+            dailyQuizzesDone: duolingoQuizState.dailyQuizzesDone,
+            dailyQuizXp: duolingoQuizState.dailyQuizXp
+        }));
+    } catch (e) {}
+}
+
+// Ganti Unit di Menu Quiz (Unit 1 Pecahan / Unit 2 KPK & FPB / Unit 3 Bangun Ruang)
+function selectDuolingoUnit(unitKey) {
+    duolingoQuizState.activeUnitKey = duolingoUnits[unitKey] ? unitKey : 'kpk_fpb';
+    ['pecahan', 'kpk_fpb', 'bangun_ruang'].forEach(k => {
+        const btn = document.getElementById('duo-unit-tab-' + k);
+        if (btn) {
+            if (k === duolingoQuizState.activeUnitKey) {
+                btn.classList.remove('btn-outline');
+                btn.classList.add('btn-primary');
+            } else {
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-outline');
+            }
+        }
+    });
+    renderDuolingoPath();
+}
+
+function openCurrentUnitGuide() {
+    const unit = duolingoUnits[duolingoQuizState.activeUnitKey] || duolingoUnits.kpk_fpb;
+    openMaterialById(unit.materialId);
+}
+
+// Klaim Peti Harta Karun di tengah jalur bulat Duolingo
+async function claimDuolingoChest(unitKey) {
+    if (duolingoQuizState.claimedChests[unitKey]) {
+        showToast('🎁 Peti hadiah Unit ini sudah kamu klaim!');
+        return;
+    }
+    duolingoQuizState.claimedChests[unitKey] = true;
+    state.student.coins += 30;
+    saveDuoProgress();
+    saveToStorage();
+    refreshAllUI();
+    renderDuolingoPath();
+    await syncProfileToSupabase();
+    showToast('🎉 Peti Harta Karun terbuka! Kamu mendapat +30 Koin 🪙!');
+}
+
+// Render Jalur Bulat-Bulat Berkelok Gaya Duolingo (5 Bulatan × 5 Soal + Peti + Maskot)
+function renderDuolingoPath() {
+    const container = document.getElementById('duo-path-container');
+    if (!container) return;
+
+    const unitKey = duolingoQuizState.activeUnitKey || 'kpk_fpb';
+    const unit = duolingoUnits[unitKey] || duolingoUnits.kpk_fpb;
+
+    const subEl = document.getElementById('duo-unit-sub');
+    const titleEl = document.getElementById('duo-unit-title');
+    if (subEl) subEl.textContent = unit.unitSub;
+    if (titleEl) titleEl.textContent = unit.unitTitle;
+
+    // Tentukan bulatan pertama yang belum selesai sebagai bulatan "MULAI" (aktif)
+    let activeIdx = 0;
+    for (let i = 0; i < unit.levels.length; i++) {
+        if (!duolingoQuizState.completedNodes[unitKey + '_' + i]) {
+            activeIdx = i;
+            break;
+        }
+        activeIdx = unit.levels.length - 1;
+    }
+
+    // Offset zig-zag S-curve persis seperti jalur Duolingo
+    const offsets = [0, 64, 96, -54, -84];
+    let html = '<div style="display:flex; flex-direction:column; align-items:center; gap: 22px; position:relative;">';
+
+    unit.levels.forEach((lvl, idx) => {
+        const nodeId = unitKey + '_' + idx;
+        const isDone = Boolean(duolingoQuizState.completedNodes[nodeId]);
+        const isActive = (idx === activeIdx && !isDone);
+        const shiftX = offsets[idx] || 0;
+
+        // Warna 3D lingkaran gaya Duolingo (Ungu Aktif, Emas Selesai, Abu-abu Berikutnya tapi tetap bisa diklik!)
+        let bg = '#E5E7EB';
+        let shadow = '#CBD5E1';
+        let textColor = '#71717A';
+        let ringHtml = '';
+        let startBubbleHtml = '';
+
+        if (isDone) {
+            bg = '#FFCE47';
+            shadow = '#D9A404';
+            textColor = '#18181B';
+        } else if (isActive) {
+            bg = '#6344E8';
+            shadow = '#4326B0';
+            textColor = '#FFFFFF';
+            ringHtml = 'box-shadow: 0 0 0 8px rgba(99,68,232,0.16), 0 8px 0 ' + shadow + ';';
+            startBubbleHtml = '<div class="duo-start-bubble" style="position:relative; background:#FFFFFF; color:#6344E8; font-weight:800; font-size:13px; letter-spacing:0.6px; padding:7px 16px; border-radius:12px; border:2px solid #DDD6FE; box-shadow: 0 4px 12px rgba(99,68,232,0.16); margin-bottom:10px;">MULAI</div>';
+        }
+
+        const boxShadowStyle = ringHtml || ('box-shadow: 0 8px 0 ' + shadow + ';');
+
+        // Di sebelah Bulatan ke-3 (idx === 2), tampilkan Maskot Planet Mathverse di kiri persis seperti Duo!
+        const mascotHtml = idx === 2
+            ? '<div style="position:absolute; left: 8px; top: 50%; transform: translateY(-50%); text-align:center; pointer-events:none;">'
+              + '<div style="font-size: 56px; line-height:1; filter: drop-shadow(0 8px 12px rgba(99,68,232,0.22));">🦉</div>'
+              + '<div style="background:#FFFBEB; color:#92400E; border:1.5px solid #FDE68A; font-size:10.5px; font-weight:800; padding:3px 10px; border-radius:999px; margin-top:4px;">Ayo semangat!</div>'
+              + '</div>'
+            : '';
+
+        html += '<div style="width:100%; display:flex; justify-content:center; position:relative;">'
+            + mascotHtml
+            + '<div style="transform: translateX(' + shiftX + 'px); display:flex; flex-direction:column; align-items:center;">'
+            + startBubbleHtml
+            + '<button type="button" onclick="startDuolingoQuiz(\'' + unitKey + '\', ' + idx + ')" class="duo-node-btn" title="Klik untuk mulai ' + lvl.label + ': ' + lvl.title + ' (5 Soal)" style="width: 82px; height: 82px; border-radius: 50%; border: 4px solid #FFFFFF; background: ' + bg + '; color: ' + textColor + '; font-size: 32px; display:flex; align-items:center; justify-content:center; ' + boxShadowStyle + '">'
+            + (isDone ? '✓' : lvl.icon)
+            + '</button>'
+            + '<div style="margin-top: 12px; text-align:center;">'
+            + '<div style="font-size: 13px; font-weight: 800; color: #18181B;">' + lvl.label + ' · ' + lvl.title + '</div>'
+            + '<div style="font-size: 11px; font-weight: 700; color: ' + (isDone ? '#059669' : '#6344E8') + ';">' + (isDone ? '✓ Selesai · Main lagi (5 Soal)' : '5 Soal · +50 XP') + '</div>'
+            + '</div>'
+            + '</div>'
+            + '</div>';
+
+        // Sisipkan Peti Harta Karun di antara Bulatan 3 dan Bulatan 4 (persis seperti Duolingo!)
+        if (idx === 2) {
+            const chestDone = Boolean(duolingoQuizState.claimedChests[unitKey]);
+            html += '<div style="width:100%; display:flex; justify-content:center; margin: 4px 0;">'
+                + '<div style="transform: translateX(36px); display:flex; flex-direction:column; align-items:center;">'
+                + '<button type="button" onclick="claimDuolingoChest(\'' + unitKey + '\')" class="duo-node-btn" style="width: 74px; height: 64px; border-radius: 18px; border: 3px solid ' + (chestDone ? '#D1FAE5' : '#FDE68A') + '; background: ' + (chestDone ? '#ECFDF5' : '#FFFBEB') + '; font-size: 34px; display:flex; align-items:center; justify-content:center; box-shadow: 0 6px 0 ' + (chestDone ? '#6EE7B7' : '#F59E0B') + ';">'
+                + (chestDone ? '✨' : '🎁')
+                + '</button>'
+                + '<div style="font-size: 11.5px; font-weight: 800; color: ' + (chestDone ? '#059669' : '#B45309') + '; margin-top: 10px;">' + (chestDone ? 'Peti Terbuka (+30 🪙)' : 'Peti Bonus (+30 Koin)') + '</div>'
+                + '</div>'
+                + '</div>';
+        }
+    });
+
+    html += '</div>';
+    container.innerHTML = html;
+
+    // Sinkronkan juga progres Misi Harian di kolom kanan halaman Quiz
+    const mBar = document.getElementById('duo-side-mission-bar');
+    const mText = document.getElementById('duo-side-mission-text');
+    const xBar = document.getElementById('duo-side-xp-bar');
+    const xText = document.getElementById('duo-side-xp-text');
+    const doneCount = Math.min(duolingoQuizState.dailyQuizzesDone, 1);
+    const xpCount = Math.min(duolingoQuizState.dailyQuizXp, 50);
+    if (mBar) mBar.style.width = (doneCount * 100) + '%';
+    if (mText) mText.textContent = doneCount + ' / 1';
+    if (xBar) xBar.style.width = Math.round((xpCount / 50) * 100) + '%';
+    if (xText) xText.textContent = xpCount + ' / 50';
+}
+
+// Helper mengambil objek level aktif (berisi 5 pertanyaan)
+function getActiveDuolingoLevel() {
+    const unit = duolingoUnits[duolingoQuizState.topicKey] || duolingoUnits.kpk_fpb;
+    return unit.levels[duolingoQuizState.levelIndex] || unit.levels[0];
+}
+
+// LANGKAH 1 PERPINDAHAN LAYAR: Jalur Quiz / Dashboard --> Layar Mode Game Fullscreen (#view-quiz-game)
+function startDuolingoQuiz(topicKey, levelIdx) {
+    const validKey = (topicKey && duolingoUnits[topicKey]) ? topicKey : 'kpk_fpb';
+    const unit = duolingoUnits[validKey];
+    const safeLevelIdx = (typeof levelIdx === 'number' && unit.levels[levelIdx]) ? levelIdx : 0;
+    const selectedLevel = unit.levels[safeLevelIdx];
+
+    // Reset state kuis ke soal ke-1 dari 5 soal pada bulatan ini
+    duolingoQuizState.activeUnitKey = validKey;
+    duolingoQuizState.topicKey = validKey;
+    duolingoQuizState.levelIndex = safeLevelIdx;
     duolingoQuizState.currentIndex = 0;
     duolingoQuizState.sessionXp = 0;
     duolingoQuizState.correctCount = 0;
     duolingoQuizState.answered = false;
     duolingoQuizState.rewardSaved = false;
 
-    // Set label topik & level pada header dan lingkaran tengah Duolingo
     const topicLabel = document.getElementById('dq-topic-label');
     const levelBadge = document.getElementById('dq-level-badge');
     const sessionXpEl = document.getElementById('dq-session-xp');
-    if (topicLabel) topicLabel.textContent = selectedQuiz.title;
-    if (levelBadge) levelBadge.textContent = selectedQuiz.level;
+    if (topicLabel) topicLabel.textContent = selectedLevel.label + ' · ' + selectedLevel.title;
+    if (levelBadge) levelBadge.textContent = selectedLevel.label;
     if (sessionXpEl) sessionXpEl.textContent = '+0 XP';
 
-    // Pastikan Stage Pertanyaan tampil & Stage Selesai tersembunyi (.hidden)
+    // Tampilkan Stage Pertanyaan, sembunyikan Stage Selesai (.hidden)
     const qStage = document.getElementById('dq-question-stage');
     const fStage = document.getElementById('dq-finish-stage');
     if (qStage) {
@@ -5184,23 +5545,22 @@ function startDuolingoQuiz(topicKey) {
         fStage.style.display = 'none';
     }
 
-    // SEMBUNYIKAN Sidebar & Dashboard Siswa (.hidden), TAMPILKAN Layar Mode Game Kuis!
+    // SEMBUNYIKAN Sidebar & Dashboard Siswa (.hidden), TAMPILKAN Layar Mode Game!
     switchView('quiz-game');
 
     // Render soal ke-1 dari 5
     renderDuolingoQuestion();
 }
 
-// LANGKAH 2: Render Soal Aktif, Progress Bar (Soal ke-X dari 5), dan 3 Pilihan Ganda Besar
+// LANGKAH 2: Render Soal Aktif, Progress Bar (Soal ke-X dari 5), dan 3 Pilihan Ganda Besar (Warna Teks Gelap Jelas!)
 function renderDuolingoQuestion() {
-    const quiz = duolingoQuizBank[duolingoQuizState.topicKey];
-    const total = quiz.questions.length;
+    const lvl = getActiveDuolingoLevel();
+    const total = lvl.questions.length;
     const idx = duolingoQuizState.currentIndex;
-    const q = quiz.questions[idx];
+    const q = lvl.questions[idx];
 
     duolingoQuizState.answered = false;
 
-    // Update Progress Bar di atas layar
     const percent = Math.round(((idx + 1) / total) * 100);
     const fillEl = document.getElementById('dq-progress-fill');
     const progressTextEl = document.getElementById('dq-progress-text');
@@ -5213,10 +5573,12 @@ function renderDuolingoQuestion() {
     if (fillEl) fillEl.style.width = percent + '%';
     if (progressTextEl) progressTextEl.textContent = 'Soal ' + (idx + 1) + ' dari ' + total;
     if (qChipEl) qChipEl.textContent = 'Pertanyaan ' + (idx + 1) + ' dari ' + total;
-    if (qTextEl) qTextEl.textContent = q.question;
+    if (qTextEl) {
+        qTextEl.textContent = q.question;
+        qTextEl.style.color = '#18181B';
+    }
     if (xpPopupEl) xpPopupEl.textContent = '';
 
-    // Sembunyikan feedback & tombol "Lanjut" sampai siswa memilih jawaban
     if (feedbackEl) {
         feedbackEl.classList.add('hidden');
         feedbackEl.style.display = 'none';
@@ -5227,35 +5589,32 @@ function renderDuolingoQuestion() {
         nextBtnEl.textContent = (idx + 1 < total) ? 'Lanjut ➔' : 'Lihat Hasil Kuis 🏆';
     }
 
-    // Render 3 tombol pilihan ganda besar (A, B, C) dengan efek :hover & :active (.dq-choice-btn)
+    // Render 3 tombol pilihan ganda besar (A, B, C) dengan warna teks #18181B & border #E4E4E7 yang tegas & jelas!
     const optionsContainer = document.getElementById('dq-options-container');
     if (optionsContainer) {
         const letters = ['A', 'B', 'C'];
         optionsContainer.innerHTML = q.options.map((optText, optIdx) => {
-            return '<button type="button" id="dq-opt-' + optIdx + '" onclick="selectDuolingoAnswer(' + optIdx + ')" class="btn btn-outline dq-choice-btn" style="width:100%; justify-content:flex-start; padding: 16px 20px; font-size: 17px; font-weight: 800; border-radius: 16px; border: 2px solid var(--border-light); background: #FFFFFF; color: var(--text-dark); gap: 14px;">'
-                + '<span style="width: 36px; height: 36px; border-radius: 50%; background: #F5F3FF; color: var(--primary); display:inline-flex; align-items:center; justify-content:center; font-size: 15px; font-weight: 800; flex-shrink:0;">' + letters[optIdx] + '</span>'
-                + '<span>' + optText + '</span>'
+            return '<button type="button" id="dq-opt-' + optIdx + '" onclick="selectDuolingoAnswer(' + optIdx + ')" class="btn btn-outline dq-choice-btn" style="width:100%; justify-content:flex-start; padding: 16px 20px; font-size: 17px; font-weight: 800; border-radius: 16px; border: 2px solid #E4E4E7; background: #FFFFFF; color: #18181B; gap: 14px; text-align:left;">'
+                + '<span id="dq-opt-badge-' + optIdx + '" style="width: 38px; height: 38px; border-radius: 50%; background: #F5F3FF; color: #6344E8; border: 1.5px solid #DDD6FE; display:inline-flex; align-items:center; justify-content:center; font-size: 15px; font-weight: 800; flex-shrink:0;">' + letters[optIdx] + '</span>'
+                + '<span id="dq-opt-text-' + optIdx + '" style="color: #18181B; font-size: 17px; font-weight: 800;">' + optText + '</span>'
                 + '</button>';
         }).join('');
     }
 
-    // Mainkan animasi Fade-In & Slide-Up halus pada kartu soal setiap pindah pertanyaan
+    // Animasi Fade-In & Slide-Up halus pada kartu soal setiap pindah pertanyaan
     const qCardEl = document.getElementById('dq-question-card');
     triggerFadeSlideUp(qCardEl);
 }
 
-// LANGKAH 3: Cek Jawaban Siswa
-// Benar -> Tombol berubah HIJAU + Muncul "+10 XP"
-// Salah -> Tombol berubah MERAH + Tampilkan tombol "Lanjut"
+// LANGKAH 3: Cek Jawaban Siswa (Benar -> HIJAU + "+10 XP", Salah -> MERAH, lalu muncul tombol "Lanjut")
 function selectDuolingoAnswer(choiceIdx) {
-    if (duolingoQuizState.answered) return; // Cegah klik ganda
+    if (duolingoQuizState.answered) return;
     duolingoQuizState.answered = true;
 
-    const quiz = duolingoQuizBank[duolingoQuizState.topicKey];
-    const q = quiz.questions[duolingoQuizState.currentIndex];
+    const lvl = getActiveDuolingoLevel();
+    const q = lvl.questions[duolingoQuizState.currentIndex];
     const isCorrect = (choiceIdx === q.correctIndex);
 
-    // Kunci semua tombol pilihan setelah dijawab
     for (let i = 0; i < q.options.length; i++) {
         const btn = document.getElementById('dq-opt-' + i);
         if (btn) {
@@ -5265,6 +5624,7 @@ function selectDuolingoAnswer(choiceIdx) {
     }
 
     const clickedBtn = document.getElementById('dq-opt-' + choiceIdx);
+    const clickedText = document.getElementById('dq-opt-text-' + choiceIdx);
     const correctBtn = document.getElementById('dq-opt-' + q.correctIndex);
     const xpPopupEl = document.getElementById('dq-xp-popup');
     const sessionXpEl = document.getElementById('dq-session-xp');
@@ -5272,7 +5632,6 @@ function selectDuolingoAnswer(choiceIdx) {
     const nextBtnEl = document.getElementById('dq-next-btn');
 
     if (isCorrect) {
-        // JAWABAN BENAR: Tombol jadi HIJAU & tambah +10 XP
         duolingoQuizState.sessionXp += 10;
         duolingoQuizState.correctCount += 1;
 
@@ -5281,6 +5640,7 @@ function selectDuolingoAnswer(choiceIdx) {
             clickedBtn.style.borderColor = '#059669';
             clickedBtn.style.color = '#FFFFFF';
         }
+        if (clickedText) clickedText.style.color = '#FFFFFF';
         if (xpPopupEl) xpPopupEl.textContent = '✨ +10 XP!';
         if (sessionXpEl) sessionXpEl.textContent = '+' + duolingoQuizState.sessionXp + ' XP';
 
@@ -5290,16 +5650,15 @@ function selectDuolingoAnswer(choiceIdx) {
             feedbackEl.style.background = '#ECFDF5';
             feedbackEl.style.color = '#065F46';
             feedbackEl.style.border = '1.5px solid #A7F3D0';
-            feedbackEl.innerHTML = '🎉 Hebat! Jawaban Benar · <strong>+10 XP</strong><div style="font-size:12.5px; font-weight:600; margin-top:4px;">' + q.explanation + '</div>';
+            feedbackEl.innerHTML = '🎉 Hebat! Jawaban Benar · <strong>+10 XP</strong><div style="font-size:12.5px; font-weight:600; margin-top:4px; color:#047857;">' + q.explanation + '</div>';
         }
     } else {
-        // JAWABAN SALAH: Tombol yang diklik jadi MERAH
         if (clickedBtn) {
             clickedBtn.style.background = '#EF4444';
             clickedBtn.style.borderColor = '#DC2626';
             clickedBtn.style.color = '#FFFFFF';
         }
-        // Beri garis hijau tipis pada jawaban yang benar agar siswa tahu jawabannya
+        if (clickedText) clickedText.style.color = '#FFFFFF';
         if (correctBtn) {
             correctBtn.style.borderColor = '#10B981';
             correctBtn.style.background = '#ECFDF5';
@@ -5312,11 +5671,10 @@ function selectDuolingoAnswer(choiceIdx) {
             feedbackEl.style.background = '#FEF2F2';
             feedbackEl.style.color = '#991B1B';
             feedbackEl.style.border = '1.5px solid #FECACA';
-            feedbackEl.innerHTML = '❌ Kurang tepat! Jawaban benarnya adalah <strong>' + q.options[q.correctIndex] + '</strong>.<div style="font-size:12.5px; font-weight:600; margin-top:4px;">' + q.explanation + '</div>';
+            feedbackEl.innerHTML = '❌ Kurang tepat! Jawaban benarnya adalah <strong>' + q.options[q.correctIndex] + '</strong>.<div style="font-size:12.5px; font-weight:600; margin-top:4px; color:#991B1B;">' + q.explanation + '</div>';
         }
     }
 
-    // Tampilkan tombol "Lanjut" untuk pindah ke soal berikutnya
     if (nextBtnEl) {
         nextBtnEl.classList.remove('hidden');
         nextBtnEl.style.display = 'inline-flex';
@@ -5325,8 +5683,8 @@ function selectDuolingoAnswer(choiceIdx) {
 
 // LANGKAH 4: Tombol "Lanjut" -> Pindah ke soal berikutnya atau Layar "Kuis Selesai!"
 function nextDuolingoQuestion() {
-    const quiz = duolingoQuizBank[duolingoQuizState.topicKey];
-    if (duolingoQuizState.currentIndex + 1 < quiz.questions.length) {
+    const lvl = getActiveDuolingoLevel();
+    if (duolingoQuizState.currentIndex + 1 < lvl.questions.length) {
         duolingoQuizState.currentIndex += 1;
         renderDuolingoQuestion();
     } else {
@@ -5336,13 +5694,12 @@ function nextDuolingoQuestion() {
 
 // LANGKAH 5 PERPINDAHAN LAYAR: Soal ke-5 Selesai --> Layar "Kuis Selesai!" (#dq-finish-stage)
 async function showDuolingoFinishScreen() {
-    const quiz = duolingoQuizBank[duolingoQuizState.topicKey];
-    const total = quiz.questions.length;
+    const lvl = getActiveDuolingoLevel();
+    const total = lvl.questions.length;
     const score = Math.round((duolingoQuizState.correctCount / total) * 100);
     const earnedXp = duolingoQuizState.sessionXp;
     const earnedCoins = duolingoQuizState.correctCount >= 3 ? 20 : 10;
 
-    // Sembunyikan stage soal, tampilkan stage "Kuis Selesai!" dengan animasi Fade-In & Slide-Up
     const qStage = document.getElementById('dq-question-stage');
     const fStage = document.getElementById('dq-finish-stage');
     if (qStage) {
@@ -5355,33 +5712,41 @@ async function showDuolingoFinishScreen() {
         triggerFadeSlideUp(fStage);
     }
 
-    // Update progres Misi Harian & Banner "Lanjutkan Belajar" di halaman Beranda
+    // Tandai bulatan level ini selesai (✓) dan simpan progres
+    const nodeKey = duolingoQuizState.topicKey + '_' + duolingoQuizState.levelIndex;
+    duolingoQuizState.completedNodes[nodeKey] = true;
+    duolingoQuizState.dailyQuizzesDone += 1;
+    duolingoQuizState.dailyQuizXp += earnedXp;
+    saveDuoProgress();
+
+    // Update progres Misi Harian di Beranda
     const missionBar = document.getElementById('mission-quiz-bar');
     const missionStatus = document.getElementById('mission-quiz-status');
     const missionBadge = document.getElementById('mission-quiz-badge');
     const continueBar = document.getElementById('beranda-continue-bar');
     if (missionBar) missionBar.style.width = '100%';
-    if (missionStatus) missionStatus.textContent = '✓ Misi Harian tercapai! 1 / 1 Quiz selesai hari ini.';
+    if (missionStatus) missionStatus.textContent = '✓ Misi Harian tercapai! ' + duolingoQuizState.dailyQuizzesDone + ' Quiz selesai hari ini.';
     if (missionBadge) {
         missionBadge.className = 'badge-pill badge-success';
         missionBadge.textContent = '✓ Selesai';
     }
     if (continueBar) continueBar.style.width = '100%';
 
-    // Isi rincian Total Skor, XP Didapat, dan Bonus Koin
+    const badgeEl = document.getElementById('dq-finish-badge');
     const scoreEl = document.getElementById('dq-final-score');
     const correctEl = document.getElementById('dq-final-correct');
     const xpEl = document.getElementById('dq-final-xp');
     const coinsEl = document.getElementById('dq-final-coins');
     const subtitleEl = document.getElementById('dq-finish-subtitle');
 
+    if (badgeEl) badgeEl.textContent = '🎉 ' + lvl.label + ' (' + lvl.title + ') Selesai!';
     if (scoreEl) scoreEl.textContent = score + ' / 100';
     if (correctEl) correctEl.textContent = duolingoQuizState.correctCount + ' dari ' + total + ' Benar';
     if (xpEl) xpEl.textContent = '+' + earnedXp + ' XP';
     if (coinsEl) coinsEl.textContent = '+' + earnedCoins + ' 🪙';
     if (subtitleEl) {
         subtitleEl.textContent = score >= 80
-            ? 'Luar biasa! Kamu menguasai ' + quiz.title + ' dengan sangat baik!'
+            ? 'Luar biasa! Bulatan ' + lvl.label + ' berhasil kamu taklukkan!'
             : 'Bagus sekali! Terus berlatih agar skormu mencapai 100!';
     }
 
@@ -5396,23 +5761,24 @@ async function showDuolingoFinishScreen() {
     }
 }
 
-// LANGKAH 6A: Tombol "X" di pojok kiri atas layar kuis -> Keluar kembali ke Dashboard
+// LANGKAH 6A: Tombol "X" -> Keluar kembali ke Jalur Quiz
 function exitDuolingoQuiz() {
     switchView('student');
-    showToast('Kembali ke Dashboard Siswa.');
+    switchStudentLmsTab('quiz');
+    showToast('Kembali ke Jalur Quiz.');
 }
 
-// LANGKAH 6B: Tombol "Kembali ke Dashboard" di layar "Kuis Selesai!" -> Kembali ke Dashboard Siswa
+// LANGKAH 6B: Tombol "Kembali ke Jalur Quiz" di layar "Kuis Selesai!"
 function finishDuolingoQuizToDashboard() {
     switchView('student');
-    switchStudentLmsTab('beranda');
+    switchStudentLmsTab('quiz');
     refreshAllUI();
     showToast('🏆 Kuis selesai! +' + duolingoQuizState.sessionXp + ' XP telah ditambahkan ke profilmu!');
 }
 
 // Bonus: Tombol "Main Lagi" di layar Kuis Selesai
 function replayCurrentDuolingoQuiz() {
-    startDuolingoQuiz(duolingoQuizState.topicKey);
+    startDuolingoQuiz(duolingoQuizState.topicKey, duolingoQuizState.levelIndex);
 }
 
 

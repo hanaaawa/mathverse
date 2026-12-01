@@ -75,6 +75,26 @@ const fullSingleFileHtml = `<!DOCTYPE html>
         .quiz-card-interactive:active {
             transform: scale(0.98);
         }
+
+        /* Animasi Jalur Bulat Duolingo (Menu Quiz) */
+        @keyframes mvBounceFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .duo-start-bubble {
+            animation: mvBounceFloat 1.8s ease-in-out infinite;
+        }
+        .duo-node-btn {
+            transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
+            cursor: pointer;
+        }
+        .duo-node-btn:hover {
+            filter: brightness(1.06);
+            transform: translateY(-3px);
+        }
+        .duo-node-btn:active {
+            transform: translateY(4px) scale(0.96);
+        }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
