@@ -136,11 +136,11 @@ module.exports = `
                                 <span class="badge-pill badge-yellow" style="font-size: 11px; font-weight: 800;">🚀 Lanjutkan Belajar</span>
                                 <span style="font-size: 12px; font-weight: 700; color: #FEF08A;">Progres Bab Aktif · 60%</span>
                             </div>
-                            <h2 style="font-size: 24px; font-weight: 800; color: #FFFFFF; margin: 0 0 8px 0; line-height: 1.25;">
+                            <h2 id="beranda-continue-title" style="font-size: 24px; font-weight: 800; color: #FFFFFF; margin: 0 0 8px 0; line-height: 1.25;">
                                 KPK &amp; FPB — Level 1 Petualang
                             </h2>
-                            <p style="font-size: 13.5px; color: #E0E7FF; margin: 0 0 16px 0; line-height: 1.5; max-width: 520px;">
-                                Kamu hampir menuntaskan bab ini! Yuk lanjutkan Quiz KPK &amp; FPB untuk meraih <strong>+50 XP</strong> dan membuka hadiah koin baru.
+                            <p id="beranda-continue-desc" style="font-size: 13.5px; color: #E0E7FF; margin: 0 0 16px 0; line-height: 1.5; max-width: 520px;">
+                                Kamu hampir menuntaskan bab ini! Yuk lanjutkan Quiz sekarang untuk meraih <strong>+50 XP</strong> dan membuka hadiah koin baru.
                             </p>
 
                             <!-- Progress Bar Lanjutkan Belajar -->
@@ -149,10 +149,10 @@ module.exports = `
                             </div>
 
                             <div style="display:flex; gap: 10px; flex-wrap:wrap;">
-                                <button type="button" onclick="startDuolingoQuiz('kpk_fpb')" class="btn btn-yellow quiz-action-btn" style="padding: 12px 24px; font-size: 14px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(255,206,71,0.35);">
-                                    Mulai Kuis KPK &amp; FPB 🚀
+                                <button type="button" id="beranda-continue-quiz-btn" onclick="startActiveChapterQuiz()" class="btn btn-yellow quiz-action-btn" style="padding: 12px 24px; font-size: 14px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(255,206,71,0.35);">
+                                    Mulai Quiz Sekarang 🚀
                                 </button>
-                                <button type="button" onclick="openMaterialById(2)" class="btn btn-outline quiz-action-btn" style="padding: 12px 20px; font-size: 13.5px; font-weight: 700; border-radius: 14px; background: rgba(255,255,255,0.14); color: #FFFFFF; border-color: rgba(255,255,255,0.4);">
+                                <button type="button" onclick="openCurrentUnitGuide()" class="btn btn-outline quiz-action-btn" style="padding: 12px 20px; font-size: 13.5px; font-weight: 700; border-radius: 14px; background: rgba(255,255,255,0.14); color: #FFFFFF; border-color: rgba(255,255,255,0.4);">
                                     📖 Lanjut Baca Materi
                                 </button>
                             </div>
@@ -279,100 +279,62 @@ module.exports = `
 
 
                 <!-- ===============================================================
-                     TAB 2: MATERI (DAFTAR LENGKAP MATERI BELAJAR)
+                     TAB 2: MATERI (DAFTAR LENGKAP KURIKULUM KELAS 4, 5, DAN 6 SD)
                      =============================================================== -->
                 <div id="student-lms-materi" class="hidden" style="display:none;">
-                    <div style="margin-bottom: 20px;">
-                        <h2 style="font-size: 22px; font-weight: 800; color: var(--text-dark); margin: 0 0 4px 0;">
-                            📚 Pustaka Materi Matematika SD
-                        </h2>
-                        <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
-                            Pilih topik materi di bawah ini untuk membaca rangkuman, menonton video pembahasan, atau langsung mengerjakan Quiz.
-                        </p>
-                    </div>
-
-                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px;">
-                        <!-- Materi 1: Pecahan -->
-                        <div class="mv-card quiz-card-interactive" style="padding: 22px; display:flex; flex-direction:column; justify-content:space-between; gap: 16px; border: 1.5px solid var(--border-light);">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-                                    <div style="width: 52px; height: 52px; border-radius: 14px; background: #FFFBEB; border: 1.5px solid #FDE68A; display:flex; align-items:center; justify-content:center; font-size: 26px;">🍕</div>
-                                    <span class="badge-pill badge-yellow" style="font-size: 10.5px;">Modul 1 · Kelas 4 SD</span>
-                                </div>
-                                <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 6px 0;">Pecahan</h3>
-                                <p style="font-size: 12.5px; color: var(--text-muted); margin: 0; line-height: 1.5;">
-                                    Pecahan senilai, perbandingan pecahan, dan operasi penjumlahan berpenyebut berbeda.
-                                </p>
-                            </div>
-                            <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                                <button type="button" onclick="openMaterialById(1)" class="btn btn-primary quiz-action-btn" style="flex:1; padding: 10px 12px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">📖 Baca Materi</button>
-                                <button type="button" onclick="openVideoById(1)" class="btn btn-outline quiz-action-btn" style="padding: 10px 12px; font-size: 12.5px; font-weight: 700; border-radius: 12px;">🎬 Video</button>
-                                <button type="button" onclick="startDuolingoQuiz('pecahan')" class="btn btn-yellow quiz-action-btn" style="padding: 10px 12px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">🎯 Quiz</button>
-                            </div>
+                    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap: 14px; margin-bottom: 18px;">
+                        <div>
+                            <h2 style="font-size: 22px; font-weight: 800; color: #18181B; margin: 0 0 4px 0;">
+                                📚 Pustaka Materi Matematika SD
+                            </h2>
+                            <p id="materi-grade-subtitle" style="font-size: 13px; color: var(--text-muted); margin: 0;">
+                                Menampilkan seluruh Bab &amp; Sub-Bab sesuai kurikulum kelasmu.
+                            </p>
                         </div>
 
-                        <!-- Materi 2: KPK & FPB -->
-                        <div class="mv-card quiz-card-interactive" style="padding: 22px; display:flex; flex-direction:column; justify-content:space-between; gap: 16px; border: 2px solid var(--primary); background: linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 100%);">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-                                    <div style="width: 52px; height: 52px; border-radius: 14px; background: #EDE9FE; border: 1.5px solid #C4B5FD; display:flex; align-items:center; justify-content:center; font-size: 26px;">🔢</div>
-                                    <span class="badge-pill badge-purple-soft" style="font-size: 10.5px;">⭐ Modul 2 · Kelas 5 SD</span>
-                                </div>
-                                <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 6px 0;">KPK &amp; FPB</h3>
-                                <p style="font-size: 12.5px; color: var(--text-muted); margin: 0; line-height: 1.5;">
-                                    Faktorisasi prima, pohon faktor, serta trik cepat memecahkan soal cerita KPK &amp; FPB.
-                                </p>
-                            </div>
-                            <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                                <button type="button" onclick="openMaterialById(2)" class="btn btn-primary quiz-action-btn" style="flex:1; padding: 10px 12px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">📖 Baca Materi</button>
-                                <button type="button" onclick="openVideoById(2)" class="btn btn-outline quiz-action-btn" style="padding: 10px 12px; font-size: 12.5px; font-weight: 700; border-radius: 12px;">🎬 Video</button>
-                                <button type="button" onclick="startDuolingoQuiz('kpk_fpb')" class="btn btn-yellow quiz-action-btn" style="padding: 10px 12px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">🎯 Quiz</button>
-                            </div>
-                        </div>
-
-                        <!-- Materi 3: Bangun Ruang -->
-                        <div class="mv-card quiz-card-interactive" style="padding: 22px; display:flex; flex-direction:column; justify-content:space-between; gap: 16px; border: 1.5px solid var(--border-light);">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-                                    <div style="width: 52px; height: 52px; border-radius: 14px; background: #EFF6FF; border: 1.5px solid #BFDBFE; display:flex; align-items:center; justify-content:center; font-size: 26px;">📦</div>
-                                    <span class="badge-pill badge-yellow" style="font-size: 10.5px;">Modul 3 · Kelas 6 SD</span>
-                                </div>
-                                <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 6px 0;">Bangun Ruang</h3>
-                                <p style="font-size: 12.5px; color: var(--text-muted); margin: 0; line-height: 1.5;">
-                                    Rumus praktis volume kubus, balok, tabung, dan pengenalan sifat bangun ruang 3D.
-                                </p>
-                            </div>
-                            <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                                <button type="button" onclick="openMaterialById(3)" class="btn btn-primary quiz-action-btn" style="flex:1; padding: 10px 12px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">📖 Baca Materi</button>
-                                <button type="button" onclick="openVideoById(3)" class="btn btn-outline quiz-action-btn" style="padding: 10px 12px; font-size: 12.5px; font-weight: 700; border-radius: 12px;">🎬 Video</button>
-                                <button type="button" onclick="startDuolingoQuiz('bangun_ruang')" class="btn btn-yellow quiz-action-btn" style="padding: 10px 12px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">🎯 Quiz</button>
-                            </div>
+                        <!-- Selector Kelas 4 / 5 / 6 SD -->
+                        <div style="display:flex; gap: 8px; flex-wrap:wrap;">
+                            <button type="button" id="materi-grade-btn-4" onclick="selectCurriculumGrade('Kelas 4 SD')" class="btn btn-outline quiz-action-btn" style="padding: 8px 14px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
+                                🧭 Kelas 4 SD (8 Bab)
+                            </button>
+                            <button type="button" id="materi-grade-btn-5" onclick="selectCurriculumGrade('Kelas 5 SD')" class="btn btn-primary quiz-action-btn" style="padding: 8px 14px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
+                                🚩 Kelas 5 SD (9 Bab)
+                            </button>
+                            <button type="button" id="materi-grade-btn-6" onclick="selectCurriculumGrade('Kelas 6 SD')" class="btn btn-outline quiz-action-btn" style="padding: 8px 14px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
+                                👑 Kelas 6 SD (7 Bab)
+                            </button>
                         </div>
                     </div>
+
+                    <!-- Grid Bab & Sub-Bab (Dirender Dinamis oleh JavaScript dari MATHVERSE_CURRICULUM) -->
+                    <div id="materi-chapters-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;"></div>
                 </div>
 
 
                 <!-- ===============================================================
-                     TAB 3: QUIZ — JALUR BULAT BERKELOK GAYA DUOLINGO
-                     Setiap bulatan = 1 Level berisi 5 Soal Interaktif!
+                     TAB 3: QUIZ — JALUR BULAT BERKELOK GAYA DUOLINGO (KELAS 4, 5, 6 SD)
+                     Setiap bulatan = 1 Sub-Bab berisi 5 Soal Asli!
                      =============================================================== -->
                 <div id="student-lms-quiz" class="hidden" style="display:none;">
 
-                    <!-- Selector Unit / Bab Materi (Unit 1 Pecahan, Unit 2 KPK & FPB, Unit 3 Bangun Ruang) -->
-                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: 12px; margin-bottom: 18px;">
+                    <!-- Baris 1: Pilih Kelas (Kelas 4 SD / Kelas 5 SD / Kelas 6 SD) -->
+                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: 10px; margin-bottom: 14px;">
                         <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                            <button type="button" id="duo-unit-tab-pecahan" onclick="selectDuolingoUnit('pecahan')" class="btn btn-outline quiz-action-btn" style="padding: 9px 16px; font-size: 13px; font-weight: 800; border-radius: 999px;">
-                                🍕 Unit 1 · Pecahan
+                            <button type="button" id="quiz-grade-btn-4" onclick="selectCurriculumGrade('Kelas 4 SD')" class="btn btn-outline quiz-action-btn" style="padding: 8px 16px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
+                                🧭 Kelas 4 SD
                             </button>
-                            <button type="button" id="duo-unit-tab-kpk_fpb" onclick="selectDuolingoUnit('kpk_fpb')" class="btn btn-primary quiz-action-btn" style="padding: 9px 16px; font-size: 13px; font-weight: 800; border-radius: 999px;">
-                                🔢 Unit 2 · KPK &amp; FPB
+                            <button type="button" id="quiz-grade-btn-5" onclick="selectCurriculumGrade('Kelas 5 SD')" class="btn btn-primary quiz-action-btn" style="padding: 8px 16px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
+                                🚩 Kelas 5 SD
                             </button>
-                            <button type="button" id="duo-unit-tab-bangun_ruang" onclick="selectDuolingoUnit('bangun_ruang')" class="btn btn-outline quiz-action-btn" style="padding: 9px 16px; font-size: 13px; font-weight: 800; border-radius: 999px;">
-                                📦 Unit 3 · Bangun Ruang
+                            <button type="button" id="quiz-grade-btn-6" onclick="selectCurriculumGrade('Kelas 6 SD')" class="btn btn-outline quiz-action-btn" style="padding: 8px 16px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
+                                👑 Kelas 6 SD
                             </button>
                         </div>
-                        <span class="badge-pill badge-yellow" style="font-size: 11.5px; font-weight: 800;">⭐ 5 Bulatan · 5 Soal per Bulatan</span>
+                        <span id="duo-bab-summary-pill" class="badge-pill badge-yellow" style="font-size: 11.5px; font-weight: 800; color: #18181B;">⭐ Setiap Bulatan = 5 Soal</span>
                     </div>
+
+                    <!-- Baris 2: Pill Pilihan Bab (Bab 1, Bab 2, ... sesuai kelas aktif) -->
+                    <div id="duo-bab-pills" style="display:flex; gap: 8px; flex-wrap:wrap; margin-bottom: 20px;"></div>
 
                     <!-- Layout 2 Kolom Persis Gaya Duolingo (Kiri: Banner Unit + Jalur Bulat Berkelok, Kanan: Liga & Misi Harian) -->
                     <div style="display:flex; flex-wrap:wrap; gap: 24px; align-items:flex-start;">

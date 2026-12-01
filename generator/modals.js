@@ -40,7 +40,7 @@ module.exports = `
 
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-size: 12px; color: var(--text-muted);">Tahap 1 dari 4 Selesai</span>
-                    <button type="button" onclick="closeModal('modal-reading'); startDuolingoQuiz(state.currentMaterialId === 1 ? 'pecahan' : (state.currentMaterialId === 3 ? 'bangun_ruang' : 'kpk_fpb'));" class="btn btn-primary quiz-action-btn" style="padding: 10px 24px; font-weight: 800; border-radius: 999px;">
+                    <button type="button" onclick="closeModal('modal-reading'); startDuolingoQuiz(duolingoQuizState.activeChapterId || 'k5_b2', 0);" class="btn btn-primary quiz-action-btn" style="padding: 10px 24px; font-weight: 800; border-radius: 999px;">
                         Lanjut ke Quiz →
                     </button>
                 </div>

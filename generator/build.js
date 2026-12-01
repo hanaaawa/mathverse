@@ -10,7 +10,19 @@ const viewProfile = require('./view_profile.js');
 const viewGuru = require('./view_guru.js');
 const viewAdmin = require('./view_admin.js');
 const modals = require('./modals.js');
+const curriculumK4 = require('./curriculum_k4.js');
+const curriculumK5 = require('./curriculum_k5.js');
+const curriculumK6 = require('./curriculum_k6.js');
+const duolingoEngineJs = fs.readFileSync(path.join(__dirname, 'duolingo_engine.js'), 'utf8');
 const stateAndScript = require('./state_and_script.js');
+
+const curriculumDataBundle = {
+    'Kelas 4 SD': curriculumK4,
+    'Kelas 5 SD': curriculumK5,
+    'Kelas 6 SD': curriculumK6
+};
+const curriculumScriptTag = `<script>\nwindow.MATHVERSE_CURRICULUM = ${JSON.stringify(curriculumDataBundle)};\n</script>`;
+const duolingoEngineTag = `<script>\n${duolingoEngineJs}\n</script>`;
 
 // DOKUMEN HTML TUNGGAL LENGKAP (SINGLE FILE STANDALONE)
 const fullSingleFileHtml = `<!DOCTYPE html>
@@ -114,7 +126,11 @@ ${viewAdmin}
 
 ${modals}
 
+${curriculumScriptTag}
+
 ${stateAndScript}
+
+${duolingoEngineTag}
 
 </body>
 </html>

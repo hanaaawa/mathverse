@@ -2077,11 +2077,11 @@
                                 <span class="badge-pill badge-yellow" style="font-size: 11px; font-weight: 800;">🚀 Lanjutkan Belajar</span>
                                 <span style="font-size: 12px; font-weight: 700; color: #FEF08A;">Progres Bab Aktif · 60%</span>
                             </div>
-                            <h2 style="font-size: 24px; font-weight: 800; color: #FFFFFF; margin: 0 0 8px 0; line-height: 1.25;">
+                            <h2 id="beranda-continue-title" style="font-size: 24px; font-weight: 800; color: #FFFFFF; margin: 0 0 8px 0; line-height: 1.25;">
                                 KPK &amp; FPB — Level 1 Petualang
                             </h2>
-                            <p style="font-size: 13.5px; color: #E0E7FF; margin: 0 0 16px 0; line-height: 1.5; max-width: 520px;">
-                                Kamu hampir menuntaskan bab ini! Yuk lanjutkan Quiz KPK &amp; FPB untuk meraih <strong>+50 XP</strong> dan membuka hadiah koin baru.
+                            <p id="beranda-continue-desc" style="font-size: 13.5px; color: #E0E7FF; margin: 0 0 16px 0; line-height: 1.5; max-width: 520px;">
+                                Kamu hampir menuntaskan bab ini! Yuk lanjutkan Quiz sekarang untuk meraih <strong>+50 XP</strong> dan membuka hadiah koin baru.
                             </p>
 
                             <!-- Progress Bar Lanjutkan Belajar -->
@@ -2090,10 +2090,10 @@
                             </div>
 
                             <div style="display:flex; gap: 10px; flex-wrap:wrap;">
-                                <button type="button" onclick="startDuolingoQuiz('kpk_fpb')" class="btn btn-yellow quiz-action-btn" style="padding: 12px 24px; font-size: 14px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(255,206,71,0.35);">
-                                    Mulai Kuis KPK &amp; FPB 🚀
+                                <button type="button" id="beranda-continue-quiz-btn" onclick="startActiveChapterQuiz()" class="btn btn-yellow quiz-action-btn" style="padding: 12px 24px; font-size: 14px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(255,206,71,0.35);">
+                                    Mulai Quiz Sekarang 🚀
                                 </button>
-                                <button type="button" onclick="openMaterialById(2)" class="btn btn-outline quiz-action-btn" style="padding: 12px 20px; font-size: 13.5px; font-weight: 700; border-radius: 14px; background: rgba(255,255,255,0.14); color: #FFFFFF; border-color: rgba(255,255,255,0.4);">
+                                <button type="button" onclick="openCurrentUnitGuide()" class="btn btn-outline quiz-action-btn" style="padding: 12px 20px; font-size: 13.5px; font-weight: 700; border-radius: 14px; background: rgba(255,255,255,0.14); color: #FFFFFF; border-color: rgba(255,255,255,0.4);">
                                     📖 Lanjut Baca Materi
                                 </button>
                             </div>
@@ -2220,100 +2220,62 @@
 
 
                 <!-- ===============================================================
-                     TAB 2: MATERI (DAFTAR LENGKAP MATERI BELAJAR)
+                     TAB 2: MATERI (DAFTAR LENGKAP KURIKULUM KELAS 4, 5, DAN 6 SD)
                      =============================================================== -->
                 <div id="student-lms-materi" class="hidden" style="display:none;">
-                    <div style="margin-bottom: 20px;">
-                        <h2 style="font-size: 22px; font-weight: 800; color: var(--text-dark); margin: 0 0 4px 0;">
-                            📚 Pustaka Materi Matematika SD
-                        </h2>
-                        <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
-                            Pilih topik materi di bawah ini untuk membaca rangkuman, menonton video pembahasan, atau langsung mengerjakan Quiz.
-                        </p>
-                    </div>
-
-                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px;">
-                        <!-- Materi 1: Pecahan -->
-                        <div class="mv-card quiz-card-interactive" style="padding: 22px; display:flex; flex-direction:column; justify-content:space-between; gap: 16px; border: 1.5px solid var(--border-light);">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-                                    <div style="width: 52px; height: 52px; border-radius: 14px; background: #FFFBEB; border: 1.5px solid #FDE68A; display:flex; align-items:center; justify-content:center; font-size: 26px;">🍕</div>
-                                    <span class="badge-pill badge-yellow" style="font-size: 10.5px;">Modul 1 · Kelas 4 SD</span>
-                                </div>
-                                <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 6px 0;">Pecahan</h3>
-                                <p style="font-size: 12.5px; color: var(--text-muted); margin: 0; line-height: 1.5;">
-                                    Pecahan senilai, perbandingan pecahan, dan operasi penjumlahan berpenyebut berbeda.
-                                </p>
-                            </div>
-                            <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                                <button type="button" onclick="openMaterialById(1)" class="btn btn-primary quiz-action-btn" style="flex:1; padding: 10px 12px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">📖 Baca Materi</button>
-                                <button type="button" onclick="openVideoById(1)" class="btn btn-outline quiz-action-btn" style="padding: 10px 12px; font-size: 12.5px; font-weight: 700; border-radius: 12px;">🎬 Video</button>
-                                <button type="button" onclick="startDuolingoQuiz('pecahan')" class="btn btn-yellow quiz-action-btn" style="padding: 10px 12px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">🎯 Quiz</button>
-                            </div>
+                    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap: 14px; margin-bottom: 18px;">
+                        <div>
+                            <h2 style="font-size: 22px; font-weight: 800; color: #18181B; margin: 0 0 4px 0;">
+                                📚 Pustaka Materi Matematika SD
+                            </h2>
+                            <p id="materi-grade-subtitle" style="font-size: 13px; color: var(--text-muted); margin: 0;">
+                                Menampilkan seluruh Bab &amp; Sub-Bab sesuai kurikulum kelasmu.
+                            </p>
                         </div>
 
-                        <!-- Materi 2: KPK & FPB -->
-                        <div class="mv-card quiz-card-interactive" style="padding: 22px; display:flex; flex-direction:column; justify-content:space-between; gap: 16px; border: 2px solid var(--primary); background: linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 100%);">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-                                    <div style="width: 52px; height: 52px; border-radius: 14px; background: #EDE9FE; border: 1.5px solid #C4B5FD; display:flex; align-items:center; justify-content:center; font-size: 26px;">🔢</div>
-                                    <span class="badge-pill badge-purple-soft" style="font-size: 10.5px;">⭐ Modul 2 · Kelas 5 SD</span>
-                                </div>
-                                <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 6px 0;">KPK &amp; FPB</h3>
-                                <p style="font-size: 12.5px; color: var(--text-muted); margin: 0; line-height: 1.5;">
-                                    Faktorisasi prima, pohon faktor, serta trik cepat memecahkan soal cerita KPK &amp; FPB.
-                                </p>
-                            </div>
-                            <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                                <button type="button" onclick="openMaterialById(2)" class="btn btn-primary quiz-action-btn" style="flex:1; padding: 10px 12px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">📖 Baca Materi</button>
-                                <button type="button" onclick="openVideoById(2)" class="btn btn-outline quiz-action-btn" style="padding: 10px 12px; font-size: 12.5px; font-weight: 700; border-radius: 12px;">🎬 Video</button>
-                                <button type="button" onclick="startDuolingoQuiz('kpk_fpb')" class="btn btn-yellow quiz-action-btn" style="padding: 10px 12px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">🎯 Quiz</button>
-                            </div>
-                        </div>
-
-                        <!-- Materi 3: Bangun Ruang -->
-                        <div class="mv-card quiz-card-interactive" style="padding: 22px; display:flex; flex-direction:column; justify-content:space-between; gap: 16px; border: 1.5px solid var(--border-light);">
-                            <div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-                                    <div style="width: 52px; height: 52px; border-radius: 14px; background: #EFF6FF; border: 1.5px solid #BFDBFE; display:flex; align-items:center; justify-content:center; font-size: 26px;">📦</div>
-                                    <span class="badge-pill badge-yellow" style="font-size: 10.5px;">Modul 3 · Kelas 6 SD</span>
-                                </div>
-                                <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 6px 0;">Bangun Ruang</h3>
-                                <p style="font-size: 12.5px; color: var(--text-muted); margin: 0; line-height: 1.5;">
-                                    Rumus praktis volume kubus, balok, tabung, dan pengenalan sifat bangun ruang 3D.
-                                </p>
-                            </div>
-                            <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                                <button type="button" onclick="openMaterialById(3)" class="btn btn-primary quiz-action-btn" style="flex:1; padding: 10px 12px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">📖 Baca Materi</button>
-                                <button type="button" onclick="openVideoById(3)" class="btn btn-outline quiz-action-btn" style="padding: 10px 12px; font-size: 12.5px; font-weight: 700; border-radius: 12px;">🎬 Video</button>
-                                <button type="button" onclick="startDuolingoQuiz('bangun_ruang')" class="btn btn-yellow quiz-action-btn" style="padding: 10px 12px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">🎯 Quiz</button>
-                            </div>
+                        <!-- Selector Kelas 4 / 5 / 6 SD -->
+                        <div style="display:flex; gap: 8px; flex-wrap:wrap;">
+                            <button type="button" id="materi-grade-btn-4" onclick="selectCurriculumGrade('Kelas 4 SD')" class="btn btn-outline quiz-action-btn" style="padding: 8px 14px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
+                                🧭 Kelas 4 SD (8 Bab)
+                            </button>
+                            <button type="button" id="materi-grade-btn-5" onclick="selectCurriculumGrade('Kelas 5 SD')" class="btn btn-primary quiz-action-btn" style="padding: 8px 14px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
+                                🚩 Kelas 5 SD (9 Bab)
+                            </button>
+                            <button type="button" id="materi-grade-btn-6" onclick="selectCurriculumGrade('Kelas 6 SD')" class="btn btn-outline quiz-action-btn" style="padding: 8px 14px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
+                                👑 Kelas 6 SD (7 Bab)
+                            </button>
                         </div>
                     </div>
+
+                    <!-- Grid Bab & Sub-Bab (Dirender Dinamis oleh JavaScript dari MATHVERSE_CURRICULUM) -->
+                    <div id="materi-chapters-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;"></div>
                 </div>
 
 
                 <!-- ===============================================================
-                     TAB 3: QUIZ — JALUR BULAT BERKELOK GAYA DUOLINGO
-                     Setiap bulatan = 1 Level berisi 5 Soal Interaktif!
+                     TAB 3: QUIZ — JALUR BULAT BERKELOK GAYA DUOLINGO (KELAS 4, 5, 6 SD)
+                     Setiap bulatan = 1 Sub-Bab berisi 5 Soal Asli!
                      =============================================================== -->
                 <div id="student-lms-quiz" class="hidden" style="display:none;">
 
-                    <!-- Selector Unit / Bab Materi (Unit 1 Pecahan, Unit 2 KPK & FPB, Unit 3 Bangun Ruang) -->
-                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: 12px; margin-bottom: 18px;">
+                    <!-- Baris 1: Pilih Kelas (Kelas 4 SD / Kelas 5 SD / Kelas 6 SD) -->
+                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: 10px; margin-bottom: 14px;">
                         <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                            <button type="button" id="duo-unit-tab-pecahan" onclick="selectDuolingoUnit('pecahan')" class="btn btn-outline quiz-action-btn" style="padding: 9px 16px; font-size: 13px; font-weight: 800; border-radius: 999px;">
-                                🍕 Unit 1 · Pecahan
+                            <button type="button" id="quiz-grade-btn-4" onclick="selectCurriculumGrade('Kelas 4 SD')" class="btn btn-outline quiz-action-btn" style="padding: 8px 16px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
+                                🧭 Kelas 4 SD
                             </button>
-                            <button type="button" id="duo-unit-tab-kpk_fpb" onclick="selectDuolingoUnit('kpk_fpb')" class="btn btn-primary quiz-action-btn" style="padding: 9px 16px; font-size: 13px; font-weight: 800; border-radius: 999px;">
-                                🔢 Unit 2 · KPK &amp; FPB
+                            <button type="button" id="quiz-grade-btn-5" onclick="selectCurriculumGrade('Kelas 5 SD')" class="btn btn-primary quiz-action-btn" style="padding: 8px 16px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
+                                🚩 Kelas 5 SD
                             </button>
-                            <button type="button" id="duo-unit-tab-bangun_ruang" onclick="selectDuolingoUnit('bangun_ruang')" class="btn btn-outline quiz-action-btn" style="padding: 9px 16px; font-size: 13px; font-weight: 800; border-radius: 999px;">
-                                📦 Unit 3 · Bangun Ruang
+                            <button type="button" id="quiz-grade-btn-6" onclick="selectCurriculumGrade('Kelas 6 SD')" class="btn btn-outline quiz-action-btn" style="padding: 8px 16px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
+                                👑 Kelas 6 SD
                             </button>
                         </div>
-                        <span class="badge-pill badge-yellow" style="font-size: 11.5px; font-weight: 800;">⭐ 5 Bulatan · 5 Soal per Bulatan</span>
+                        <span id="duo-bab-summary-pill" class="badge-pill badge-yellow" style="font-size: 11.5px; font-weight: 800; color: #18181B;">⭐ Setiap Bulatan = 5 Soal</span>
                     </div>
+
+                    <!-- Baris 2: Pill Pilihan Bab (Bab 1, Bab 2, ... sesuai kelas aktif) -->
+                    <div id="duo-bab-pills" style="display:flex; gap: 8px; flex-wrap:wrap; margin-bottom: 20px;"></div>
 
                     <!-- Layout 2 Kolom Persis Gaya Duolingo (Kiri: Banner Unit + Jalur Bulat Berkelok, Kanan: Liga & Misi Harian) -->
                     <div style="display:flex; flex-wrap:wrap; gap: 24px; align-items:flex-start;">
@@ -3290,7 +3252,7 @@
 
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-size: 12px; color: var(--text-muted);">Tahap 1 dari 4 Selesai</span>
-                    <button type="button" onclick="closeModal('modal-reading'); startDuolingoQuiz(state.currentMaterialId === 1 ? 'pecahan' : (state.currentMaterialId === 3 ? 'bangun_ruang' : 'kpk_fpb'));" class="btn btn-primary quiz-action-btn" style="padding: 10px 24px; font-weight: 800; border-radius: 999px;">
+                    <button type="button" onclick="closeModal('modal-reading'); startDuolingoQuiz(duolingoQuizState.activeChapterId || 'k5_b2', 0);" class="btn btn-primary quiz-action-btn" style="padding: 10px 24px; font-weight: 800; border-radius: 999px;">
                         Lanjut ke Quiz →
                     </button>
                 </div>
@@ -3827,6 +3789,10 @@
     </div>
 
 
+<script>
+window.MATHVERSE_CURRICULUM = {"Kelas 4 SD":{"grade":"Kelas 4 SD","world":"Dunia 1 · Zona Penjelajah","icon":"🧭","chapters":[{"id":"k4_b1","bab":"Bab 1","title":"Operasi Hitung Bilangan","icon":"🧮","desc":"Sifat operasi hitung, bilangan ribuan, perkalian & pembagian, hitung campuran, serta pembulatan & penaksiran.","guide":"<h4>Ringkasan Bab 1: Operasi Hitung Bilangan</h4><ul><li><strong>A. Sifat Operasi Hitung:</strong> Komutatif (a + b = b + a), Asosiatif ((a+b)+c = a+(b+c)), Distributif (a × (b+c) = a×b + a×c).</li><li><strong>B. Bilangan Ribuan:</strong> Contoh 4.528 = 4 ribuan + 5 ratusan + 2 puluhan + 8 satuan.</li><li><strong>C. Perkalian &amp; Pembagian:</strong> Perkalian adalah penjumlahan berulang; pembagian adalah kebalikan perkalian.</li><li><strong>D. Operasi Hitung Campuran:</strong> Kerjakan <em>Tanda Kurung</em> dulu, lalu <em>Kali/Bagi</em>, terakhir <em>Tambah/Kurang</em>.</li><li><strong>E. Pembulatan &amp; Penaksiran:</strong> Angka &lt; 5 dibulatkan ke bawah; angka ≥ 5 dibulatkan ke atas.</li></ul>","subChapters":[{"code":"A","title":"Mengidentifikasi Sifat Operasi Hitung","icon":"⭐","questions":[["Sifat pertukaran seperti 12 + 8 = 8 + 12 disebut sifat...",["Komutatif","Asosiatif","Distributif"],0,"Komutatif adalah sifat pertukaran pada penjumlahan dan perkalian."],["Nilai n yang tepat untuk 15 × 4 = 4 × n adalah...",["4","15","60"],1,"Berdasarkan sifat komutatif perkalian, 15 × 4 = 4 × 15."],["(5 + 7) + 3 = 5 + (7 + 3) menunjukkan sifat...",["Komutatif","Asosiatif","Distributif"],1,"Asosiatif adalah sifat pengelompokan bilangan."],["Bentuk distributif dari 6 × (10 + 2) adalah...",["(6 × 10) + (6 × 2)","(6 + 10) × (6 + 2)","6 × 10 + 2"],0,"Sifat distributif menyebarkan perkalian: (6 × 10) + (6 × 2)."],["Operasi berikut yang TIDAK berlaku sifat komutatif adalah...",["Penjumlahan","Perkalian","Pengurangan"],2,"Pada pengurangan, 8 - 3 tidak sama dengan 3 - 8."]]},{"code":"B","title":"Bilangan Ribuan","icon":"📖","questions":[["Lambang bilangan dari \"empat ribu tiga ratus lima puluh\" adalah...",["4.350","4.305","4.530"],0,"Empat ribu (4.000) + tiga ratus (300) + lima puluh (50) = 4.350."],["Angka 7 pada bilangan 7.842 menempati nilai tempat...",["Ratusan","Ribuan","Puluhan"],1,"Angka paling kiri pada bilangan 4 digit adalah nilai tempat ribuan."],["Nilai angka 6 pada bilangan 3.691 adalah...",["60","6.000","600"],2,"Angka 6 menempati ratusan, sehingga nilainya 600."],["Tanda perbandingan yang tepat untuk 5.420 ... 5.240 adalah...",[">","<","="],0,"Ratusannya 4 > 2, sehingga 5.420 lebih besar dari 5.240."],["Bentuk panjang dari 2.509 adalah...",["2.000 + 50 + 9","2.000 + 500 + 9","2.000 + 500 + 90"],1,"2.509 terdiri dari 2 ribuan, 5 ratusan, 0 puluhan, dan 9 satuan."]]},{"code":"C","title":"Perkalian dan Pembagian Bilangan","icon":"⚡","questions":[["Hasil dari 24 × 5 adalah...",["110","120","125"],1,"24 × 5 = (20 × 5) + (4 × 5) = 100 + 20 = 120."],["Hasil dari 144 ÷ 12 adalah...",["11","12","14"],1,"Karena 12 × 12 = 144, maka 144 ÷ 12 = 12."],["Sebuah kotak berisi 15 pensil. Jika ada 6 kotak, total pensilnya adalah...",["80 pensil","90 pensil","95 pensil"],1,"15 × 6 = 90 pensil."],["Ibu membagi 84 kue ke dalam 7 piring sama banyak. Isi tiap piring adalah...",["12 kue","14 kue","11 kue"],0,"84 ÷ 7 = 12 kue per piring."],["Hasil dari 35 × 10 adalah...",["305","350","3.500"],1,"Mengalikan bilangan dengan 10 cukup menambahkan satu angka 0 di belakangnya: 350."]]},{"code":"D","title":"Operasi Hitungan Campuran","icon":"🔥","questions":[["Hasil dari 10 + 5 × 4 adalah...",["60","30","25"],1,"Kerjakan perkalian dulu: 5 × 4 = 20, lalu 10 + 20 = 30."],["Hasil dari (12 + 8) × 3 adalah...",["60","36","44"],0,"Kerjakan dalam kurung dulu: 12 + 8 = 20, lalu 20 × 3 = 60."],["Hasil dari 50 - 24 ÷ 4 adalah...",["6","44","42"],1,"Kerjakan pembagian dulu: 24 ÷ 4 = 6, lalu 50 - 6 = 44."],["Hasil dari 18 ÷ 3 + 7 × 2 adalah...",["26","20","19"],1,"(18 ÷ 3) + (7 × 2) = 6 + 14 = 20."],["Hasil dari 100 - (15 × 4) adalah...",["40","60","340"],0,"15 × 4 = 60, lalu 100 - 60 = 40."]]},{"code":"E","title":"Pembulatan dan Penaksiran","icon":"🏆","questions":[["Bilangan 47 jika dibulatkan ke puluhan terdekat menjadi...",["40","50","45"],1,"Angka satuannya 7 (≥ 5), sehingga dibulatkan ke atas menjadi 50."],["Bilangan 324 jika dibulatkan ke ratusan terdekat menjadi...",["300","400","320"],0,"Angka puluhannya 2 (< 5), sehingga dibulatkan ke bawah menjadi 300."],["Taksiran terdekat dari 38 + 51 ke puluhan terdekat adalah...",["80","90","100"],1,"38 dibulatkan jadi 40 dan 51 jadi 50, maka 40 + 50 = 90."],["Bilangan 2.680 dibulatkan ke ribuan terdekat menjadi...",["2.000","3.000","2.700"],1,"Angka ratusannya 6 (≥ 5), sehingga dibulatkan ke atas menjadi 3.000."],["Taksiran hasil 19 × 11 ke puluhan terdekat adalah...",["100","200","300"],1,"19 ≈ 20 dan 11 ≈ 10, sehingga 20 × 10 = 200."]]}]},{"id":"k4_b2","bab":"Bab 2","title":"Kelipatan dan Faktor Bilangan","icon":"🔢","desc":"Kelipatan bilangan, faktor bilangan, bilangan prima, serta menentukan KPK dan FPB.","guide":"<h4>Ringkasan Bab 2: Kelipatan dan Faktor Bilangan</h4><ul><li><strong>A. Kelipatan:</strong> Hasil perkalian bilangan dengan 1, 2, 3, ... (contoh kelipatan 4: 4, 8, 12, 16).</li><li><strong>B. Faktor:</strong> Bilangan yang dapat membagi habis suatu bilangan (faktor 12: 1, 2, 3, 4, 6, 12).</li><li><strong>C. Bilangan Prima:</strong> Bilangan > 1 yang hanya punya 2 faktor, yaitu 1 dan dirinya sendiri (2, 3, 5, 7, 11, 13...).</li><li><strong>D. KPK &amp; FPB:</strong> KPK = kelipatan persekutuan terkecil; FPB = faktor persekutuan terbesar.</li></ul>","subChapters":[{"code":"A","title":"Kelipatan Bilangan","icon":"⭐","questions":[["Empat kelipatan pertama dari bilangan 6 adalah...",["6, 12, 18, 24","6, 10, 14, 18","1, 2, 3, 6"],0,"6×1=6, 6×2=12, 6×3=18, 6×4=24."],["Bilangan berikut yang merupakan kelipatan 8 adalah...",["28","32","36"],1,"8 × 4 = 32, jadi 32 adalah kelipatan 8."],["Kelipatan 5 yang terletak di antara 12 dan 24 adalah...",["15 dan 20","10 dan 15","20 dan 25"],0,"Kelipatan 5 antara 12 dan 24 adalah 15 dan 20."],["Kelipatan persekutuan pertama dari 3 dan 4 adalah...",["7","12","24"],1,"Kelipatan 3: 3,6,9,12; kelipatan 4: 4,8,12. Yang sama pertama adalah 12."],["Bilangan 45 adalah kelipatan dari...",["7","9","8"],1,"9 × 5 = 45, sehingga 45 adalah kelipatan 9."]]},{"code":"B","title":"Faktor Bilangan","icon":"📖","questions":[["Semua faktor dari bilangan 10 adalah...",["1, 2, 5, 10","2, 5, 10","1, 5, 10"],0,"10 habis dibagi oleh 1, 2, 5, dan 10."],["Bilangan berikut yang BUKAN merupakan faktor dari 18 adalah...",["3","4","6"],1,"18 tidak habis dibagi 4 (sisa 2)."],["Banyaknya faktor dari bilangan 12 adalah...",["4 faktor","6 faktor","5 faktor"],1,"Faktor 12 adalah 1, 2, 3, 4, 6, 12 (ada 6 faktor)."],["Faktor persekutuan dari 8 dan 12 adalah...",["1, 2, 4","1, 2, 3, 4","2, 4, 8"],0,"Bilangan yang membagi habis 8 dan 12 sekaligus adalah 1, 2, dan 4."],["Angka 7 merupakan faktor dari bilangan...",["25","28","30"],1,"28 ÷ 7 = 4 tanpa sisa."]]},{"code":"C","title":"Bilangan Prima","icon":"⚡","questions":[["Bilangan prima yang paling kecil adalah...",["1","2","3"],1,"2 adalah bilangan prima terkecil dan satu-satunya bilangan prima genap."],["Manakah di bawah ini yang termasuk bilangan prima?",["9","11","15"],1,"11 hanya habis dibagi 1 dan 11."],["Bilangan prima yang terletak antara 10 dan 20 adalah...",["11, 13, 17, 19","11, 13, 15, 17","12, 13, 17, 19"],0,"15 habis dibagi 3 dan 5, jadi bukan prima. Yang prima: 11, 13, 17, 19."],["Faktor prima dari bilangan 20 adalah...",["2 dan 5","4 dan 5","2 dan 10"],0,"20 = 2² × 5, jadi faktor primanya adalah 2 dan 5."],["Bilangan 9 bukan bilangan prima karena habis dibagi...",["2","3","5"],1,"9 memiliki faktor 1, 3, dan 9 (lebih dari 2 faktor)."]]},{"code":"D","title":"KPK dan FPB","icon":"🏆","questions":[["Berapakah KPK dari 4 dan 6?",["12","24","10"],0,"Kelipatan 4 = 4, 8, 12 dan kelipatan 6 = 6, 12. KPK-nya 12!"],["Berapakah FPB dari 12 dan 18?",["3","6","9"],1,"Faktor terbesar yang membagi habis 12 dan 18 adalah 6."],["Berapakah KPK dari 6 dan 8?",["14","24","48"],1,"Kelipatan persekutuan terkecil 6 dan 8 adalah 24."],["Berapakah FPB dari 20 dan 30?",["10","5","15"],0,"20 = 2 × 10 dan 30 = 3 × 10, sehingga FPB-nya 10."],["Lampu A menyala tiap 3 detik dan Lampu B tiap 5 detik. Kapan keduanya menyala bersama lagi?",["8 detik","15 detik","30 detik"],1,"KPK dari 3 dan 5 adalah 15 detik."]]}]},{"id":"k4_b3","bab":"Bab 3","title":"Pengukuran","icon":"📏","desc":"Pengukuran sudut, satuan waktu, satuan panjang, satuan berat, dan satuan kuantitas.","guide":"<h4>Ringkasan Bab 3: Pengukuran</h4><ul><li><strong>A. Sudut:</strong> Lancip (&lt;90°), Siku-siku (=90°), Tumpul (&gt;90° dan &lt;180°), Lurus (=180°).</li><li><strong>B. Satuan Waktu:</strong> 1 jam = 60 menit, 1 menit = 60 detik, 1 hari = 24 jam.</li><li><strong>C. Satuan Panjang:</strong> km - hm - dam - m - dm - cm - mm (turun 1 tangga ×10, naik ÷10).</li><li><strong>D. Satuan Berat:</strong> 1 kg = 1.000 gram, 1 ton = 1.000 kg, 1 kuintal = 100 kg.</li><li><strong>E. Satuan Kuantitas:</strong> 1 lusin = 12 buah, 1 kodi = 20 lembar, 1 rim = 500 lembar, 1 gros = 144 buah.</li></ul>","subChapters":[{"code":"A","title":"Pengukuran Sudut","icon":"⭐","questions":[["Alat yang digunakan untuk mengukur besar sudut adalah...",["Penggaris","Busur derajat","Jangka"],1,"Busur derajat digunakan untuk mengukur sudut dalam satuan derajat (°)."],["Besar sudut siku-siku adalah...",["45°","90°","180°"],1,"Sudut siku-siku tepat berukuran 90°."],["Sudut yang besarnya 60° termasuk jenis sudut...",["Lancip","Siku-siku","Tumpul"],0,"Sudut yang besarnya kurang dari 90° disebut sudut lancip."],["Sudut yang besarnya 120° disebut sudut...",["Lancip","Lurus","Tumpul"],2,"Sudut antara 90° dan 180° disebut sudut tumpul."],["Besar sudut terkecil jarum jam pada pukul 03.00 adalah...",["60°","90°","120°"],1,"Pukul 03.00 membentuk sudut siku-siku 90°."]]},{"code":"B","title":"Satuan Waktu","icon":"📖","questions":[["2 jam sama dengan berapa menit?",["60 menit","120 menit","180 menit"],1,"1 jam = 60 menit, maka 2 × 60 = 120 menit."],["3 menit sama dengan berapa detik?",["120 detik","180 detik","300 detik"],1,"3 × 60 detik = 180 detik."],["Alya mulai belajar pukul 08.15 selama 45 menit. Alya selesai pukul...",["08.50","09.00","09.15"],1,"08.15 + 45 menit = 09.00."],["2 hari sama dengan berapa jam?",["24 jam","48 jam","72 jam"],1,"1 hari = 24 jam, maka 2 hari = 48 jam."],["1 minggu 3 hari sama dengan berapa hari?",["10 hari","9 hari","11 hari"],0,"7 hari + 3 hari = 10 hari."]]},{"code":"C","title":"Satuan Panjang","icon":"⚡","questions":[["3 meter sama dengan berapa sentimeter (cm)?",["30 cm","300 cm","3.000 cm"],1,"1 m = 100 cm, sehingga 3 m = 300 cm."],["2 km + 500 m sama dengan berapa meter?",["2.500 m","700 m","250 m"],0,"2 km = 2.000 m, ditambah 500 m = 2.500 m."],["400 cm sama dengan berapa meter?",["4 m","40 m","0,4 m"],0,"Naik 2 tangga (÷100): 400 ÷ 100 = 4 meter."],["5 cm sama dengan berapa milimeter (mm)?",["50 mm","500 mm","0,5 mm"],0,"1 cm = 10 mm, maka 5 cm = 50 mm."],["Pita panjang 2 m dipotong 75 cm. Sisa pita adalah...",["125 cm","135 cm","25 cm"],0,"200 cm - 75 cm = 125 cm."]]},{"code":"D","title":"Satuan Berat","icon":"🔥","questions":[["2 kg sama dengan berapa gram?",["200 gram","2.000 gram","20 gram"],1,"1 kg = 1.000 gram, maka 2 kg = 2.000 gram."],["1 ton sama dengan berapa kilogram (kg)?",["100 kg","1.000 kg","10 kg"],1,"1 ton = 1.000 kg."],["3 kuintal sama dengan berapa kg?",["30 kg","300 kg","3.000 kg"],1,"1 kuintal = 100 kg, maka 3 kuintal = 300 kg."],["Ibu membeli 1.500 gram gula dan 500 gram tepung. Total berat belanjaan Ibu adalah...",["2 kg","3 kg","1,5 kg"],0,"1.500 + 500 = 2.000 gram = 2 kg."],["1 kg sama dengan berapa ons (hg)?",["10 ons","100 ons","5 ons"],0,"1 kg = 10 hg (ons)."]]},{"code":"E","title":"Satuan Kuantitas","icon":"🏆","questions":[["1 lusin pensil berisi berapa buah?",["10 buah","12 buah","20 buah"],1,"1 lusin = 12 buah."],["1 kodi kain berisi berapa lembar?",["12 lembar","20 lembar","50 lembar"],1,"1 kodi = 20 lembar."],["1 rim kertas HVS berisi berapa lembar?",["100 lembar","250 lembar","500 lembar"],2,"1 rim = 500 lembar."],["Ibu membeli 2 lusin gelas. Total gelas yang dibeli Ibu adalah...",["24 gelas","20 gelas","14 gelas"],0,"2 × 12 = 24 gelas."],["1 gros sama dengan berapa lusin?",["10 lusin","12 lusin","20 lusin"],1,"1 gros = 144 buah = 12 lusin."]]}]},{"id":"k4_b4","bab":"Bab 4","title":"Segitiga dan Jajargenjang","icon":"📐","desc":"Menghitung keliling dan luas bangun datar segitiga serta jajargenjang.","guide":"<h4>Ringkasan Bab 4: Segitiga &amp; Jajargenjang</h4><ul><li><strong>A. Segitiga:</strong> Keliling = sisi 1 + sisi 2 + sisi 3. Luas = ½ × alas × tinggi.</li><li><strong>B. Jajargenjang:</strong> Keliling = 2 × (alas + sisi miring). Luas = alas × tinggi.</li></ul>","subChapters":[{"code":"A","title":"Keliling dan Luas Segitiga","icon":"⭐","questions":[["Segitiga memiliki sisi 6 cm, 8 cm, dan 10 cm. Kelilingnya adalah...",["24 cm","48 cm","14 cm"],0,"Keliling = 6 + 8 + 10 = 24 cm."],["Rumus luas segitiga yang benar adalah...",["alas × tinggi","½ × alas × tinggi","sisi × sisi"],1,"Luas segitiga = ½ × alas × tinggi."],["Segitiga dengan alas 10 cm dan tinggi 6 cm memiliki luas...",["60 cm²","30 cm²","16 cm²"],1,"Luas = ½ × 10 × 6 = 30 cm²."],["Keliling segitiga sama sisi dengan panjang sisi 9 cm adalah...",["18 cm","27 cm","81 cm"],1,"Keliling = 3 × 9 = 27 cm."],["Segitiga alas 12 cm dan tinggi 5 cm memiliki luas...",["30 cm²","60 cm²","17 cm²"],0,"Luas = ½ × 12 × 5 = 30 cm²."]]},{"code":"B","title":"Keliling dan Luas Jajargenjang","icon":"🏆","questions":[["Rumus luas jajargenjang adalah...",["alas × tinggi","½ × alas × tinggi","4 × sisi"],0,"Luas jajargenjang = alas × tinggi."],["Jajargenjang dengan alas 12 cm dan tinggi 5 cm memiliki luas...",["30 cm²","60 cm²","17 cm²"],1,"Luas = 12 × 5 = 60 cm²."],["Jajargenjang memiliki panjang alas 10 cm dan sisi miring 6 cm. Kelilingnya adalah...",["16 cm","32 cm","60 cm"],1,"Keliling = 2 × (10 + 6) = 32 cm."],["Jika luas jajargenjang 48 cm² dan alasnya 8 cm, maka tingginya adalah...",["6 cm","8 cm","4 cm"],0,"tinggi = Luas ÷ alas = 48 ÷ 8 = 6 cm."],["Jajargenjang alas 9 cm dan tinggi 7 cm memiliki luas...",["63 cm²","32 cm²","16 cm²"],0,"Luas = 9 × 7 = 63 cm²."]]}]},{"id":"k4_b5","bab":"Bab 5","title":"Bilangan Bulat","icon":"➕","desc":"Mengenal bilangan bulat positif, nol, dan negatif serta operasi hitung bilangan bulat.","guide":"<h4>Ringkasan Bab 5: Bilangan Bulat</h4><ul><li><strong>A. Mengenal Bilangan Bulat:</strong> Terdiri dari bilangan negatif (-3, -2, -1), nol (0), dan positif (1, 2, 3). Semakin ke kanan di garis bilangan, nilainya semakin besar.</li><li><strong>B. Operasi Bilangan Bulat:</strong> Menjumlahkan dengan positif bergerak ke kanan; menjumlahkan dengan negatif bergerak ke kiri.</li></ul>","subChapters":[{"code":"A","title":"Mengenal Bilangan Bulat","icon":"⭐","questions":[["Suhu 5 derajat di bawah nol ditulis sebagai...",["5°C","-5°C","0,5°C"],1,"Di bawah nol ditulis dengan tanda minus: -5°C."],["Lawan dari bilangan bulat 14 adalah...",["-14","41","0"],0,"Lawan bilangan positif adalah bilangan negatifnya (-14)."],["Manakah bilangan yang nilainya PALING BESAR?",["-10","-2","-5"],1,"Pada garis bilangan, -2 berada paling kanan sehingga nilainya paling besar."],["Urutan dari terkecil ke terbesar untuk 3, -4, 0, -1 adalah...",["-4, -1, 0, 3","-1, -4, 0, 3","0, -1, 3, -4"],0,"Dari kiri ke kanan garis bilangan: -4, -1, 0, 3."],["Tanda yang tepat untuk -7 ... 2 adalah...",[">","<","="],1,"Setiap bilangan negatif selalu lebih kecil (<) dari bilangan positif."]]},{"code":"B","title":"Operasi Bilangan Bulat","icon":"🏆","questions":[["Hasil dari -5 + 8 adalah...",["3","-3","13"],0,"Mulai dari -5 lalu maju 8 langkah ke kanan = 3."],["Hasil dari 4 + (-9) adalah...",["5","-5","-13"],1,"4 dikurangi 9 menghasilkan -5."],["Hasil dari -6 + (-4) adalah...",["-10","10","-2"],0,"Negatif ditambah negatif hasilnya negatif: -(6 + 4) = -10."],["Hasil dari 7 - (-3) adalah...",["4","10","-10"],1,"Mengurangi bilangan negatif sama dengan menjumlahkan: 7 + 3 = 10."],["Suhu awal -2°C lalu naik 7°C. Suhu sekarang menjadi...",["5°C","9°C","-9°C"],0,"-2 + 7 = 5°C."]]}]},{"id":"k4_b6","bab":"Bab 6","title":"Bilangan Pecahan","icon":"🍕","desc":"Mengenal pecahan & urutannya, menyederhanakan, penjumlahan & pengurangan, serta masalah pecahan.","guide":"<h4>Ringkasan Bab 6: Bilangan Pecahan</h4><ul><li><strong>A. Mengenal &amp; Urutan:</strong> Pecahan a/b memiliki pembilang (a) dan penyebut (b).</li><li><strong>B. Menyederhanakan:</strong> Bagi pembilang dan penyebut dengan FPB-nya.</li><li><strong>C. Penjumlahan &amp; Pengurangan:</strong> Samakan penyebutnya terlebih dahulu lalu jumlahkan/kurangkan pembilangnya.</li><li><strong>D. Masalah Pecahan:</strong> Terapkan operasi pecahan pada soal cerita kue, pita, atau pizza.</li></ul>","subChapters":[{"code":"A","title":"Mengenal Pecahan dan Urutannya","icon":"⭐","questions":[["Pada pecahan 3/7, angka 3 disebut...",["Pembilang","Penyebut","Faktor"],0,"Angka di atas garis pecahan disebut pembilang."],["Pecahan yang senilai dengan 1/2 adalah...",["2/4","2/3","1/4"],0,"1/2 × 2/2 = 2/4."],["Manakah pecahan yang nilainya paling besar?",["1/5","1/2","1/4"],1,"Jika pembilang sama, penyebut terkecil memiliki nilai terbesar (1/2)."],["Urutan pecahan dari terkecil: 3/5, 1/5, 4/5 adalah...",["1/5, 3/5, 4/5","4/5, 3/5, 1/5","3/5, 1/5, 4/5"],0,"Penyebut sudah sama (5), urutkan pembilangnya: 1, 3, 4."],["Tanda yang tepat untuk 2/6 ... 4/6 adalah...",[">","<","="],1,"Karena 2 < 4 pada penyebut yang sama, maka 2/6 < 4/6."]]},{"code":"B","title":"Menyederhanakan Pecahan","icon":"📖","questions":[["Bentuk paling sederhana dari 4/8 adalah...",["1/2","2/4","1/4"],0,"Bagi pembilang dan penyebut dengan 4: 4÷4=1, 8÷4=2 -> 1/2."],["Bentuk paling sederhana dari 6/9 adalah...",["1/3","2/3","3/4"],1,"Bagi pembilang dan penyebut dengan 3 -> 2/3."],["Bentuk paling sederhana dari 10/15 adalah...",["2/3","1/3","5/3"],0,"Bagi pembilang dan penyebut dengan 5 -> 2/3."],["Bentuk paling sederhana dari 8/12 adalah...",["2/3","4/6","1/3"],0,"FPB(8,12) = 4, maka 8÷4 = 2 dan 12÷4 = 3 -> 2/3."],["Pecahan yang sudah dalam bentuk paling sederhana adalah...",["4/6","3/5","6/8"],1,"3 dan 5 hanya memiliki FPB = 1, sehingga 3/5 sudah paling sederhana."]]},{"code":"C","title":"Penjumlahan dan Pengurangan Pecahan","icon":"⚡","questions":[["Hasil dari 1/4 + 2/4 adalah...",["3/8","3/4","2/4"],1,"1 + 2 = 3 dengan penyebut tetap 4 -> 3/4."],["Hasil dari 5/7 - 2/7 adalah...",["3/7","3/0","7/7"],0,"5 - 2 = 3 dengan penyebut tetap 7 -> 3/7."],["Hasil dari 1/2 + 1/4 adalah...",["2/6","3/4","2/4"],1,"Samakan penyebut: 2/4 + 1/4 = 3/4."],["Hasil dari 1 - 1/3 adalah...",["2/3","1/3","3/3"],0,"1 = 3/3, maka 3/3 - 1/3 = 2/3."],["Hasil dari 3/5 + 1/5 adalah...",["4/10","4/5","2/5"],1,"3 + 1 = 4 dengan penyebut tetap 5 -> 4/5."]]},{"code":"D","title":"Menyelesaikan Masalah Pecahan","icon":"🏆","questions":[["Alya makan 2/8 pizza dan adiknya 3/8 pizza. Total yang dimakan adalah...",["5/8 bagian","5/16 bagian","1/8 bagian"],0,"2/8 + 3/8 = 5/8 bagian pizza."],["Ibu punya 1 kue utuh. Diberikan 2/5 bagian ke nenek. Sisa kue Ibu adalah...",["3/5 bagian","2/5 bagian","4/5 bagian"],0,"5/5 - 2/5 = 3/5 bagian."],["Pita merah 3/6 m dan pita biru 2/6 m disambung. Panjang seluruhnya adalah...",["5/6 m","5/12 m","1/6 m"],0,"3/6 + 2/6 = 5/6 meter."],["Dari 10 kelereng, 1/2 bagian berwarna biru. Banyak kelereng biru adalah...",["2 buah","5 buah","8 buah"],1,"1/2 × 10 = 5 kelereng."],["Budi menuang 3/4 liter air lalu meminum 1/4 liter. Sisa air adalah...",["2/4 liter","4/4 liter","1/4 liter"],0,"3/4 - 1/4 = 2/4 liter (atau 1/2 liter)."]]}]},{"id":"k4_b7","bab":"Bab 7","title":"Bilangan Romawi","icon":"🏛️","desc":"Mengenal lambang dasar bilangan Romawi (I, V, X, L, C, D, M) dan cara membacanya.","guide":"<h4>Ringkasan Bab 7: Bilangan Romawi</h4><ul><li><strong>A. Lambang Dasar:</strong> I=1, V=5, X=10, L=50, C=100, D=500, M=1.000.</li><li><strong>B. Aturan Membaca:</strong> Lambang kecil di kiri mengurangi (IV = 5-1 = 4, IX = 9); lambang kecil di kanan menambah (VI = 6, XI = 11).</li></ul>","subChapters":[{"code":"A","title":"Mengenal Lambang Bilangan Romawi","icon":"⭐","questions":[["Lambang bilangan Romawi untuk angka 10 adalah...",["V","X","L"],1,"X melambangkan angka 10."],["Lambang bilangan Romawi untuk angka 50 adalah...",["L","C","D"],0,"L melambangkan angka 50."],["Lambang bilangan Romawi untuk angka 4 adalah...",["IIII","IV","VI"],1,"IV = 5 - 1 = 4."],["Lambang bilangan Romawi untuk angka 100 adalah...",["L","C","M"],1,"C (Centum) melambangkan angka 100."],["Lambang bilangan Romawi untuk angka 9 adalah...",["IX","XI","VIIII"],0,"IX = 10 - 1 = 9."]]},{"code":"B","title":"Membaca Bilangan Romawi","icon":"🏆","questions":[["Bilangan Romawi XIV dibaca sebagai angka...",["14","16","24"],0,"X (10) + IV (4) = 14."],["Bilangan Romawi XXIV nilainya adalah...",["24","26","19"],0,"XX (20) + IV (4) = 24."],["Bilangan Romawi XL nilainya adalah...",["60","40","51"],1,"X (10) di kiri L (50) berarti 50 - 10 = 40."],["Bilangan Romawi LXXV nilainya adalah...",["65","75","85"],1,"L (50) + XX (20) + V (5) = 75."],["Angka 19 jika ditulis dalam bilangan Romawi adalah...",["XIX","XXI","IXX"],0,"X (10) + IX (9) = XIX."]]}]},{"id":"k4_b8","bab":"Bab 8","title":"Bangun Ruang dan Bangun Datar","icon":"📦","desc":"Bangun ruang sederhana, jaring-jaring kubus & balok, bangun datar simetris, dan pencerminan.","guide":"<h4>Ringkasan Bab 8: Bangun Ruang &amp; Bangun Datar</h4><ul><li><strong>A. Bangun Ruang Sederhana:</strong> Kubus (6 sisi persegi, 12 rusuk, 8 titik sudut), Balok, Tabung, Kerucut, Bola.</li><li><strong>B. Jaring-Jaring:</strong> Bentangan permukaan kubus/balok pada bidang datar jika dibuka sepanjang rusuknya.</li><li><strong>C. Simetri:</strong> Simetri lipat membagi bangun menjadi 2 bagian sama persis.</li><li><strong>D. Pencerminan:</strong> Bayangan benda memiliki bentuk &amp; ukuran sama, jarak ke cermin sama, tetapi arah kiri-kanan berlawanan.</li></ul>","subChapters":[{"code":"A","title":"Bangun Ruang Sederhana","icon":"⭐","questions":[["Berapakah jumlah sisi pada bangun kubus?",["4 sisi","6 sisi","8 sisi"],1,"Kubus memiliki 6 sisi berbentuk persegi sama besar."],["Berapakah jumlah rusuk pada bangun balok?",["8 rusuk","12 rusuk","6 rusuk"],1,"Balok memiliki tepat 12 rusuk."],["Bangun ruang yang tidak memiliki titik sudut adalah...",["Kubus","Bola","Kerucut"],1,"Bola berbentuk bulat lengkung sempurna tanpa titik sudut."],["Kaleng susu berbentuk bangun ruang...",["Tabung","Limas","Kubus"],0,"Kaleng susu memiliki alas & tutup lingkaran, yaitu tabung."],["Jumlah titik sudut pada sebuah kubus adalah...",["6 titik","8 titik","12 titik"],1,"Kubus memiliki 8 titik sudut (4 di atas, 4 di bawah)."]]},{"code":"B","title":"Jaring-Jaring Kubus dan Balok","icon":"📖","questions":[["Jaring-jaring kubus terdiri dari berapa buah persegi?",["4 persegi","6 persegi","8 persegi"],1,"Karena kubus punya 6 sisi persegi, jaring-jaringnya terdiri dari 6 persegi."],["Pada jaring-jaring balok, sisi yang saling berhadapan memiliki ukuran...",["Sama besar","Berbeda jauh","Selalu segitiga"],0,"Balok punya 3 pasang sisi berhadapan yang sama bentuk dan ukurannya."],["Jika jaring-jaring kubus dilipat, sisi alas akan berhadapan dengan sisi...",["Tutup (atas)","Samping kiri","Samping kanan"],0,"Sisi alas selalu berhadapan sejajar dengan sisi tutup."],["Jaring-jaring balok paling banyak disusun oleh bangun datar...",["Persegi panjang","Lingkaran","Segitiga"],0,"Sisi-sisi balok berbentuk persegi panjang (atau kombinasi persegi)."],["Jika sebuah jaring-jaring hanya memiliki 5 persegi, maka saat dilipat akan menjadi...",["Kubus sempurna","Kubus tanpa tutup","Balok tertutup"],1,"Kubus utuh butuh 6 sisi, jadi 5 persegi membentuk kubus tanpa tutup."]]},{"code":"C","title":"Mengenal Bangun Datar Simetris","icon":"⚡","questions":[["Persegi memiliki berapa sumbu simetri lipat?",["2 sumbu","4 sumbu","1 sumbu"],1,"Persegi punya 4 sumbu simetri (vertikal, horizontal, dan 2 diagonal)."],["Persegi panjang memiliki berapa sumbu simetri lipat?",["2 sumbu","4 sumbu","3 sumbu"],0,"Persegi panjang punya 2 sumbu simetri (vertikal & horizontal)."],["Segitiga sama sisi memiliki berapa sumbu simetri?",["1 sumbu","2 sumbu","3 sumbu"],2,"Ketiga sisinya sama panjang sehingga punya 3 sumbu simetri."],["Bangun datar yang memiliki simetri lipat tak terhingga adalah...",["Persegi","Lingkaran","Trapesium"],1,"Garis lurus mana pun melewati titik pusat lingkaran adalah sumbu simetri."],["Huruf kapital berikut yang memiliki simetri lipat vertikal adalah...",["A","F","R"],0,"Huruf A jika dilipat vertikal di tengah akan tepat saling menutup."]]},{"code":"D","title":"Pencerminan Bangun Datar","icon":"🏆","questions":[["Ukuran bayangan hasil pencerminan dibandingkan benda aslinya adalah...",["Lebih besar","Sama besar","Lebih kecil"],1,"Pencerminan tidak mengubah bentuk maupun ukuran bangun."],["Jika sebuah titik berjarak 4 cm di depan cermin, maka jarak bayangannya ke cermin adalah...",["2 cm","4 cm","8 cm"],1,"Jarak benda ke cermin selalu sama dengan jarak bayangan ke cermin (4 cm)."],["Huruf \"b\" jika dicerminkan terhadap cermin tegak akan tampak seperti huruf...",["d","p","q"],0,"Cermin tegak membalik arah kiri dan kanan, sehingga \"b\" tampak seperti \"d\"."],["Garis cermin pada pencerminan berfungsi seperti...",["Sumbu simetri","Keliling","Volume"],0,"Garis cermin membagi benda dan bayangannya secara simetris."],["Jika kamu mengangkat tangan kanan di depan cermin, bayanganmu tampak mengangkat tangan...",["Kanan","Kiri","Keduanya"],1,"Pencerminan membalik sisi kiri dan kanan secara berlawanan."]]}]}]},"Kelas 5 SD":{"grade":"Kelas 5 SD","world":"Dunia 2 · Zona Petualang","icon":"🚩","chapters":[{"id":"k5_b1","bab":"Bab 1","title":"Bilangan Cacah Sampai 100.000","icon":"🔢","desc":"Nilai tempat, membandingkan & mengurutkan, komposisi & dekomposisi, serta operasi hitung sampai 100.000.","guide":"<h4>Ringkasan Bab 1: Bilangan Cacah Sampai 100.000</h4><ul><li><strong>A. Nilai Tempat:</strong> Puluh ribuan, ribuan, ratusan, puluhan, satuan (contoh: 45.280).</li><li><strong>B. Membandingkan &amp; Mengurutkan:</strong> Bandingkan mulai dari nilai tempat paling kiri (puluh ribuan).</li><li><strong>C. Komposisi &amp; Dekomposisi:</strong> Menguraikan dan menyusun bilangan berdasarkan nilai tempatnya.</li><li><strong>D. Operasi Hitung:</strong> Penjumlahan, pengurangan, perkalian, dan pembagian bilangan cacah hingga 100.000.</li></ul>","subChapters":[{"code":"A","title":"Membaca, Menulis & Nilai Tempat Sampai 100.000","icon":"⭐","questions":[["Lambang bilangan dari \"empat puluh lima ribu dua ratus delapan puluh\" adalah...",["45.280","45.208","40.528"],0,"40.000 + 5.000 + 200 + 80 = 45.280."],["Angka 6 pada bilangan 68.420 menempati nilai tempat...",["Ribuan","Puluh ribuan","Ratusan"],1,"Digit ke-5 dari kanan menempati nilai tempat puluh ribuan."],["Nilai angka 3 pada bilangan 73.500 adalah...",["300","3.000","30.000"],1,"Angka 3 menempati ribuan sehingga nilainya 3.000."],["Bilangan 80.405 dibaca...",["Delapan puluh ribu empat ratus lima","Delapan ribu empat ratus lima","Delapan puluh empat ribu lima"],0,"80.405 dibaca delapan puluh ribu empat ratus lima."],["Pada bilangan 92.174, angka yang menempati ratusan adalah...",["9","2","1"],2,"Urut dari kanan: 4 (satuan), 7 (puluhan), 1 (ratusan)."]]},{"code":"B","title":"Membandingkan & Mengurutkan Sampai 100.000","icon":"📖","questions":[["Tanda yang tepat untuk 54.300 ... 54.030 adalah...",[">","<","="],0,"Ratusannya 3 > 0, maka 54.300 > 54.030."],["Manakah bilangan yang PALING BESAR?",["78.900","87.100","79.999"],1,"Puluh ribuan 8 paling besar, sehingga 87.100 paling besar."],["Urutan dari terkecil ke terbesar: 32.500, 23.500, 35.200 adalah...",["23.500, 32.500, 35.200","32.500, 23.500, 35.200","35.200, 32.500, 23.500"],0,"23 ribu < 32 ribu < 35 ribu."],["Bilangan yang terletak tepat di antara 49.998 dan 50.000 adalah...",["49.990","49.999","50.001"],1,"Setelah 49.998 adalah 49.999 lalu 50.000."],["Tanda yang tepat untuk 61.250 ... 62.150 adalah...",[">","<","="],1,"Ribuannya 1 < 2, sehingga 61.250 < 62.150."]]},{"code":"C","title":"Komposisi & Dekomposisi Sampai 100.000","icon":"⚡","questions":[["Hasil komposisi dari 30.000 + 4.000 + 500 + 20 + 7 adalah...",["34.527","34.572","30.457"],0,"30.000 + 4.000 + 500 + 20 + 7 = 34.527."],["Dekomposisi dari 52.080 yang benar adalah...",["50.000 + 2.000 + 80","50.000 + 200 + 80","5.000 + 2.000 + 80"],0,"52.080 = 5 puluh ribuan + 2 ribuan + 8 puluhan."],["6 puluh ribuan + 3 ratusan + 5 satuan = ...",["60.305","63.005","60.350"],0,"60.000 + 300 + 5 = 60.305."],["2 lembar Rp20.000 + 3 lembar Rp5.000 + 4 koin Rp500 = ...",["Rp57.000","Rp55.000","Rp47.000"],0,"40.000 + 15.000 + 2.000 = Rp57.000."],["Hasil komposisi dari 70.000 + 8.000 + 90 adalah...",["78.900","78.090","70.890"],1,"Ratusannya 0, jadi 78.090."]]},{"code":"D","title":"Operasi Hitung Sampai 100.000","icon":"🏆","questions":[["Hasil dari 25.000 + 17.500 adalah...",["42.500","32.500","43.500"],0,"25.000 + 17.500 = 42.500."],["Hasil dari 50.000 - 18.500 adalah...",["32.500","31.500","38.500"],1,"50.000 - 18.000 = 32.000, dikurangi 500 = 31.500."],["Harga 1 buku Rp12.500. Harga 4 buku adalah...",["Rp48.000","Rp50.000","Rp52.000"],1,"12.500 × 4 = Rp50.000."],["Uang Rp60.000 dibagi rata kepada 5 anak. Tiap anak menerima...",["Rp10.000","Rp12.000","Rp15.000"],1,"60.000 ÷ 5 = Rp12.000."],["Alya membawa Rp50.000 lalu membeli tas Rp36.000. Kembaliannya adalah...",["Rp14.000","Rp16.000","Rp24.000"],0,"50.000 - 36.000 = Rp14.000."]]}]},{"id":"k5_b2","bab":"Bab 2","title":"KPK dan FPB","icon":"🎯","desc":"Kelipatan, kelipatan persekutuan, faktor, faktor persekutuan, dan KPK/FPB dengan faktor prima.","guide":"<h4>Ringkasan Bab 2: KPK dan FPB</h4><ul><li><strong>A. Kelipatan:</strong> Hasil kali bilangan dengan bilangan asli 1, 2, 3...</li><li><strong>B. Kelipatan Persekutuan:</strong> Kelipatan yang sama dari dua bilangan atau lebih.</li><li><strong>C. Faktor:</strong> Pembagi habis suatu bilangan.</li><li><strong>D. Faktor Persekutuan:</strong> Faktor yang sama dari dua bilangan atau lebih.</li><li><strong>E. Faktor Prima:</strong> KPK = kalikan semua faktor prima pangkat terbesar; FPB = kalikan faktor prima yang sama saja dengan pangkat terkecil.</li></ul>","subChapters":[{"code":"A","title":"Kelipatan","icon":"⭐","questions":[["Kelipatan dari 4 yang kurang dari 20 adalah...",["4, 8, 12, 16","4, 8, 12, 16, 20","2, 4, 6, 8"],0,"Kurang dari 20 berarti 20 tidak ikut: 4, 8, 12, 16."],["Bilangan ke-5 pada kelipatan 9 adalah...",["36","45","54"],1,"9 × 5 = 45."],["Manakah yang merupakan kelipatan dari 12?",["30","36","42"],1,"12 × 3 = 36."],["Kelipatan 6 antara 20 dan 35 adalah...",["24 dan 30","18 dan 24","30 dan 36"],0,"6×4=24 dan 6×5=30 berada di antara 20 dan 35."],["Bilangan 56 adalah kelipatan dari...",["8","9","6"],0,"8 × 7 = 56."]]},{"code":"B","title":"Kelipatan Persekutuan","icon":"📖","questions":[["Dua kelipatan persekutuan pertama dari 4 dan 6 adalah...",["12 dan 24","6 dan 12","8 dan 12"],0,"Kelipatan sama dari 4 dan 6: 12, 24, 36..."],["Kelipatan persekutuan terkecil (KPK) dari 4 dan 6 adalah...",["12","24","10"],0,"Kelipatan persekutuan pertama (terkecil) dari 4 dan 6 adalah 12."],["Kelipatan persekutuan pertama dari 3 dan 5 adalah...",["8","15","30"],1,"3 × 5 = 15."],["Bilangan 30 merupakan kelipatan persekutuan dari...",["5 dan 6","4 dan 6","7 dan 5"],0,"30 habis dibagi 5 (6) dan habis dibagi 6 (5)."],["KPK dari 8 dan 12 adalah...",["16","24","48"],1,"Kelipatan 8 = 8,16,24; kelipatan 12 = 12,24. Jadi KPK = 24."]]},{"code":"C","title":"Faktor","icon":"⚡","questions":[["Semua faktor dari 16 adalah...",["1, 2, 4, 8, 16","1, 2, 4, 16","2, 4, 8, 16"],0,"16 = 1×16, 2×8, 4×4. Faktornya: 1, 2, 4, 8, 16."],["Banyaknya faktor dari bilangan 15 adalah...",["3 faktor","4 faktor","5 faktor"],1,"Faktor 15 adalah 1, 3, 5, 15 (ada 4 faktor)."],["Bilangan berikut yang BUKAN faktor dari 24 adalah...",["6","8","9"],2,"24 tidak habis dibagi 9."],["Pasangan faktor dari 20 yang benar adalah...",["4 dan 5","3 dan 7","4 dan 6"],0,"4 × 5 = 20."],["Semua faktor dari bilangan prima 7 adalah...",["1 dan 7","0 dan 7","1, 3, 7"],0,"Bilangan prima hanya memiliki 2 faktor: 1 dan dirinya sendiri."]]},{"code":"D","title":"Faktor Persekutuan","icon":"🔥","questions":[["Faktor persekutuan dari 12 dan 18 adalah...",["1, 2, 3, 6","1, 2, 4, 6","1, 3, 6, 9"],0,"Faktor yang sama dari 12 dan 18 adalah 1, 2, 3, dan 6."],["Faktor persekutuan terbesar (FPB) dari 12 dan 18 adalah...",["3","6","9"],1,"Yang terbesar dari faktor persekutuan 12 dan 18 adalah 6."],["FPB dari 20 dan 30 adalah...",["10","5","15"],0,"10 adalah pembagi terbesar yang membagi habis 20 dan 30."],["Faktor persekutuan dari 9 dan 15 adalah...",["1 dan 3","1 dan 5","3 dan 5"],0,"Faktor 9 (1,3,9) & Faktor 15 (1,3,5,15) -> yang sama 1 dan 3."],["FPB dari 16 dan 24 adalah...",["4","8","12"],1,"8 × 2 = 16 dan 8 × 3 = 24, maka FPB = 8."]]},{"code":"E","title":"KPK & FPB dengan Faktor Prima","icon":"🏆","questions":[["Faktorisasi prima dari 24 adalah...",["2³ × 3","2² × 6","2 × 3²"],0,"24 = 8 × 3 = 2³ × 3."],["Faktorisasi prima dari 30 adalah...",["2 × 3 × 5","3 × 10","2² × 5"],0,"30 = 2 × 3 × 5."],["Jika A = 2² × 3 dan B = 2 × 3², maka FPB(A, B) adalah...",["6","12","36"],0,"Ambil pangkat terkecil yang sama: 2 × 3 = 6."],["Jika A = 2² × 3 dan B = 2 × 3², maka KPK(A, B) adalah...",["12","18","36"],2,"Ambil pangkat terbesar: 2² × 3² = 4 × 9 = 36."],["Lampu A menyala tiap 6 detik & Lampu B tiap 8 detik. Kapan menyala bersama lagi?",["14 detik","24 detik","48 detik"],1,"6 = 2×3, 8 = 2³, maka KPK = 2³ × 3 = 24 detik."]]}]},{"id":"k5_b3","bab":"Bab 3","title":"Bilangan Pecahan","icon":"🍕","desc":"Membandingkan & mengurutkan pecahan, penjumlahan bilangan pecahan, dan pengurangan pecahan.","guide":"<h4>Ringkasan Bab 3: Bilangan Pecahan</h4><ul><li><strong>A. Membandingkan &amp; Mengurutkan:</strong> Samakan penyebut dengan KPK atau gunakan perkalian silang.</li><li><strong>B. Penjumlahan Pecahan:</strong> Samakan penyebut dahulu, lalu jumlahkan pembilang.</li><li><strong>C. Pengurangan Pecahan:</strong> Samakan penyebut dahulu, lalu kurangkan pembilang.</li></ul>","subChapters":[{"code":"A","title":"Membandingkan dan Mengurutkan Pecahan","icon":"⭐","questions":[["Tanda yang tepat untuk 2/3 ... 3/4 adalah...",[">","<","="],1,"Samakan penyebut (12): 8/12 < 9/12, maka 2/3 < 3/4."],["Tanda yang tepat untuk 3/5 ... 1/2 adalah...",[">","<","="],0,"Samakan penyebut (10): 6/10 > 5/10, maka 3/5 > 1/2."],["Urutan pecahan dari terkecil: 1/2, 1/4, 3/4 adalah...",["1/4, 1/2, 3/4","1/2, 1/4, 3/4","3/4, 1/2, 1/4"],0,"Dalam perempat: 1/4, 2/4, 3/4."],["Pecahan yang senilai dengan 2/3 adalah...",["4/6","4/9","3/6"],0,"2/3 × 2/2 = 4/6."],["Manakah yang nilainya PALING BESAR?",["2/5","3/4","1/2"],1,"3/4 = 0,75 paling besar dibandingkan 0,4 dan 0,5."]]},{"code":"B","title":"Penjumlahan Bilangan Pecahan","icon":"⚡","questions":[["Hasil dari 1/2 + 1/3 adalah...",["2/5","5/6","3/6"],1,"Samakan penyebut (6): 3/6 + 2/6 = 5/6."],["Hasil dari 1/4 + 2/5 adalah...",["13/20","3/9","11/20"],0,"5/20 + 8/20 = 13/20."],["Hasil dari 2/3 + 1/6 adalah...",["3/9","5/6","4/6"],1,"4/6 + 1/6 = 5/6."],["Hasil dari 1 1/2 + 2 1/4 adalah...",["3 3/4","3 2/6","4 1/4"],0,"(1+2) + (2/4 + 1/4) = 3 3/4."],["Ibu membeli 1/2 kg gula dan 3/4 kg tepung. Total beratnya adalah...",["1 1/4 kg","1 1/2 kg","4/6 kg"],0,"2/4 + 3/4 = 5/4 = 1 1/4 kg."]]},{"code":"C","title":"Pengurangan Bilangan Pecahan","icon":"🏆","questions":[["Hasil dari 3/4 - 1/2 adalah...",["1/4","2/2","1/2"],0,"3/4 - 2/4 = 1/4."],["Hasil dari 5/6 - 1/3 adalah...",["4/3","3/6","2/6"],1,"5/6 - 2/6 = 3/6 (atau 1/2)."],["Hasil dari 4/5 - 1/2 adalah...",["3/3","3/10","5/10"],1,"8/10 - 5/10 = 3/10."],["Hasil dari 2 3/4 - 1 1/4 adalah...",["1 2/4","1 1/4","2 1/4"],0,"(2-1) + (3/4 - 1/4) = 1 2/4 (atau 1 1/2)."],["Pita 7/8 m dipakai 1/4 m. Sisa pita adalah...",["5/8 m","6/4 m","3/8 m"],0,"7/8 - 2/8 = 5/8 meter."]]}]},{"id":"k5_b4","bab":"Bab 4","title":"Keliling Bangun Datar","icon":"📐","desc":"Konsep keliling, keliling segitiga, segi empat, segi banyak, dan bangun gabungan.","guide":"<h4>Ringkasan Bab 4: Keliling Bangun Datar</h4><ul><li><strong>A. Konsep Keliling:</strong> Jumlah seluruh panjang sisi terluar suatu bangun datar.</li><li><strong>B. Segitiga:</strong> K = s1 + s2 + s3.</li><li><strong>C. Segi Empat:</strong> Persegi K = 4 × s; Persegi Panjang K = 2 × (p + l).</li><li><strong>D. Segi Banyak Beraturan:</strong> K = jumlah sisi × panjang sisi.</li><li><strong>E. Bangun Gabungan:</strong> Jumlahkan hanya sisi-sisi terluarnya saja!</li></ul>","subChapters":[{"code":"A","title":"Apakah Keliling Bangun Datar Itu?","icon":"⭐","questions":[["Keliling bangun datar adalah...",["Jumlah panjang seluruh sisi terluarnya","Luas bagian dalamnya","Tinggi bangunnya"],0,"Keliling diperoleh dengan menjumlahkan panjang seluruh sisi tepi bangun."],["Budi berlari mengelilingi lapangan 1 putaran penuh. Jarak yang ditempuh Budi sama dengan...",["Luas lapangan","Keliling lapangan","Volume lapangan"],1,"Berjalan mengelilingi tepi lapangan = menghitung keliling."],["Satuan yang biasa digunakan untuk keliling bangun datar adalah...",["cm atau m","cm² atau m²","cm³ atau liter"],0,"Keliling adalah besaran panjang (cm, m, km)."],["Jika sebuah bangun memiliki 4 sisi masing-masing 5 cm, 4 cm, 5 cm, 4 cm, kelilingnya adalah...",["18 cm","20 cm","9 cm"],0,"5 + 4 + 5 + 4 = 18 cm."],["Untuk memasang pagar di sekeliling kebun, kita perlu menghitung...",["Keliling kebun","Luas kebun","Berat tanah"],0,"Pagar mengelilingi tepi kebun, sehingga membutuhkan keliling."]]},{"code":"B","title":"Keliling Segitiga","icon":"📖","questions":[["Segitiga dengan panjang sisi 7 cm, 8 cm, dan 9 cm memiliki keliling...",["24 cm","21 cm","27 cm"],0,"7 + 8 + 9 = 24 cm."],["Keliling segitiga sama sisi dengan sisi 12 cm adalah...",["24 cm","36 cm","48 cm"],1,"3 × 12 = 36 cm."],["Segitiga sama kaki memiliki alas 10 cm dan sisi kaki 8 cm. Kelilingnya adalah...",["26 cm","18 cm","28 cm"],0,"10 + 8 + 8 = 26 cm."],["Jika keliling segitiga sama sisi 45 cm, panjang tiap sisinya adalah...",["12 cm","15 cm","18 cm"],1,"45 ÷ 3 = 15 cm."],["Segitiga siku-siku dengan sisi 6 cm, 8 cm, dan 10 cm memiliki keliling...",["24 cm","48 cm","20 cm"],0,"6 + 8 + 10 = 24 cm."]]},{"code":"C","title":"Keliling Segi Empat","icon":"⚡","questions":[["Keliling persegi dengan panjang sisi 11 cm adalah...",["44 cm","22 cm","121 cm"],0,"K = 4 × 11 = 44 cm."],["Persegi panjang berukuran panjang 14 cm dan lebar 6 cm. Kelilingnya adalah...",["20 cm","40 cm","84 cm"],1,"K = 2 × (14 + 6) = 2 × 20 = 40 cm."],["Keliling belah ketupat dengan panjang sisi 9 cm adalah...",["18 cm","36 cm","81 cm"],1,"Keempat sisi belah ketupat sama panjang: 4 × 9 = 36 cm."],["Jika keliling sebuah persegi 60 cm, maka panjang sisinya adalah...",["15 cm","20 cm","12 cm"],0,"sisi = 60 ÷ 4 = 15 cm."],["Jajargenjang memiliki sisi 12 cm dan 8 cm. Kelilingnya adalah...",["20 cm","40 cm","96 cm"],1,"K = 2 × (12 + 8) = 40 cm."]]},{"code":"D","title":"Keliling Segi Banyak","icon":"🔥","questions":[["Segi lima beraturan memiliki panjang sisi 8 cm. Kelilingnya adalah...",["32 cm","40 cm","48 cm"],1,"5 × 8 = 40 cm."],["Segi enam beraturan memiliki panjang sisi 7 cm. Kelilingnya adalah...",["42 cm","35 cm","49 cm"],0,"6 × 7 = 42 cm."],["Segi delapan beraturan memiliki sisi 5 cm. Kelilingnya adalah...",["30 cm","40 cm","45 cm"],1,"8 × 5 = 40 cm."],["Keliling segi lima beraturan adalah 60 cm. Panjang tiap sisinya adalah...",["10 cm","12 cm","15 cm"],1,"60 ÷ 5 = 12 cm."],["Segi enam beraturan kelilingnya 54 cm. Panjang tiap sisinya adalah...",["8 cm","9 cm","6 cm"],1,"54 ÷ 6 = 9 cm."]]},{"code":"E","title":"Keliling Bangun Gabungan","icon":"🏆","questions":[["Saat menghitung keliling bangun gabungan, sisi yang berimpit di bagian dalam...",["Tidak dihitung","Dihitung dua kali","Dikalikan 2"],0,"Keliling hanya menjumlahkan sisi bagian terluar!"],["Dua persegi bersisi 5 cm ditempel bersebelahan membentuk persegi panjang 10 cm × 5 cm. Kelilingnya adalah...",["40 cm","30 cm","50 cm"],1,"K = 2 × (10 + 5) = 30 cm."],["Persegi bersisi 6 cm ditempeli segitiga sama sisi bersisi 6 cm di sisi atasnya. Keliling luar gabungannya adalah...",["30 cm","36 cm","24 cm"],0,"Ada 5 sisi luar masing-masing 6 cm: 5 × 6 = 30 cm."],["Tiga persegi bersisi 4 cm disusun sejajar membentuk persegi panjang 12 cm × 4 cm. Kelilingnya adalah...",["32 cm","48 cm","28 cm"],0,"K = 2 × (12 + 4) = 32 cm."],["Bangun huruf L memiliki sisi-sisi terluar 10 cm, 8 cm, 4 cm, 4 cm, 6 cm, 4 cm. Kelilingnya adalah...",["36 cm","32 cm","40 cm"],0,"10 + 8 + 4 + 4 + 6 + 4 = 36 cm."]]}]},{"id":"k5_b5","bab":"Bab 5","title":"Luas Daerah Bangun Datar","icon":"🟦","desc":"Konsep luas, luas daerah bangun datar, luas gabungan, dan hubungan keliling dengan luas.","guide":"<h4>Ringkasan Bab 5: Luas Daerah Bangun Datar</h4><ul><li><strong>A. Konsep Luas:</strong> Banyaknya persegi satuan yang menutupi permukaan bangun (satuan cm², m²).</li><li><strong>B. Rumus Luas:</strong> Persegi = s×s; Persegi Panjang = p×l; Segitiga = ½×a×t; Jajargenjang = a×t; Trapesium = ½×(a+b)×t.</li><li><strong>C. Luas Gabungan:</strong> Bagi menjadi beberapa bangun sederhana lalu jumlahkan luasnya.</li><li><strong>D. Hubungan Keliling &amp; Luas:</strong> Bangun dengan keliling sama bisa memiliki luas berbeda!</li></ul>","subChapters":[{"code":"A","title":"Konsep Luas Daerah Bangun Datar","icon":"⭐","questions":[["Satuan yang digunakan untuk menyatakan luas daerah adalah...",["cm² atau m²","cm atau m","kg atau gram"],0,"Luas dinyatakan dalam satuan persegi (cm², m²)."],["Sebuah bidang ditutupi tepat oleh 12 persegi satuan. Luas bidang tersebut adalah...",["12 persegi satuan","6 persegi satuan","24 persegi satuan"],0,"Luas sama dengan banyaknya persegi satuan yang menutupi bidang."],["Untuk memasang keramik di lantai kamar, kita harus menghitung...",["Keliling lantai","Luas lantai","Tinggi dinding"],1,"Keramik menutupi seluruh permukaan lantai, jadi yang dihitung adalah luas."],["Persegi panjang terdiri dari 4 baris dan 6 kolom persegi satuan. Luasnya adalah...",["10 persegi satuan","24 persegi satuan","20 persegi satuan"],1,"4 × 6 = 24 persegi satuan."],["1 meter persegi (1 m²) sama dengan berapa cm²?",["100 cm²","1.000 cm²","10.000 cm²"],2,"1 m = 100 cm, maka 1 m² = 100 × 100 = 10.000 cm²."]]},{"code":"B","title":"Luas Daerah Bangun Datar","icon":"📖","questions":[["Luas persegi dengan panjang sisi 9 cm adalah...",["36 cm²","81 cm²","18 cm²"],1,"L = 9 × 9 = 81 cm²."],["Luas persegi panjang dengan panjang 12 cm dan lebar 5 cm adalah...",["60 cm²","34 cm²","30 cm²"],0,"L = 12 × 5 = 60 cm²."],["Luas segitiga dengan alas 14 cm dan tinggi 6 cm adalah...",["84 cm²","42 cm²","20 cm²"],1,"L = ½ × 14 × 6 = 42 cm²."],["Luas jajargenjang dengan alas 10 cm dan tinggi 7 cm adalah...",["35 cm²","70 cm²","34 cm²"],1,"L = 10 × 7 = 70 cm²."],["Luas trapesium dengan sisi sejajar 8 cm & 12 cm dan tinggi 5 cm adalah...",["50 cm²","100 cm²","40 cm²"],0,"L = ½ × (8 + 12) × 5 = 10 × 5 = 50 cm²."]]},{"code":"C","title":"Luas Daerah Bangun Gabungan","icon":"⚡","questions":[["Cara termudah menghitung luas bangun gabungan adalah...",["Memecahnya menjadi bangun sederhana lalu menjumlahkan luasnya","Mengalikan semua sisinya","Mengukur kelilingnya saja"],0,"Pecah menjadi persegi/segitiga lalu jumlahkan luas masing-masing."],["Gabungan persegi bersisi 6 cm dan persegi panjang 8 cm × 4 cm memiliki luas total...",["68 cm²","56 cm²","48 cm²"],0,"36 + 32 = 68 cm²."],["Persegi bersisi 10 cm digabung dengan segitiga alas 10 cm & tinggi 4 cm. Luas totalnya adalah...",["120 cm²","140 cm²","110 cm²"],0,"100 + (½ × 10 × 4) = 100 + 20 = 120 cm²."],["Kertas 10 cm × 8 cm dipotong bagian tengahnya seluas 15 cm². Sisa luas kertas adalah...",["65 cm²","95 cm²","75 cm²"],0,"80 - 15 = 65 cm²."],["Dua persegi identik bersisi 5 cm digabung. Total luasnya adalah...",["25 cm²","50 cm²","40 cm²"],1,"2 × (5 × 5) = 50 cm²."]]},{"code":"D","title":"Hubungan Keliling dan Luas Daerah","icon":"🏆","questions":[["Persegi bersisi 4 cm (K=16 cm) dan persegi panjang 6 cm × 2 cm (K=16 cm). Manakah yang luasnya lebih besar?",["Persegi (16 cm²)","Persegi panjang (12 cm²)","Sama luasnya"],0,"Persegi 4×4=16 cm² lebih luas daripada 6×2=12 cm² meski kelilingnya sama!"],["Jika luas persegi adalah 49 cm², berapakah kelilingnya?",["28 cm","14 cm","24 cm"],0,"sisi = √49 = 7 cm, maka keliling = 4 × 7 = 28 cm."],["Jika keliling persegi adalah 24 cm, berapakah luasnya?",["36 cm²","24 cm²","48 cm²"],0,"sisi = 24 ÷ 4 = 6 cm, maka luas = 6 × 6 = 36 cm²."],["Apakah dua bangun dengan keliling sama PASTI memiliki luas yang sama?",["Ya, selalu sama","Tidak selalu sama","Selalu lebih kecil"],1,"Bangun dengan keliling sama dapat memiliki luas yang berbeda."],["Persegi panjang luasnya 30 cm² dan panjangnya 6 cm. Kelilingnya adalah...",["22 cm","11 cm","24 cm"],0,"lebar = 30 ÷ 6 = 5 cm, maka keliling = 2 × (6 + 5) = 22 cm."]]}]},{"id":"k5_b6","bab":"Bab 6","title":"Sudut","icon":"📐","desc":"Sudut siku-siku, pengertian sudut, mengukur & membandingkan sudut, dan melukis sudut.","guide":"<h4>Ringkasan Bab 6: Sudut</h4><ul><li><strong>A. Sudut Siku-Siku:</strong> Tepat 90°, seperti pojok buku atau meja.</li><li><strong>B. Pengertian Sudut:</strong> Daerah yang dibentuk oleh dua sinar garis yang bertemu pada satu titik sudut.</li><li><strong>C. Mengukur &amp; Membandingkan:</strong> Menggunakan busur derajat (Lancip &lt;90°, Siku-siku 90°, Tumpul &gt;90°, Lurus 180°).</li><li><strong>D. Melukis Sudut:</strong> Letakkan titik pusat busur di titik sudut, sejajarkan garis 0°, tandai derajat yang diinginkan, lalu tarik garis!</li></ul>","subChapters":[{"code":"A","title":"Sudut Siku-Siku","icon":"⭐","questions":[["Besar sudut siku-siku adalah tepat...",["90°","45°","180°"],0,"Sudut siku-siku berukuran tepat 90°."],["Benda berikut yang pojoknya membentuk sudut siku-siku adalah...",["Papan tulis persegi panjang","Bola basket","Topi kerucut"],0,"Keempat sudut persegi panjang adalah sudut siku-siku 90°."],["Berapa jumlah sudut siku-siku pada sebuah persegi?",["2 sudut","4 sudut","3 sudut"],1,"Keempat sudut persegi adalah siku-siku."],["Jarum jam menunjukkan pukul 09.00. Sudut terkecil yang terbentuk adalah...",["Sudut lancip","Sudut siku-siku","Sudut tumpul"],1,"Pukul 09.00 membentuk sudut tegak lurus 90° (siku-siku)."],["Dua garis yang saling berpotongan tegak lurus membentuk sudut...",["60°","90°","120°"],1,"Tegak lurus selalu membentuk sudut 90°."]]},{"code":"B","title":"Pengertian Sudut","icon":"📖","questions":[["Sudut dibentuk oleh dua sinar garis yang bertemu di satu...",["Titik sudut","Garis sejajar","Diagonal"],0,"Titik pertemuan dua kaki sudut disebut titik sudut."],["Dua sinar garis yang membentuk sebuah sudut disebut...",["Kaki sudut","Keliling sudut","Sisi sejajar"],0,"Dua sinar garis pembentuk sudut disebut kaki sudut."],["Pada sudut ∠ABC, huruf yang menunjukkan titik sudutnya adalah...",["A","B","C"],1,"Huruf yang berada di tengah (B) selalu merupakan titik sudut."],["Satuan baku untuk menyatakan besar sudut adalah...",["Sentimeter","Derajat (°)","Kilogram"],1,"Besar sudut diukur dalam derajat (°)."],["Sudut yang besarnya tepat 180° disebut sudut...",["Siku-siku","Lurus","Lancip"],1,"Sudut 180° membentuk garis lurus."]]},{"code":"C","title":"Mengukur dan Membandingkan Sudut","icon":"⚡","questions":[["Sudut yang besarnya 75° termasuk sudut...",["Lancip","Siku-siku","Tumpul"],0,"Karena 75° < 90°, maka termasuk sudut lancip."],["Sudut yang besarnya 135° termasuk sudut...",["Lancip","Tumpul","Lurus"],1,"Karena antara 90° dan 180°, termasuk sudut tumpul."],["Urutan jenis sudut dari yang paling kecil adalah...",["Lancip, Siku-siku, Tumpul","Siku-siku, Lancip, Tumpul","Tumpul, Siku-siku, Lancip"],0,"Lancip (<90°) < Siku-siku (90°) < Tumpul (>90°)."],["Besar sudut yang dibentuk jarum jam pukul 02.00 adalah...",["30°","60°","90°"],1,"Setiap 1 jam = 30°, maka pukul 02.00 = 2 × 30° = 60°."],["Jumlah ketiga sudut dalam sebuah segitiga selalu...",["90°","180°","360°"],1,"Total ketiga sudut dalam segitiga selalu tepat 180°."]]},{"code":"D","title":"Melukis Sudut","icon":"🏆","questions":[["Alat utama untuk melukis sudut 60° dengan tepat adalah...",["Busur derajat dan penggaris","Termometer","Timbangan"],0,"Gunakan busur derajat untuk menandai 60° dan penggaris untuk menarik kaki sudut."],["Langkah pertama saat melukis sudut menggunakan busur derajat adalah...",["Membuat satu garis kaki sudut dan titik sudut","Langsung mewarnai kertas","Mengukur berat busur"],0,"Buat garis kaki sudut awal sebagai acuan skala 0°."],["Saat meletakkan busur derajat, titik pusat busur harus tepat berada di...",["Titik sudut","Ujung kanan garis","Luar garis"],0,"Pusat busur harus berimpit dengan titik sudut agar akurat."],["Jika kamu melukis sudut 90° lalu membaginya tepat dua sama besar, hasilnya sudut...",["30°","45°","60°"],1,"90° ÷ 2 = 45°."],["Untuk melukis sudut tumpul, angka derajat yang harus kamu tandai pada busur adalah...",["Antara 91° sampai 179°","Antara 1° sampai 89°","Tepat 90°"],0,"Sudut tumpul memiliki ukuran lebih dari 90° dan kurang dari 180°."]]}]},{"id":"k5_b7","bab":"Bab 7","title":"Membandingkan Ciri-Ciri Bangun Datar","icon":"🔷","desc":"Membandingkan ciri-ciri berbagai jenis segitiga serta ciri-ciri berbagai bangun segi empat.","guide":"<h4>Ringkasan Bab 7: Ciri-Ciri Bangun Datar</h4><ul><li><strong>A. Segitiga:</strong> Berdasarkan sisi (Sama Sisi, Sama Kaki, Sembarang) dan berdasarkan sudut (Lancip, Siku-siku, Tumpul).</li><li><strong>B. Segi Empat:</strong> Persegi, Persegi Panjang, Jajargenjang, Belah Ketupat, Layang-Layang, dan Trapesium.</li></ul>","subChapters":[{"code":"A","title":"Membandingkan Ciri-Ciri Segitiga","icon":"⭐","questions":[["Segitiga yang ketiga sisinya sama panjang dan ketiga sudutnya 60° adalah...",["Segitiga sama sisi","Segitiga sama kaki","Segitiga sembarang"],0,"Segitiga sama sisi memiliki 3 sisi sama panjang dan 3 sudut 60°."],["Segitiga yang memiliki tepat dua sisi sama panjang disebut...",["Segitiga sama sisi","Segitiga sama kaki","Segitiga tumpul"],1,"Segitiga sama kaki punya 2 sisi kaki sama panjang dan 2 sudut alas sama besar."],["Segitiga yang salah satu sudutnya tepat 90° disebut...",["Segitiga lancip","Segitiga siku-siku","Segitiga sama sisi"],1,"Adanya satu sudut 90° menjadikannya segitiga siku-siku."],["Segitiga yang ketiga sisinya berbeda panjang disebut...",["Segitiga sembarang","Segitiga sama kaki","Segitiga sama sisi"],0,"Ketiga sisi tidak sama panjang = segitiga sembarang."],["Banyaknya sumbu simetri pada segitiga sama kaki adalah...",["1 sumbu","2 sumbu","3 sumbu"],0,"Segitiga sama kaki hanya memiliki 1 sumbu simetri lipat."]]},{"code":"B","title":"Membandingkan Ciri-Ciri Segi Empat","icon":"🏆","questions":[["Segi empat yang keempat sisinya sama panjang dan keempat sudutnya 90° adalah...",["Persegi","Jajargenjang","Trapesium"],0,"Hanya persegi yang keempat sisinya sama panjang DAN semua sudutnya siku-siku."],["Bangun segi empat yang hanya memiliki SEPASANG sisi sejajar adalah...",["Trapesium","Persegi panjang","Belah ketupat"],0,"Trapesium dicirikan oleh tepat 1 pasang sisi yang sejajar."],["Segi empat yang keempat sisinya sama panjang tetapi sudutnya TIDAK harus 90° adalah...",["Belah ketupat","Persegi panjang","Trapesium"],0,"Belah ketupat memiliki 4 sisi sama panjang dan diagonal berpotongan tegak lurus."],["Segi empat yang memiliki dua pasang sisi berdekatan sama panjang adalah...",["Layang-layang","Jajargenjang","Persegi panjang"],0,"Layang-layang punya 2 pasang sisi berdekatan sama panjang."],["Jumlah keempat sudut dalam setiap bangun segi empat selalu...",["180°","360°","270°"],1,"Total sudut dalam semua bangun segi empat adalah 360°."]]}]},{"id":"k5_b8","bab":"Bab 8","title":"Data","icon":"📊","desc":"Mengumpulkan data, membaca & membuat piktogram, serta membaca & membuat diagram batang.","guide":"<h4>Ringkasan Bab 8: Data</h4><ul><li><strong>A. Mengumpulkan Data:</strong> Melalui wawancara, kuesioner, pencatatan langsung, atau turus (tally).</li><li><strong>B. Piktogram:</strong> Diagram gambar di mana 1 simbol gambar mewakili jumlah tertentu (misal 1 gambar = 5 siswa).</li><li><strong>C. Diagram Batang:</strong> Menyajikan frekuensi data menggunakan batang vertikal atau horizontal sesuai skala sumbu.</li></ul>","subChapters":[{"code":"A","title":"Mengumpulkan Data","icon":"⭐","questions":[["Tanda garis tegak berkelompok lima (|||| dengan garis miring) saat menghitung data disebut...",["Turus","Skala","Piktogram"],0,"Turus memudahkan pencacahan data dalam kelompok 5."],["Cara mengumpulkan data dengan menanyakan langsung ke teman sekelas disebut...",["Wawancara","Mengukur berat","Menggambar"],0,"Tanya jawab langsung adalah metode wawancara."],["Dari data nilai 8, 9, 8, 7, 8, 10, frekuensi (banyaknya) nilai 8 adalah...",["2 kali","3 kali","4 kali"],1,"Nilai 8 muncul sebanyak 3 kali."],["Data: Apel 6, Jeruk 9, Mangga 5. Buah yang paling banyak disukai adalah...",["Apel","Jeruk","Mangga"],1,"Jeruk memiliki jumlah terbanyak (9)."],["Total seluruh siswa dari data hobi: Membaca 8, Melukis 7, Olahraga 10 adalah...",["25 siswa","20 siswa","24 siswa"],0,"8 + 7 + 10 = 25 siswa."]]},{"code":"B","title":"Piktogram","icon":"⚡","questions":[["Diagram yang menyajikan data menggunakan simbol gambar disebut...",["Piktogram","Diagram garis","Histogram"],0,"Piktogram (diagram gambar) memakai ikon gambar untuk mewakili jumlah data."],["Jika 1 gambar buku mewakili 5 buku, maka 4 gambar buku artinya...",["9 buku","20 buku","25 buku"],1,"4 × 5 = 20 buku."],["Jika 1 gambar bintang mewakili 10 siswa, untuk menyatakan 30 siswa dibutuhkan...",["3 gambar bintang","4 gambar bintang","30 gambar bintang"],0,"30 ÷ 10 = 3 gambar bintang."],["Jika 1 gambar apel mewakili 4 buah, maka setengah gambar apel mewakili...",["1 buah","2 buah","3 buah"],1,"½ × 4 = 2 buah apel."],["Kelas 5A punya 5 ikon anak (1 ikon = 6 siswa). Jumlah siswa Kelas 5A adalah...",["30 siswa","11 siswa","25 siswa"],0,"5 × 6 = 30 siswa."]]},{"code":"C","title":"Diagram Batang","icon":"🏆","questions":[["Pada diagram batang vertikal, tinggi batang menunjukkan...",["Banyaknya data (frekuensi)","Warna kesukaan","Nama hari"],0,"Semakin tinggi batang, semakin banyak jumlah datanya."],["Batang Senin = 12, Selasa = 18, Rabu = 15. Hari dengan pengunjung terbanyak adalah...",["Senin","Selasa","Rabu"],1,"Selasa paling tinggi (18)."],["Selisih antara batang tertinggi (20) dan terendah (8) adalah...",["12","28","10"],0,"Selisih = 20 - 8 = 12."],["Jika skala sumbu tegak lompat 5 (0, 5, 10, 15, 20), titik tengah antara 10 dan 15 menunjukkan...",["12 atau 12,5","18","5"],0,"Tepat di tengah antara 10 dan 15 adalah 12,5."],["Data ekstrakurikuler: Pramuka 15, Futsal 10, Tari 5. Total seluruh peserta adalah...",["30 siswa","25 siswa","35 siswa"],0,"15 + 10 + 5 = 30 siswa."]]}]},{"id":"k5_b9","bab":"Bab 9","title":"Bilangan Cacah Sampai 1.000.000","icon":"🚀","desc":"Membaca, menulis & nilai tempat, mengurutkan & membandingkan, serta komposisi & dekomposisi sampai 1.000.000.","guide":"<h4>Ringkasan Bab 9: Bilangan Cacah Sampai 1.000.000</h4><ul><li><strong>A. Nilai Tempat:</strong> Jutaan, ratus ribuan, puluh ribuan, ribuan, ratusan, puluhan, satuan.</li><li><strong>B. Membandingkan &amp; Mengurutkan:</strong> Cek mulai dari ratus ribuan, lalu puluh ribuan, dst.</li><li><strong>C. Komposisi &amp; Dekomposisi:</strong> Menyusun &amp; menguraikan bilangan 6 digit hingga 1.000.000.</li></ul>","subChapters":[{"code":"A","title":"Membaca, Menulis & Nilai Tempat Sampai 1.000.000","icon":"⭐","questions":[["Lambang bilangan dari \"tiga ratus lima puluh ribu\" adalah...",["350.000","35.000","3.500.000"],0,"Tiga ratus lima puluh ribu memiliki 6 angka: 350.000."],["Angka 4 pada bilangan 475.200 menempati nilai tempat...",["Puluh ribuan","Ratus ribuan","Jutaan"],1,"Digit ke-6 dari kanan adalah ratus ribuan (400.000)."],["Bilangan 1.000.000 memiliki berapa banyak angka nol?",["5 nol","6 nol","7 nol"],1,"Satu juta ditulis 1 diikuti 6 angka nol: 1.000.000."],["Nilai angka 8 pada bilangan 682.500 adalah...",["8.000","80.000","800.000"],1,"Angka 8 di puluh ribuan nilainya 80.000."],["Bilangan 504.300 dibaca...",["Lima ratus empat ribu tiga ratus","Lima puluh empat ribu tiga ratus","Lima ratus empat puluh ribu tiga ratus"],0,"504.300 = lima ratus empat ribu tiga ratus."]]},{"code":"B","title":"Mengurutkan & Membandingkan Sampai 1.000.000","icon":"⚡","questions":[["Tanda perbandingan yang tepat untuk 625.000 ... 652.000 adalah...",[">","<","="],1,"Puluh ribuan 2 < 5, sehingga 625.000 < 652.000."],["Manakah bilangan yang PALING BESAR?",["899.000","901.000","890.999"],1,"Ratus ribuan 9 paling besar -> 901.000."],["Urutan dari terbesar ke terkecil: 250.000, 520.000, 205.000 adalah...",["520.000, 250.000, 205.000","205.000, 250.000, 520.000","520.000, 205.000, 250.000"],0,"520 ribu > 250 ribu > 205 ribu."],["Bilangan tepat sebelum 1.000.000 adalah...",["999.999","999.000","900.000"],0,"1.000.000 - 1 = 999.999."],["Tanda yang tepat untuk 410.500 ... 410.050 adalah...",[">","<","="],0,"Ratusannya 5 > 0, maka 410.500 > 410.050."]]},{"code":"C","title":"Komposisi & Dekomposisi Sampai 1.000.000","icon":"🏆","questions":[["Hasil komposisi dari 400.000 + 50.000 + 6.000 + 200 adalah...",["456.200","450.620","465.200"],0,"400.000 + 50.000 + 6.000 + 200 = 456.200."],["Dekomposisi dari 708.500 adalah...",["700.000 + 8.000 + 500","700.000 + 80.000 + 500","70.000 + 8.000 + 500"],0,"7 ratus ribuan + 8 ribuan + 5 ratusan = 708.500."],["5 lembar Rp100.000 + 4 lembar Rp50.000 sama dengan...",["Rp700.000","Rp650.000","Rp540.000"],0,"500.000 + 200.000 = Rp700.000."],["Jika 850.000 diuraikan menjadi 800.000 + n, maka nilai n adalah...",["5.000","50.000","500"],1,"850.000 - 800.000 = 50.000."],["9 ratus ribuan + 9 puluh ribuan + 10 ribuan sama dengan...",["1.000.000","990.000","910.000"],0,"900.000 + 90.000 + 10.000 = 1.000.000!"]]}]}]},"Kelas 6 SD":{"grade":"Kelas 6 SD","world":"Dunia 3 · Zona Master","icon":"👑","chapters":[{"id":"k6_b1","bab":"Bab 1","title":"Bilangan Bulat","icon":"🧮","desc":"Sifat-sifat operasi hitung, perpangkatan & akar pangkat tiga, menentukan FPB & KPK, dan Latihan Bab 1.","guide":"<h4>Ringkasan Bab 1: Bilangan Bulat</h4><ul><li><strong>A. Sifat Operasi Hitung:</strong> Komutatif, Asosiatif, Distributif, serta aturan tanda perkalian/pembagian bilangan bulat (+ × - = -, - × - = +).</li><li><strong>B. Pangkat &amp; Akar Pangkat Tiga:</strong> a³ = a × a × a; ∛(a³) = a (contoh: 4³ = 64, ∛125 = 5).</li><li><strong>C. FPB &amp; KPK:</strong> Menggunakan faktorisasi prima untuk 2 atau 3 bilangan.</li></ul>","subChapters":[{"code":"A","title":"Sifat-Sifat Operasi Hitung","icon":"⭐","questions":[["Hasil dari (-6) × 4 adalah...",["-24","24","-10"],0,"Negatif dikali positif menghasilkan negatif: -24."],["Hasil dari (-5) × (-7) adalah...",["-35","35","-12"],1,"Negatif dikali negatif menghasilkan positif: 35."],["Bentuk distributif dari 8 × (20 - 3) adalah...",["(8 × 20) - (8 × 3)","8 × 20 - 3","(8 - 20) × 3"],0,"Distributif terhadap pengurangan: (8 × 20) - (8 × 3) = 136."],["Hasil dari (-36) ÷ 9 adalah...",["4","-4","-27"],1,"Negatif dibagi positif hasilnya negatif: -4."],["Hasil dari 12 + (-8) × 2 adalah...",["8","-4","4"],1,"Kerjakan perkalian dulu: (-8) × 2 = -16, lalu 12 + (-16) = -4."]]},{"code":"B","title":"Perpangkatan & Akar Pangkat Tiga","icon":"📖","questions":[["Hasil dari 4³ (empat pangkat tiga) adalah...",["12","16","64"],2,"4³ = 4 × 4 × 4 = 64."],["Hasil dari ∛125 (akar pangkat tiga dari 125) adalah...",["5","15","25"],0,"Karena 5 × 5 × 5 = 125, maka ∛125 = 5."],["Hasil dari 6³ adalah...",["36","216","180"],1,"6 × 6 × 6 = 216."],["Hasil dari ∛1.000 adalah...",["10","100","20"],0,"10 × 10 × 10 = 1.000, maka ∛1.000 = 10."],["Hasil dari 3³ + 2³ adalah...",["15","35","125"],1,"27 + 8 = 35."]]},{"code":"C","title":"Menentukan FPB dan KPK","icon":"⚡","questions":[["FPB dari 24, 36, dan 48 adalah...",["6","12","24"],1,"12 adalah faktor terbesar yang membagi habis 24, 36, dan 48."],["KPK dari 12, 15, dan 20 adalah...",["30","60","120"],1,"60 habis dibagi 12 (5), 15 (4), dan 20 (3)."],["Faktorisasi prima dari 36 adalah...",["2² × 3²","2³ × 3","4 × 9"],0,"36 = 4 × 9 = 2² × 3²."],["Tiga lampu berkedip tiap 4, 6, dan 8 detik. Kapan ketiganya berkedip bersamaan?",["12 detik","24 detik","48 detik"],1,"KPK dari 4, 6, dan 8 adalah 24 detik."],["Ada 40 apel dan 60 jeruk dibagi dalam parsel sama rata. Maksimal berapa parsel?",["10 parsel","20 parsel","15 parsel"],1,"FPB dari 40 dan 60 adalah 20 parsel."]]},{"code":"★","title":"Latihan Bab 1 (Evaluasi)","icon":"🏆","questions":[["Hasil dari 5³ - ∛64 adalah...",["121","117","129"],0,"125 - 4 = 121."],["Hasil dari (-48) ÷ (-6) + 12 adalah...",["4","20","-20"],1,"(-48) ÷ (-6) = 8, lalu 8 + 12 = 20."],["Sebuah kubus volumenya 343 cm³. Panjang rusuk kubus tersebut adalah...",["6 cm","7 cm","8 cm"],1,"∛343 = 7 cm karena 7 × 7 × 7 = 343."],["KPK dari 18 dan 24 adalah...",["36","72","48"],1,"18 = 2×3² dan 24 = 2³×3 -> KPK = 2³×3² = 72."],["FPB dari 30 dan 45 adalah...",["5","15","10"],1,"30 = 2×3×5 dan 45 = 3²×5 -> FPB = 3×5 = 15."]]}]},{"id":"k6_b2","bab":"Bab 2","title":"Satuan Volume dan Debit","icon":"💧","desc":"Konversi satuan volume (m³, dm³/liter, cm³/cc), satuan debit, dan Latihan Bab 2.","guide":"<h4>Ringkasan Bab 2: Satuan Volume &amp; Debit</h4><ul><li><strong>A. Satuan Volume:</strong> Tangga kubik (km³..mm³) tiap turun 1 tangga ×1.000, naik ÷1.000. Hubungan penting: <strong>1 dm³ = 1 liter</strong>, <strong>1 cm³ = 1 ml = 1 cc</strong>, <strong>1 m³ = 1.000 liter</strong>.</li><li><strong>B. Satuan Debit:</strong> Debit (D) = Volume (V) ÷ Waktu (W). Volume = D × W. Waktu = V ÷ D.</li></ul>","subChapters":[{"code":"A","title":"Satuan Volume","icon":"⭐","questions":[["1 dm³ sama dengan berapa liter?",["1 liter","10 liter","1.000 liter"],0,"1 dm³ tepat sama dengan 1 liter!"],["2 m³ sama dengan berapa liter (dm³)?",["200 liter","2.000 liter","20 liter"],1,"Turun 1 tangga kubik (×1.000): 2 × 1.000 = 2.000 liter."],["3 liter sama dengan berapa cm³ (ml)?",["300 cm³","3.000 cm³","30 cm³"],1,"1 liter = 1.000 ml = 1.000 cm³, jadi 3 liter = 3.000 cm³."],["5.000 cm³ sama dengan berapa liter?",["5 liter","50 liter","0,5 liter"],0,"5.000 ÷ 1.000 = 5 dm³ = 5 liter."],["1.500 ml + 2 liter sama dengan berapa liter?",["3,5 liter","1.502 liter","2,5 liter"],0,"1,5 liter + 2 liter = 3,5 liter."]]},{"code":"B","title":"Satuan Debit","icon":"⚡","questions":[["Rumus untuk menghitung Debit air adalah...",["Volume ÷ Waktu","Volume × Waktu","Waktu ÷ Volume"],0,"Debit = Volume ÷ Waktu."],["Air sebanyak 60 liter mengalir dalam 3 menit. Debitnya adalah...",["20 liter/menit","180 liter/menit","30 liter/menit"],0,"60 ÷ 3 = 20 liter/menit."],["Debit keran 5 liter/menit. Dalam 8 menit, volume air yang keluar adalah...",["40 liter","13 liter","35 liter"],0,"Volume = Debit × Waktu = 5 × 8 = 40 liter."],["Debit 120 liter/menit sama dengan berapa liter/detik?",["2 liter/detik","20 liter/detik","60 liter/detik"],0,"1 menit = 60 detik, maka 120 ÷ 60 = 2 liter/detik."],["Bak 100 liter diisi keran berdebit 25 liter/menit. Waktu yang dibutuhkan adalah...",["4 menit","5 menit","25 menit"],0,"Waktu = Volume ÷ Debit = 100 ÷ 25 = 4 menit."]]},{"code":"★","title":"Latihan Bab 2 (Evaluasi)","icon":"🏆","questions":[["4.000 ml + 3 dm³ sama dengan berapa liter?",["7 liter","43 liter","70 liter"],0,"4 liter + 3 liter = 7 liter."],["Keran mengalirkan 240 liter dalam 4 menit. Debitnya adalah...",["60 liter/menit","40 liter/menit","80 liter/menit"],0,"240 ÷ 4 = 60 liter/menit."],["Debit 3 liter/detik selama 1 menit menghasilkan volume...",["180 liter","30 liter","63 liter"],0,"3 liter/detik × 60 detik = 180 liter."],["Kolam 600 liter diisi selang berdebit 30 liter/menit. Kolam penuh dalam...",["20 menit","15 menit","30 menit"],0,"600 ÷ 30 = 20 menit."],["0,5 m³ sama dengan berapa liter?",["50 liter","500 liter","5.000 liter"],1,"0,5 × 1.000 = 500 liter."]]}]},{"id":"k6_b3","bab":"Bab 3","title":"Bangun Datar dan Bangun Ruang","icon":"📦","desc":"Luas bangun datar (termasuk lingkaran), volume & luas permukaan bangun ruang, serta Latihan Bab 3.","guide":"<h4>Ringkasan Bab 3: Bangun Datar &amp; Bangun Ruang</h4><ul><li><strong>A. Luas Bangun Datar:</strong> Lingkaran L = π × r² (π = 22/7 atau 3,14), Layang-layang/Belah Ketupat L = ½ × d1 × d2, Trapesium L = ½ × (a+b) × t.</li><li><strong>B. Bangun Ruang:</strong> Prisma V = Luas Alas × t; Tabung V = π × r² × t; Kubus V = s³; Balok V = p × l × t.</li></ul>","subChapters":[{"code":"A","title":"Luas Bangun Datar","icon":"⭐","questions":[["Luas lingkaran berjari-jari 7 cm (π = 22/7) adalah...",["44 cm²","154 cm²","77 cm²"],1,"L = 22/7 × 7 × 7 = 154 cm²."],["Luas belah ketupat dengan diagonal 10 cm dan 8 cm adalah...",["40 cm²","80 cm²","18 cm²"],0,"L = ½ × 10 × 8 = 40 cm²."],["Luas lingkaran berjari-jari 10 cm (π = 3,14) adalah...",["31,4 cm²","314 cm²","62,8 cm²"],1,"L = 3,14 × 10 × 10 = 314 cm²."],["Luas trapesium sisi sejajar 10 cm & 14 cm dengan tinggi 6 cm adalah...",["72 cm²","144 cm²","60 cm²"],0,"L = ½ × (10 + 14) × 6 = 12 × 6 = 72 cm²."],["Jika diameter lingkaran 14 cm, maka panjang jari-jarinya (r) adalah...",["7 cm","28 cm","14 cm"],0,"Jari-jari = ½ × diameter = 14 ÷ 2 = 7 cm."]]},{"code":"B","title":"Bangun Ruang","icon":"⚡","questions":[["Volume tabung dengan jari-jari 7 cm dan tinggi 10 cm (π = 22/7) adalah...",["1.540 cm³","770 cm³","440 cm³"],0,"V = π × r² × t = 154 × 10 = 1.540 cm³."],["Volume prisma segitiga dengan luas alas 24 cm² dan tinggi 10 cm adalah...",["240 cm³","120 cm³","34 cm³"],0,"Volume prisma = Luas Alas × tinggi = 24 × 10 = 240 cm³."],["Volume balok berukuran 12 cm × 5 cm × 4 cm adalah...",["240 cm³","120 cm³","210 cm³"],0,"12 × 5 × 4 = 240 cm³."],["Volume kubus dengan rusuk 8 cm adalah...",["64 cm³","512 cm³","256 cm³"],1,"8 × 8 × 8 = 512 cm³."],["Rumus volume tabung adalah...",["π × r² × t","2 × π × r","⅓ × s³"],0,"Tabung = Luas alas lingkaran (πr²) × tinggi (t)."]]},{"code":"★","title":"Latihan Bab 3 (Evaluasi)","icon":"🏆","questions":[["Luas setengah lingkaran berjari-jari 7 cm adalah...",["77 cm²","154 cm²","44 cm²"],0,"½ × 154 = 77 cm²."],["Prisma segitiga alas 6 cm, tinggi segitiga 4 cm, tinggi prisma 10 cm. Volumenya...",["120 cm³","240 cm³","60 cm³"],0,"Luas alas = ½×6×4 = 12 cm², V = 12 × 10 = 120 cm³."],["Tabung luas alasnya 100 cm² dan tingginya 15 cm. Volumenya adalah...",["1.500 cm³","115 cm³","750 cm³"],0,"100 × 15 = 1.500 cm³."],["Luas layang-layang dengan diagonal 12 cm dan 9 cm adalah...",["54 cm²","108 cm²","42 cm²"],0,"½ × 12 × 9 = 54 cm²."],["Keliling lingkaran berdiameter 14 cm (π = 22/7) adalah...",["44 cm","22 cm","88 cm"],0,"K = π × d = 22/7 × 14 = 44 cm."]]}]},{"id":"k6_b4","bab":"Bab 4","title":"Pengumpulan dan Penyajian Data","icon":"📈","desc":"Mengumpulkan & menyajikan data (tabel, diagram batang, garis, lingkaran), menafsirkan data, dan Latihan Bab 4.","guide":"<h4>Ringkasan Bab 4: Pengumpulan &amp; Penyajian Data</h4><ul><li><strong>A. Menyajikan Data:</strong> Tabel frekuensi, Diagram Batang, Diagram Garis (cocok untuk perkembangan dari waktu ke waktu), dan Diagram Lingkaran (100% atau 360°).</li><li><strong>B. Menafsirkan Data:</strong> Membaca nilai tertinggi, terendah, selisih, dan persentase bagian pada diagram lingkaran.</li></ul>","subChapters":[{"code":"A","title":"Mengumpulkan dan Menyajikan Data","icon":"⭐","questions":[["Diagram yang paling cocok untuk menyajikan perubahan suhu tubuh dari pagi hingga malam adalah...",["Diagram garis","Diagram lingkaran","Piktogram"],0,"Diagram garis paling baik menampilkan perubahan data dari waktu ke waktu."],["Satu lingkaran penuh pada diagram lingkaran persen bernilai...",["100%","180%","360%"],0,"Total seluruh persentase pada diagram lingkaran selalu 100%."],["Satu lingkaran penuh pada diagram lingkaran derajat bernilai...",["180°","360°","100°"],1,"Satu putaran lingkaran penuh adalah 360°."],["Jika 25% siswa suka Futsal dari total 40 siswa, jumlah siswa yang suka Futsal adalah...",["10 siswa","15 siswa","20 siswa"],0,"25% × 40 = ¼ × 40 = 10 siswa."],["Besar sudut 90° pada diagram lingkaran sama dengan berapa persen?",["25%","50%","30%"],0,"90°/360° × 100% = ¼ × 100% = 25%."]]},{"code":"B","title":"Menafsirkan Data","icon":"⚡","questions":[["Diagram lingkaran panen: Padi 50%, Jagung 30%, sisanya Kedelai. Persentase Kedelai adalah...",["20%","25%","15%"],0,"100% - (50% + 30%) = 20%."],["Dari 200 ton panen, 50% adalah Padi. Berat panen Padi adalah...",["50 ton","100 ton","150 ton"],1,"50% × 200 = 100 ton."],["Nilai ulangan kelas 6: nilai 6 (3 anak), nilai 7 (5 anak), nilai 8 (10 anak), nilai 9 (2 anak). Nilai terbanyak adalah...",["Nilai 8","Nilai 9","Nilai 7"],0,"Nilai 8 diperoleh 10 anak (paling banyak)."],["Pada data di atas, banyaknya siswa yang mendapat nilai di atas 7 adalah...",["12 anak","10 anak","17 anak"],0,"Nilai di atas 7 = nilai 8 (10) + nilai 9 (2) = 12 anak."],["Penjualan Senin 30 buku, Selasa 45 buku. Kenaikan penjualan dari Senin ke Selasa adalah...",["15 buku","75 buku","25 buku"],0,"45 - 30 = 15 buku."]]},{"code":"★","title":"Latihan Bab 4 (Evaluasi)","icon":"🏆","questions":[["Diagram lingkaran: 180° menunjukkan hobi Membaca. Persentase hobi Membaca adalah...",["50%","25%","40%"],0,"180°/360° = ½ = 50%."],["Dari 60 siswa, 20% ikut Pramuka. Banyak siswa Pramuka adalah...",["12 siswa","20 siswa","15 siswa"],0,"20/100 × 60 = 12 siswa."],["Data berat badan (kg): 32, 35, 30, 38, 34. Selisih berat tertinggi dan terendah adalah...",["8 kg","6 kg","4 kg"],0,"38 - 30 = 8 kg."],["Pada diagram batang, total pengunjung 3 hari adalah 120 orang. Hari 1 = 40, Hari 2 = 35. Hari 3 adalah...",["45 orang","55 orang","35 orang"],0,"120 - (40 + 35) = 45 orang."],["Besar sudut untuk bagian 10% pada diagram lingkaran adalah...",["36°","10°","45°"],0,"10% × 360° = 36°."]]}]},{"id":"k6_b5","bab":"Bab 5","title":"Pecahan","icon":"🍕","desc":"Pecahan senilai, menyederhanakan, mengurutkan, bentuk desimal, nilai pecahan, operasi hitung, campuran, perbandingan, & Latihan Bab 5.","guide":"<h4>Ringkasan Bab 5: Pecahan &amp; Perbandingan</h4><ul><li><strong>A–D:</strong> Pecahan senilai, menyederhanakan dengan FPB, mengurutkan, serta mengubah pecahan ke desimal (pembilang ÷ penyebut).</li><li><strong>E–G:</strong> Nilai pecahan dari suatu bilangan (a/b × N), perkalian (atas×atas / bawah×bawah), pembagian (balik pecahan kedua lalu kali), dan operasi campuran.</li><li><strong>H. Perbandingan:</strong> Rasio a : b dan skala peta (Skala = Jarak Peta : Jarak Sebenarnya).</li></ul>","subChapters":[{"code":"A","title":"Pecahan yang Senilai","icon":"⭐","questions":[["Pecahan yang senilai dengan 3/5 adalah...",["6/10","6/15","9/10"],0,"3/5 × 2/2 = 6/10."],["Nilai n agar 2/7 = n/21 adalah...",["4","6","8"],1,"Penyebut dikali 3 (7×3=21), maka pembilang 2×3 = 6."],["Pecahan berikut yang senilai dengan 4/6 adalah...",["2/3","3/4","1/3"],0,"4/6 dibagi 2/2 menjadi 2/3."],["Nilai x agar 5/8 = 15/x adalah...",["16","24","32"],1,"Pembilang dikali 3 (5×3=15), maka penyebut 8×3 = 24."],["Manakah pecahan yang TIDAK senilai dengan 1/3?",["2/6","3/9","4/10"],2,"4/10 = 2/5, bukan 1/3."]]},{"code":"B","title":"Menyederhanakan Pecahan","icon":"📖","questions":[["Bentuk paling sederhana dari 12/18 adalah...",["2/3","3/4","4/6"],0,"Bagi pembilang dan penyebut dengan FPB(12,18)=6 -> 2/3."],["Bentuk paling sederhana dari 15/25 adalah...",["3/5","5/3","1/5"],0,"Bagi dengan 5 -> 3/5."],["Bentuk paling sederhana dari 20/32 adalah...",["5/8","4/8","10/16"],0,"Bagi dengan FPB = 4 -> 5/8."],["Bentuk paling sederhana dari 14/21 adalah...",["2/3","3/4","1/2"],0,"Bagi dengan 7 -> 2/3."],["Bentuk paling sederhana dari 24/36 adalah...",["2/3","3/4","4/9"],0,"Bagi dengan 12 -> 2/3."]]},{"code":"C","title":"Mengurutkan Pecahan","icon":"⚡","questions":[["Urutan dari terkecil ke terbesar: 0,5; 1/4; 75% adalah...",["1/4; 0,5; 75%","0,5; 1/4; 75%","75%; 0,5; 1/4"],0,"Dalam desimal: 0,25 < 0,50 < 0,75."],["Urutan dari terbesar: 2/3, 1/2, 5/6 adalah...",["5/6, 2/3, 1/2","2/3, 5/6, 1/2","1/2, 2/3, 5/6"],0,"Dalam perenam: 5/6 > 4/6 > 3/6."],["Tanda yang tepat untuk 0,6 ... 3/5 adalah...",[">","<","="],2,"3/5 = 6/10 = 0,6, jadi sama besar (=)."],["Manakah yang nilainya PALING KECIL?",["0,4","1/2","35%"],2,"35% = 0,35 < 0,40 < 0,50."],["Urutan dari terkecil: 2/5, 1/2, 3/10 adalah...",["3/10, 2/5, 1/2","2/5, 3/10, 1/2","1/2, 2/5, 3/10"],0,"Dalam persepuluh: 3/10 < 4/10 < 5/10."]]},{"code":"D","title":"Mengubah Pecahan ke Bentuk Desimal","icon":"🔥","questions":[["Bentuk desimal dari 3/4 adalah...",["0,75","0,34","0,5"],0,"3 ÷ 4 = 0,75 (atau 75/100)."],["Bentuk desimal dari 2/5 adalah...",["0,25","0,4","0,2"],1,"2/5 = 4/10 = 0,4."],["Bentuk desimal dari 1/8 adalah...",["0,125","0,18","0,25"],0,"1 ÷ 8 = 0,125."],["Bentuk desimal dari 7/20 adalah...",["0,35","0,72","0,27"],0,"7/20 = 35/100 = 0,35."],["Bentuk pecahan paling sederhana dari 0,6 adalah...",["3/5","6/100","2/3"],0,"0,6 = 6/10 = 3/5."]]},{"code":"E","title":"Nilai Pecahan Suatu Bilangan","icon":"⭐","questions":[["Nilai dari 2/5 bagian dari 30 adalah...",["12","15","10"],0,"(2 × 30) ÷ 5 = 60 ÷ 5 = 12."],["Nilai dari 3/4 bagian dari 40 siswa adalah...",["30 siswa","25 siswa","20 siswa"],0,"3/4 × 40 = 3 × 10 = 30 siswa."],["25% dari Rp80.000 adalah...",["Rp20.000","Rp25.000","Rp16.000"],0,"¼ × 80.000 = Rp20.000."],["Nilai dari 2/3 dari 1 lusin (12 buah) adalah...",["8 buah","6 buah","9 buah"],0,"2/3 × 12 = 8 buah."],["0,5 dari 60 menit sama dengan...",["30 menit","20 menit","45 menit"],0,"½ × 60 = 30 menit."]]},{"code":"F","title":"Operasi Hitung pada Pecahan","icon":"📖","questions":[["Hasil dari 2/3 × 3/5 adalah...",["2/5","5/8","6/8"],0,"6/15 disederhanakan menjadi 2/5."],["Hasil dari 4/5 ÷ 2/5 adalah...",["2","8/25","1/2"],0,"4/5 × 5/2 = 20/10 = 2."],["Hasil dari 1/2 ÷ 1/4 adalah...",["2","1/8","4"],0,"1/2 × 4/1 = 4/2 = 2."],["Hasil dari 0,4 × 0,5 adalah...",["0,2","2,0","0,02"],0,"4/10 × 5/10 = 20/100 = 0,2."],["Hasil dari 3/4 × 8 adalah...",["6","4","12"],0,"(3 × 8) ÷ 4 = 24 ÷ 4 = 6."]]},{"code":"G","title":"Operasi Hitung Campuran Pecahan","icon":"⚡","questions":[["Hasil dari 1/2 + 1/4 × 2 adalah...",["1","1 1/2","3/4"],0,"Kerjakan perkalian dulu: 1/4 × 2 = 1/2, lalu 1/2 + 1/2 = 1."],["Hasil dari (1/2 + 1/4) × 4 adalah...",["3","2","4"],0,"3/4 × 4 = 3."],["Hasil dari 2 - 0,5 × 2 adalah...",["1","3","0,5"],0,"0,5 × 2 = 1, lalu 2 - 1 = 1."],["Hasil dari 3/4 + 0,25 - 1/2 adalah...",["0,5","1","0,25"],0,"0,75 + 0,25 - 0,5 = 0,5."],["Hasil dari 50% + 1/4 adalah...",["0,75","0,55","0,6"],0,"0,5 + 0,25 = 0,75 (atau 75%)."]]},{"code":"H","title":"Perbandingan","icon":"🔥","questions":[["Perbandingan kelereng Andi dan Budi 2 : 3. Jika kelereng Andi 10, kelereng Budi adalah...",["15","12","20"],0,"(3/2) × 10 = 15 kelereng."],["Bentuk paling sederhana dari perbandingan 12 : 18 adalah...",["2 : 3","3 : 4","4 : 6"],0,"Bagi keduanya dengan 6 -> 2 : 3."],["Umur kakak dan adik 5 : 3 dengan jumlah umur 24 tahun. Umur adik adalah...",["9 tahun","15 tahun","12 tahun"],0,"3/(5+3) × 24 = 3/8 × 24 = 9 tahun."],["Skala peta 1 : 100.000. Jarak 4 cm di peta sama dengan jarak sebenarnya...",["4 km","40 km","0,4 km"],0,"4 × 100.000 cm = 400.000 cm = 4 km."],["Perbandingan buku dan pensil 3 : 4. Jika selisihnya 5 buah, banyak pensil adalah...",["20 buah","15 buah","12 buah"],0,"4/(4-3) × 5 = 4 × 5 = 20 pensil."]]},{"code":"★","title":"Latihan Bab 5 (Evaluasi)","icon":"🏆","questions":[["Bentuk desimal dari 4/5 adalah...",["0,8","0,45","0,4"],0,"4/5 = 8/10 = 0,8."],["Hasil dari 3/5 × 15 + 1 adalah...",["10","9","12"],0,"3/5 × 15 = 9, ditambah 1 = 10."],["Harga baju Rp100.000 diskon 20%. Harga yang harus dibayar adalah...",["Rp80.000","Rp20.000","Rp85.000"],0,"Diskon Rp20.000, bayar = 100.000 - 20.000 = Rp80.000."],["Hasil dari 2/3 ÷ 4/9 adalah...",["1 1/2","8/27","2/3"],0,"2/3 × 9/4 = 18/12 = 3/2 = 1 1/2."],["Perbandingan uang Rina : Sinta = 2 : 5. Jika uang Rina Rp14.000, uang Sinta adalah...",["Rp35.000","Rp28.000","Rp40.000"],0,"(5/2) × 14.000 = Rp35.000."]]}]},{"id":"k6_b6","bab":"Bab 6","title":"Sistem Koordinat","icon":"🗺️","desc":"Denah letak benda, koordinat, sistem koordinat Kartesius (x, y), menggambar bangun datar, & Latihan Bab 6.","guide":"<h4>Ringkasan Bab 6: Sistem Koordinat</h4><ul><li><strong>A. Denah &amp; Mata Angin:</strong> Utara (atas), Selatan (bawah), Timur (kanan), Barat (kiri).</li><li><strong>B–C. Koordinat Kartesius (x, y):</strong> Sumbu X mendatar (absis), Sumbu Y tegak (ordinat), titik asal O(0, 0). Selalu baca <strong>X dulu, baru Y</strong>!</li><li><strong>D. Bangun Datar di Koordinat:</strong> Hubungkan titik-titik (x, y) untuk membentuk persegi, persegi panjang, atau segitiga.</li></ul>","subChapters":[{"code":"A","title":"Membaca & Membuat Denah Letak Benda","icon":"⭐","questions":[["Pada peta atau denah, arah mata angin yang umumnya menunjuk ke atas adalah...",["Utara","Selatan","Timur"],0,"Arah Utara selalu ditempatkan di bagian atas peta."],["Arah yang berlawanan langsung dengan arah Timur adalah...",["Barat","Utara","Selatan"],0,"Timur (kanan) berlawanan dengan Barat (kiri)."],["Jika sekolah berada di sebelah Timur rumah, maka rumah berada di sebelah ... sekolah.",["Barat","Utara","Timur"],0,"Kebalikan dari Timur adalah Barat."],["Arah mata angin di antara Utara dan Timur adalah...",["Timur Laut","Barat Daya","Tenggara"],0,"Antara Utara dan Timur adalah Timur Laut."],["Pada papan catur, posisi kotak ditulis kombinasi kolom huruf dan baris angka, misalnya...",["(C, 4)","(4, 4, 4)","(Utara)"],0,"Koordinat denah ditulis (Kolom, Baris) seperti (C, 4)."]]},{"code":"B","title":"Koordinat","icon":"📖","questions":[["Dalam penulisan koordinat titik A(3, 5), angka 3 menunjukkan posisi pada sumbu...",["Sumbu X (mendatar)","Sumbu Y (tegak)","Sumbu Z"],0,"Aturan koordinat selalu (x, y): angka pertama adalah sumbu X."],["Pada titik B(4, 2), nilai ordinat (sumbu Y) adalah...",["4","2","6"],1,"Ordinat adalah nilai y = 2."],["Titik potong antara sumbu X dan sumbu Y disebut titik asal dengan koordinat...",["(0, 0)","(1, 1)","(0, 1)"],0,"Titik pusat koordinat adalah O(0, 0)."],["Titik yang bergerak 5 langkah ke kanan dan 3 langkah ke atas dari (0, 0) berada di...",["(5, 3)","(3, 5)","(-5, 3)"],0,"Ke kanan berarti x = +5, ke atas berarti y = +3 -> (5, 3)."],["Sumbu mendatar pada bidang koordinat disebut sumbu...",["Sumbu X (absis)","Sumbu Y (ordinat)","Sumbu simetri"],0,"Sumbu mendatar/horizontal adalah sumbu X."]]},{"code":"C","title":"Sistem Koordinat Kartesius","icon":"⚡","questions":[["Titik (-3, 4) terletak pada kuadran berapa?",["Kuadran I","Kuadran II","Kuadran IV"],1,"x negatif dan y positif berada di Kuadran II (kiri atas)."],["Titik (5, -2) terletak pada kuadran berapa?",["Kuadran I","Kuadran III","Kuadran IV"],2,"x positif dan y negatif berada di Kuadran IV (kanan bawah)."],["Titik (-4, -5) terletak pada kuadran berapa?",["Kuadran III","Kuadran II","Kuadran I"],0,"x negatif dan y negatif berada di Kuadran III (kiri bawah)."],["Jarak titik P(2, 1) ke titik Q(7, 1) pada bidang Kartesius adalah...",["5 satuan","6 satuan","8 satuan"],0,"Karena y sama (1), jarak = 7 - 2 = 5 satuan."],["Titik yang berada di Kuadran I memiliki tanda koordinat...",["(+, +)","(-, +)","(-, -)"],0,"Kuadran I (kanan atas) memiliki x positif dan y positif."]]},{"code":"D","title":"Menggambar Bangun Datar di Koordinat","icon":"🔥","questions":[["Titik A(1,1), B(5,1), C(5,5), dan D(1,5) jika dihubungkan membentuk bangun...",["Persegi","Segitiga","Trapesium"],0,"Panjang sisi mendatar 4 satuan dan tegak 4 satuan -> Persegi!"],["Titik P(0,0), Q(6,0), R(6,3), S(0,3) membentuk persegi panjang dengan luas...",["18 satuan luas","9 satuan luas","12 satuan luas"],0,"p = 6 dan l = 3, sehingga luas = 6 × 3 = 18 satuan luas."],["Jika A(2,1), B(6,1), C(6,4), maka titik D agar menjadi persegi panjang adalah...",["(2, 4)","(4, 2)","(6, 2)"],0,"D sejajar vertikal dengan A(x=2) dan horizontal dengan C(y=4) -> (2, 4)."],["Tiga titik K(0,0), L(4,0), M(0,3) jika dihubungkan membentuk...",["Segitiga siku-siku","Persegi","Jajargenjang"],0,"Sudut di (0,0) tepat siku-siku 90°."],["Luas segitiga dengan titik (0,0), (6,0), dan (0,4) adalah...",["12 satuan luas","24 satuan luas","10 satuan luas"],0,"alas = 6, tinggi = 4 -> ½ × 6 × 4 = 12 satuan luas."]]},{"code":"★","title":"Latihan Bab 6 (Evaluasi)","icon":"🏆","questions":[["Koordinat titik yang terletak 4 satuan ke kiri dan 2 satuan ke atas dari O(0,0) adalah...",["(-4, 2)","(4, -2)","(2, -4)"],0,"Ke kiri berarti x = -4, ke atas y = +2 -> (-4, 2)."],["Absis dari titik K(-7, 9) adalah...",["-7","9","2"],0,"Absis adalah nilai koordinat x = -7."],["Jarak titik A(3, 2) ke titik B(3, 8) adalah...",["6 satuan","5 satuan","10 satuan"],0,"x sama (3), jarak = 8 - 2 = 6 satuan."],["Titik yang terletak tepat pada sumbu X adalah...",["(5, 0)","(0, 5)","(5, 5)"],0,"Setiap titik di sumbu X memiliki nilai y = 0."],["Agar A(-2,1), B(2,1), C(2,5), D membentuk persegi, koordinat titik D adalah...",["(-2, 5)","(5, -2)","(-2, -5)"],0,"x sejajar A(-2) dan y sejajar C(5) -> (-2, 5)."]]}]},{"id":"k6_b7","bab":"Bab 7","title":"Pengelolaan Data","icon":"📊","desc":"Menyajikan data, mengurutkan data, menentukan rata-rata (mean) & modus, menafsirkan data, & Latihan Bab 7.","guide":"<h4>Ringkasan Bab 7: Pengelolaan Data</h4><ul><li><strong>A–B. Menyajikan &amp; Mengurutkan:</strong> Urutkan data dari terkecil ke terbesar untuk memudahkan mencari median, nilai minimum, dan maksimum.</li><li><strong>C. Rata-Rata (Mean) &amp; Modus:</strong> <strong>Mean</strong> = Jumlah seluruh data ÷ Banyaknya data. <strong>Modus</strong> = nilai yang paling sering muncul. <strong>Median</strong> = nilai tengah setelah data diurutkan.</li><li><strong>D. Menafsirkan Data:</strong> Menyimpulkan tren, rata-rata kelas, dan perbandingan data.</li></ul>","subChapters":[{"code":"A","title":"Menyajikan Data","icon":"⭐","questions":[["Data nilai: 7, 8, 9, 8, 10, 8. Jika disajikan dalam tabel, frekuensi nilai 8 adalah...",["3","2","4"],0,"Angka 8 muncul 3 kali."],["Jumlah seluruh data pada daftar: 5, 6, 7, 8, 9 adalah...",["35","30","40"],0,"5 + 6 + 7 + 8 + 9 = 35."],["Banyaknya data pada himpunan nilai: 80, 90, 70, 85, 95, 75 adalah...",["6 data","5 data","7 data"],0,"Terdapat 6 buah angka nilai."],["Data tinggi badan (cm): 140, 145, 138, 150. Tinggi tertinggi adalah...",["150 cm","145 cm","138 cm"],0,"Nilai maksimum adalah 150 cm."],["Tabel frekuensi memudahkan kita untuk melihat...",["Banyak kemunculan tiap nilai dengan cepat","Warna buku","Jarak rumah"],0,"Tabel frekuensi mengelompokkan nilai beserta jumlah kemunculannya."]]},{"code":"B","title":"Mengurutkan Data","icon":"📖","questions":[["Urutan data dari terkecil: 8, 5, 9, 6, 7 adalah...",["5, 6, 7, 8, 9","9, 8, 7, 6, 5","5, 7, 6, 8, 9"],0,"Dari terkecil ke terbesar: 5, 6, 7, 8, 9."],["Nilai tengah (median) dari data terurut 5, 6, 7, 8, 9 adalah...",["7","6","8"],0,"Data ke-3 tepat berada di tengah = 7."],["Jangkauan (selisih nilai tertinggi & terendah) dari data 65, 70, 80, 95, 75 adalah...",["30","25","20"],0,"95 - 65 = 30."],["Median dari data: 10, 6, 8, 4, 12 adalah...",["8","6","10"],0,"Urutkan dulu: 4, 6, 8, 10, 12 -> nilai tengahnya 8!"],["Data 4 angka terurut: 6, 8, 10, 12. Nilai median (tengah)-nya adalah...",["9","8","10"],0,"Rata-rata dua angka tengah: (8 + 10) ÷ 2 = 9."]]},{"code":"C","title":"Menentukan Rata-Rata dan Modus","icon":"⚡","questions":[["Rata-rata (mean) dari data 6, 8, 10 adalah...",["8","7","9"],0,"(6 + 8 + 10) ÷ 3 = 24 ÷ 3 = 8."],["Modus dari data: 7, 8, 9, 7, 6, 7, 8 adalah...",["7","8","9"],0,"Modus adalah nilai yang paling sering muncul -> 7 (muncul 3 kali)."],["Rata-rata dari nilai 70, 80, 90, 80 adalah...",["80","85","75"],0,"320 ÷ 4 = 80."],["Modus dari data sepatu: 36, 37, 38, 37, 39, 37, 38 adalah...",["37","38","36"],0,"Ukuran 37 muncul paling sering (3 kali)."],["Rata-rata 5 bilangan adalah 10. Jumlah kelima bilangan tersebut adalah...",["50","15","25"],0,"Jumlah = Rata-rata × Banyak data = 10 × 5 = 50."]]},{"code":"D","title":"Menafsirkan Data","icon":"🔥","questions":[["Rata-rata nilai kelas adalah 75. Siswa dengan nilai 80 berarti nilainya...",["Di atas rata-rata","Di bawah rata-rata","Sama dengan rata-rata"],0,"80 > 75, berarti di atas rata-rata kelas."],["Nilai 4 ulangan Alya: 80, 85, 90, 85. Rata-rata nilai Alya adalah...",["85","82","88"],0,"340 ÷ 4 = 85."],["Data nilai: 60, 70, 80, 90, 100. Banyak siswa yang nilainya di atas rata-rata (80) adalah...",["2 siswa","3 siswa","1 siswa"],0,"Nilai di atas 80 adalah 90 dan 100 (2 siswa)."],["Jika modus penjualan buah adalah Mangga, artinya buah yang paling laris adalah...",["Mangga","Apel","Jeruk"],0,"Modus menunjukkan frekuensi terbanyak / paling laris."],["Selisih rata-rata 82 dan nilai tertinggi 96 adalah...",["14","12","16"],0,"96 - 82 = 14."]]},{"code":"★","title":"Latihan Bab 7 (Evaluasi)","icon":"🏆","questions":[["Rata-rata dari data 5, 7, 8, 10, 10 adalah...",["8","7","9"],0,"(5 + 7 + 8 + 10 + 10) ÷ 5 = 40 ÷ 5 = 8."],["Modus dari data 5, 7, 8, 10, 10 adalah...",["10","8","5"],0,"10 muncul 2 kali (paling sering)."],["Median dari data 5, 7, 8, 10, 10 adalah...",["8","7","10"],0,"Nilai tengah (data ke-3) adalah 8."],["Rata-rata 4 anak adalah 75. Jika 1 anak baru bernilai 100 bergabung, rata-rata baru menjadi...",["80","85","78"],0,"(300 + 100) ÷ 5 = 400 ÷ 5 = 80!"],["Jangkauan dari data 45, 60, 55, 85, 70 adalah...",["40","35","45"],0,"85 - 45 = 40."]]}]}]}};
+</script>
+
 
 <script>
 /* =========================================================================
@@ -4270,8 +4236,9 @@ function refreshAllUI() {
     const duniaSubWorld = document.getElementById('dunia-sub-world');
     if (duniaSubWorld) duniaSubWorld.textContent = state.student.world;
 
-    // 2. Refresh Materi Aktif & Jalur Bulat Duolingo di Dashboard Siswa
+    // 2. Refresh Materi Aktif, Grid Kurikulum & Jalur Bulat Duolingo di Dashboard Siswa
     selectActiveMaterial(state.currentMaterialId, false);
+    if (typeof renderMateriGrid === 'function') renderMateriGrid();
     if (typeof renderDuolingoPath === 'function') renderDuolingoPath();
 
     // 3. Halaman Profil
@@ -4331,6 +4298,7 @@ function refreshAllUI() {
    ========================================================================= */
 function selectOnboardGrade(grade) {
     state.student.grade = grade;
+    if (typeof syncCurriculumWithStudentGrade === 'function') syncCurriculumWithStudentGrade(true);
     if (grade === 'Kelas 4 SD') {
         state.student.world = 'Dunia 1 · Zona Penjelajah';
         state.currentMaterialId = 1;
@@ -4580,6 +4548,7 @@ function applyProfileToState(profile) {
     state.student.ownedAvatars = Array.isArray(profile.owned_avatars) && profile.owned_avatars.length > 0 ? profile.owned_avatars : ['🦉', '🦊'];
     state.student.onboarded = Boolean(profile.onboarded);
     state.currentMaterialId = mapGradeToMaterialId(state.student.grade);
+    if (typeof syncCurriculumWithStudentGrade === 'function') syncCurriculumWithStudentGrade(true);
 }
 
 async function syncProfileToSupabase() {
@@ -5073,6 +5042,9 @@ function switchStudentLmsTab(tabName) {
         }
     });
 
+    if (normalizedTab === 'materi' && typeof renderMateriGrid === 'function') {
+        renderMateriGrid();
+    }
     if (normalizedTab === 'quiz' && typeof renderDuolingoPath === 'function') {
         renderDuolingoPath();
     }
@@ -5102,684 +5074,7 @@ function openVideoById(materialId) {
 }
 
 
-/* =========================================================================
-   ALUR 2: JALUR BULAT BERKELOK GAYA DUOLINGO (5 BULATAN × 5 SOAL) & MODE GAME
-   Alur Perpindahan Layar (disertai animasi Fade-In & Slide-Up 0.3s):
-   Menu Quiz (#student-lms-quiz — Jalur Bulat-Bulat Berkelok)
-     --> [Klik Bulatan Level 1..5]
-     --> Sembunyikan Sidebar & Dashboard (.hidden), tampilkan #view-quiz-game
-     --> Jawab 5 Soal (+10 XP jika benar warna HIJAU, salah warna MERAH)
-     --> [Klik Lanjut] sampai soal ke-5
-     --> Tampilkan layar "Kuis Selesai!" (#dq-finish-stage), tandai bulatan ✓
-     --> [Klik Kembali ke Jalur Quiz] --> bulatan berikutnya otomatis berlabel MULAI!
-   ========================================================================= */
-
-// Bank Soal Lengkap: 3 Unit × 5 Bulatan Level × 5 Soal Unik per Bulatan!
-const duolingoUnits = {
-    kpk_fpb: {
-        unitSub: '← BAGIAN 1, UNIT 2 · 5 BULATAN (25 SOAL)',
-        unitTitle: 'KPK & FPB — Petualangan Kelipatan',
-        materialId: 2,
-        levels: [
-            {
-                label: 'Level 1',
-                title: 'Dasar KPK & FPB',
-                icon: '⭐',
-                questions: [
-                    { question: 'Berapakah KPK dari 4 dan 6?', options: ['12', '24', '10'], correctIndex: 0, explanation: 'Kelipatan 4 = 4, 8, 12... dan kelipatan 6 = 6, 12... Jadi KPK-nya adalah 12!' },
-                    { question: 'Berapakah FPB dari 12 dan 18?', options: ['3', '6', '9'], correctIndex: 1, explanation: 'Faktor persekutuan terbesar dari 12 dan 18 adalah 6.' },
-                    { question: 'Berapakah KPK dari 3 dan 5?', options: ['8', '15', '30'], correctIndex: 1, explanation: 'Karena 3 dan 5 bilangan prima, KPK-nya adalah 3 × 5 = 15.' },
-                    { question: 'Berapakah FPB dari 20 dan 30?', options: ['10', '5', '15'], correctIndex: 0, explanation: 'Bilangan terbesar yang membagi habis 20 dan 30 adalah 10.' },
-                    { question: 'Berapakah KPK dari 6 dan 8?', options: ['14', '48', '24'], correctIndex: 2, explanation: 'Kelipatan 6 = 6, 12, 18, 24 dan kelipatan 8 = 8, 16, 24. Jadi KPK-nya 24!' }
-                ]
-            },
-            {
-                label: 'Level 2',
-                title: 'Faktor & Kelipatan',
-                icon: '📖',
-                questions: [
-                    { question: 'Manakah yang merupakan kelipatan dari 7?', options: ['21', '25', '32'], correctIndex: 0, explanation: '7 × 3 = 21, jadi 21 adalah kelipatan dari 7.' },
-                    { question: 'Berapakah KPK dari 5 dan 10?', options: ['5', '10', '15'], correctIndex: 1, explanation: 'Karena 10 habis dibagi 5, KPK dari 5 dan 10 adalah 10.' },
-                    { question: 'Berapakah FPB dari 16 dan 24?', options: ['4', '6', '8'], correctIndex: 2, explanation: 'Faktor terbesar yang membagi habis 16 dan 24 adalah 8.' },
-                    { question: 'Faktorisasi prima dari 12 adalah...', options: ['2² × 3', '2 × 6', '3² × 2'], correctIndex: 0, explanation: '12 = 4 × 3 = 2 × 2 × 3 = 2² × 3.' },
-                    { question: 'Berapakah KPK dari 8 dan 12?', options: ['16', '24', '36'], correctIndex: 1, explanation: 'Kelipatan 8 = 8, 16, 24 dan kelipatan 12 = 12, 24. Jadi KPK-nya 24.' }
-                ]
-            },
-            {
-                label: 'Level 3',
-                title: 'Soal Cerita Seru',
-                icon: '⚡',
-                questions: [
-                    { question: 'Lampu A menyala tiap 4 detik & Lampu B tiap 6 detik. Kapan keduanya menyala bersama lagi?', options: ['10 detik', '12 detik', '18 detik'], correctIndex: 1, explanation: 'KPK dari 4 dan 6 adalah 12 detik.' },
-                    { question: 'Ibu punya 12 apel dan 18 jeruk untuk dibagikan sama rata. Maksimal berapa kantong yang bisa dibuat?', options: ['6 kantong', '4 kantong', '9 kantong'], correctIndex: 0, explanation: 'FPB dari 12 dan 18 adalah 6 kantong.' },
-                    { question: 'Alya les tiap 3 hari & Bima tiap 4 hari. Jika hari ini bersama, berapa hari lagi mereka bertemu?', options: ['7 hari', '12 hari', '16 hari'], correctIndex: 1, explanation: 'KPK dari 3 dan 4 adalah 12 hari.' },
-                    { question: 'Ada 24 permen dan 36 cokelat dibagikan sama banyak. Maksimal berapa anak yang menerima?', options: ['6 anak', '8 anak', '12 anak'], correctIndex: 2, explanation: 'FPB dari 24 dan 36 adalah 12 anak.' },
-                    { question: 'Bus A berangkat tiap 10 menit & Bus B tiap 15 menit. Setiap berapa menit keduanya berangkat bersama?', options: ['25 menit', '30 menit', '45 menit'], correctIndex: 1, explanation: 'KPK dari 10 dan 15 adalah 30 menit.' }
-                ]
-            },
-            {
-                label: 'Level 4',
-                title: 'Tantangan Cepat',
-                icon: '🔥',
-                questions: [
-                    { question: 'Berapakah FPB dari 15 dan 25?', options: ['5', '10', '15'], correctIndex: 0, explanation: '15 = 3 × 5 dan 25 = 5 × 5, jadi FPB-nya 5.' },
-                    { question: 'Berapakah KPK dari 9 dan 12?', options: ['24', '36', '48'], correctIndex: 1, explanation: 'Kelipatan 9 = 9, 18, 27, 36 dan kelipatan 12 = 12, 24, 36.' },
-                    { question: 'Berapakah FPB dari 18 dan 27?', options: ['3', '6', '9'], correctIndex: 2, explanation: 'Faktor terbesar yang membagi habis 18 dan 27 adalah 9.' },
-                    { question: 'Berapakah KPK dari 4, 6, dan 8?', options: ['24', '16', '32'], correctIndex: 0, explanation: '24 habis dibagi 4, 6, dan 8 sekaligus!' },
-                    { question: 'Berapakah FPB dari 14 dan 21?', options: ['3', '7', '14'], correctIndex: 1, explanation: '14 = 2 × 7 dan 21 = 3 × 7, maka FPB-nya adalah 7.' }
-                ]
-            },
-            {
-                label: 'Level 5',
-                title: 'Boss Akhir Unit',
-                icon: '🏆',
-                questions: [
-                    { question: 'Berapakah KPK dari 12 dan 15?', options: ['30', '45', '60'], correctIndex: 2, explanation: '12 × 5 = 60 dan 15 × 4 = 60. Jadi KPK-nya adalah 60!' },
-                    { question: 'Berapakah FPB dari 32 dan 48?', options: ['16', '8', '12'], correctIndex: 0, explanation: '32 = 16 × 2 dan 48 = 16 × 3, maka FPB-nya adalah 16.' },
-                    { question: 'Tiga lonceng berbunyi tiap 2, 3, dan 4 menit. Kapan ketiganya berbunyi bersamaan?', options: ['6 menit', '12 menit', '24 menit'], correctIndex: 1, explanation: 'KPK dari 2, 3, dan 4 adalah 12 menit.' },
-                    { question: 'Pak Budi punya 30 buku dan 45 pensil. Jumlah paket terbanyak yang sama rata adalah...', options: ['10 paket', '15 paket', '20 paket'], correctIndex: 1, explanation: 'FPB dari 30 dan 45 adalah 15 paket.' },
-                    { question: 'Jika KPK(6, 10) = A dan FPB(6, 10) = B, berapakah A + B?', options: ['32', '28', '36'], correctIndex: 0, explanation: 'KPK(6,10) = 30 dan FPB(6,10) = 2, sehingga 30 + 2 = 32!' }
-                ]
-            }
-        ]
-    },
-    pecahan: {
-        unitSub: '← BAGIAN 1, UNIT 1 · 5 BULATAN (25 SOAL)',
-        unitTitle: 'Pecahan — Petualangan Pizza & Angka',
-        materialId: 1,
-        levels: [
-            {
-                label: 'Level 1',
-                title: 'Pecahan Senilai',
-                icon: '⭐',
-                questions: [
-                    { question: 'Pecahan manakah yang senilai dengan 1/2?', options: ['2/4', '2/3', '1/4'], correctIndex: 0, explanation: '1/2 × 2/2 = 2/4.' },
-                    { question: 'Berapakah hasil dari 1/4 + 2/4?', options: ['3/8', '3/4', '2/4'], correctIndex: 1, explanation: 'Penyebut sama (4), jumlahkan pembilang: 1 + 2 = 3 -> 3/4.' },
-                    { question: 'Bentuk paling sederhana dari 4/8 adalah...', options: ['1/4', '2/3', '1/2'], correctIndex: 2, explanation: 'Bagi pembilang dan penyebut dengan 4: 4÷4=1, 8÷4=2 -> 1/2.' },
-                    { question: 'Berapakah hasil dari 5/6 - 2/6?', options: ['3/6', '3/0', '7/6'], correctIndex: 0, explanation: '5 - 2 = 3 dengan penyebut tetap 6 -> 3/6.' },
-                    { question: 'Manakah pecahan yang nilainya PALING BESAR?', options: ['1/5', '1/2', '1/4'], correctIndex: 1, explanation: 'Semakin kecil penyebut saat pembilang sama, nilainya makin besar (1/2).' }
-                ]
-            },
-            {
-                label: 'Level 2',
-                title: 'Menyederhanakan',
-                icon: '📖',
-                questions: [
-                    { question: 'Bentuk sederhana dari 6/9 adalah...', options: ['2/3', '1/3', '3/4'], correctIndex: 0, explanation: 'Bagi pembilang dan penyebut dengan 3 -> 2/3.' },
-                    { question: 'Pecahan senilai dengan 2/5 adalah...', options: ['3/10', '4/10', '6/10'], correctIndex: 1, explanation: '2/5 × 2/2 = 4/10.' },
-                    { question: 'Bentuk sederhana dari 10/15 adalah...', options: ['1/3', '3/5', '2/3'], correctIndex: 2, explanation: 'Bagi 5: 10÷5=2 dan 15÷5=3 -> 2/3.' },
-                    { question: '3/6 sama nilainya dengan...', options: ['1/2', '1/3', '2/3'], correctIndex: 0, explanation: '3 adalah setengah dari 6, jadi 3/6 = 1/2.' },
-                    { question: 'Pecahan senilai dengan 3/4 adalah...', options: ['6/12', '9/12', '8/12'], correctIndex: 1, explanation: '3/4 × 3/3 = 9/12.' }
-                ]
-            },
-            {
-                label: 'Level 3',
-                title: 'Tambah & Kurang',
-                icon: '⚡',
-                questions: [
-                    { question: 'Berapakah hasil 1/2 + 1/4?', options: ['2/6', '3/4', '2/4'], correctIndex: 1, explanation: '1/2 = 2/4, lalu 2/4 + 1/4 = 3/4.' },
-                    { question: 'Berapakah hasil 3/5 + 1/5?', options: ['4/5', '4/10', '2/5'], correctIndex: 0, explanation: '3 + 1 = 4 dengan penyebut tetap 5 -> 4/5.' },
-                    { question: 'Berapakah hasil 7/8 - 3/8?', options: ['4/0', '5/8', '4/8'], correctIndex: 2, explanation: '7 - 3 = 4, penyebut tetap 8 -> 4/8 (atau 1/2).' },
-                    { question: 'Berapakah hasil 1 - 1/4?', options: ['3/4', '1/4', '2/4'], correctIndex: 0, explanation: '1 = 4/4, maka 4/4 - 1/4 = 3/4.' },
-                    { question: 'Berapakah hasil 1/3 + 1/6?', options: ['2/9', '3/6', '2/6'], correctIndex: 1, explanation: '1/3 = 2/6, lalu 2/6 + 1/6 = 3/6 (atau 1/2).' }
-                ]
-            },
-            {
-                label: 'Level 4',
-                title: 'Desimal & Persen',
-                icon: '🔥',
-                questions: [
-                    { question: 'Bentuk desimal dari 1/2 adalah...', options: ['0,5', '0,2', '0,25'], correctIndex: 0, explanation: '1 ÷ 2 = 0,5.' },
-                    { question: 'Bentuk persen dari 1/4 adalah...', options: ['20%', '25%', '40%'], correctIndex: 1, explanation: '1/4 × 100% = 25%.' },
-                    { question: 'Bentuk desimal dari 3/4 adalah...', options: ['0,34', '0,5', '0,75'], correctIndex: 2, explanation: '3 ÷ 4 = 0,75.' },
-                    { question: '50% jika diubah ke pecahan biasa adalah...', options: ['1/2', '1/5', '2/5'], correctIndex: 0, explanation: '50/100 disederhanakan menjadi 1/2.' },
-                    { question: 'Bentuk desimal dari 1/5 adalah...', options: ['0,5', '0,2', '0,15'], correctIndex: 1, explanation: '1 ÷ 5 = 0,2.' }
-                ]
-            },
-            {
-                label: 'Level 5',
-                title: 'Boss Akhir Pecahan',
-                icon: '🏆',
-                questions: [
-                    { question: 'Bentuk pecahan biasa dari 1 1/2 adalah...', options: ['2/2', '3/2', '4/2'], correctIndex: 1, explanation: '(1 × 2 + 1) / 2 = 3/2.' },
-                    { question: 'Rina makan 2/8 pizza dan Budi 3/8 pizza. Total yang dimakan adalah...', options: ['5/8', '5/16', '6/8'], correctIndex: 0, explanation: '2/8 + 3/8 = 5/8 bagian pizza.' },
-                    { question: 'Berapakah hasil dari 2/3 × 3/4?', options: ['5/7', '6/7', '6/12'], correctIndex: 2, explanation: '(2×3)/(3×4) = 6/12 (atau 1/2).' },
-                    { question: 'Sisa kue jika 3/5 bagian sudah dimakan adalah...', options: ['2/5', '3/5', '1/5'], correctIndex: 0, explanation: '5/5 - 3/5 = 2/5 bagian.' },
-                    { question: 'Manakah yang sama dengan 75%?', options: ['2/4', '3/4', '4/5'], correctIndex: 1, explanation: '75/100 disederhanakan menjadi 3/4.' }
-                ]
-            }
-        ]
-    },
-    bangun_ruang: {
-        unitSub: '← BAGIAN 1, UNIT 3 · 5 BULATAN (25 SOAL)',
-        unitTitle: 'Bangun Ruang — Petualangan 3D',
-        materialId: 3,
-        levels: [
-            {
-                label: 'Level 1',
-                title: 'Mengenal Kubus',
-                icon: '⭐',
-                questions: [
-                    { question: 'Kubus dengan rusuk 5 cm memiliki volume sebesar...', options: ['25 cm³', '125 cm³', '100 cm³'], correctIndex: 1, explanation: 'Volume kubus = 5 × 5 × 5 = 125 cm³.' },
-                    { question: 'Berapakah jumlah sisi pada bangun kubus?', options: ['6 sisi', '4 sisi', '8 sisi'], correctIndex: 0, explanation: 'Kubus memiliki 6 sisi persegi yang sama besar.' },
-                    { question: 'Berapakah jumlah rusuk pada bangun kubus?', options: ['8 rusuk', '10 rusuk', '12 rusuk'], correctIndex: 2, explanation: 'Kubus memiliki 12 rusuk sama panjang.' },
-                    { question: 'Kubus dengan rusuk 3 cm memiliki volume...', options: ['27 cm³', '9 cm³', '18 cm³'], correctIndex: 0, explanation: '3 × 3 × 3 = 27 cm³.' },
-                    { question: 'Jumlah titik sudut pada kubus adalah...', options: ['6 titik', '8 titik', '12 titik'], correctIndex: 1, explanation: 'Kubus memiliki 8 titik sudut (4 atas, 4 bawah).' }
-                ]
-            },
-            {
-                label: 'Level 2',
-                title: 'Volume Balok',
-                icon: '📖',
-                questions: [
-                    { question: 'Balok panjang 6 cm, lebar 3 cm, tinggi 2 cm. Volumenya adalah...', options: ['11 cm³', '24 cm³', '36 cm³'], correctIndex: 2, explanation: 'V = p × l × t = 6 × 3 × 2 = 36 cm³.' },
-                    { question: 'Balok panjang 10 cm, lebar 4 cm, tinggi 5 cm. Volumenya adalah...', options: ['200 cm³', '100 cm³', '150 cm³'], correctIndex: 0, explanation: '10 × 4 × 5 = 200 cm³.' },
-                    { question: 'Rumus volume balok yang benar adalah...', options: ['p + l + t', 'p × l × t', '2 × (p + l)'], correctIndex: 1, explanation: 'Volume balok = panjang × lebar × tinggi.' },
-                    { question: 'Balok ukuran 5 cm × 4 cm × 3 cm memiliki volume...', options: ['60 cm³', '40 cm³', '50 cm³'], correctIndex: 0, explanation: '5 × 4 × 3 = 60 cm³.' },
-                    { question: 'Berapakah jumlah sisi pada sebuah balok?', options: ['4 sisi', '6 sisi', '8 sisi'], correctIndex: 1, explanation: 'Balok memiliki 6 sisi berbentuk persegi panjang.' }
-                ]
-            },
-            {
-                label: 'Level 3',
-                title: 'Tabung & Kerucut',
-                icon: '⚡',
-                questions: [
-                    { question: 'Bangun ruang dengan alas & tutup lingkaran adalah...', options: ['Tabung', 'Kubus', 'Limas'], correctIndex: 0, explanation: 'Tabung memiliki alas dan tutup berbentuk lingkaran.' },
-                    { question: 'Bangun ruang yang berbentuk seperti topi ulang tahun adalah...', options: ['Prisma', 'Kerucut', 'Balok'], correctIndex: 1, explanation: 'Topi ulang tahun berbentuk kerucut.' },
-                    { question: 'Bola sepak memiliki berapa titik sudut?', options: ['1 titik', '2 titik', '0 titik'], correctIndex: 2, explanation: 'Bola adalah bangun lengkung tanpa titik sudut.' },
-                    { question: 'Nilai pendekatan π (pi) untuk jari-jari kelipatan 7 adalah...', options: ['22/7', '7/22', '3,5'], correctIndex: 0, explanation: 'π = 22/7 memudahkan perhitungan kelipatan 7.' },
-                    { question: 'Tabung memiliki berapa sisi total?', options: ['2 sisi', '3 sisi', '4 sisi'], correctIndex: 1, explanation: 'Tabung punya 3 sisi: alas, tutup, dan selimut.' }
-                ]
-            },
-            {
-                label: 'Level 4',
-                title: 'Luas Permukaan',
-                icon: '🔥',
-                questions: [
-                    { question: 'Luas 1 sisi kubus dengan rusuk 4 cm adalah...', options: ['16 cm²', '8 cm²', '64 cm²'], correctIndex: 0, explanation: 'Luas persegi = s × s = 4 × 4 = 16 cm².' },
-                    { question: 'Luas permukaan kubus (6 × s²) dengan rusuk 2 cm adalah...', options: ['12 cm²', '24 cm²', '8 cm²'], correctIndex: 1, explanation: '6 × 2 × 2 = 24 cm².' },
-                    { question: 'Kubus dengan volume 64 cm³ memiliki panjang rusuk...', options: ['3 cm', '6 cm', '4 cm'], correctIndex: 2, explanation: '4 × 4 × 4 = 64, jadi rusuknya 4 cm.' },
-                    { question: 'Jika volume balok 100 cm³, p=10 cm, l=5 cm, maka tingginya...', options: ['2 cm', '4 cm', '5 cm'], correctIndex: 0, explanation: 't = 100 ÷ (10 × 5) = 100 ÷ 50 = 2 cm.' },
-                    { question: 'Luas permukaan kubus rusuk 5 cm adalah...', options: ['125 cm²', '150 cm²', '100 cm²'], correctIndex: 1, explanation: '6 × 5 × 5 = 150 cm².' }
-                ]
-            },
-            {
-                label: 'Level 5',
-                title: 'Boss Akhir 3D',
-                icon: '🏆',
-                questions: [
-                    { question: 'Akuarium balok 10 cm × 5 cm × 8 cm dapat menampung air sebanyak...', options: ['200 cm³', '400 cm³', '300 cm³'], correctIndex: 1, explanation: '10 × 5 × 8 = 400 cm³.' },
-                    { question: 'Kardus kubus rusuk 10 cm memiliki volume...', options: ['1.000 cm³', '100 cm³', '600 cm³'], correctIndex: 0, explanation: '10 × 10 × 10 = 1.000 cm³ (1 liter!).' },
-                    { question: 'Dua kubus identik rusuk 3 cm ditumpuk. Total volumenya adalah...', options: ['27 cm³', '36 cm³', '54 cm³'], correctIndex: 2, explanation: '1 kubus = 27 cm³, maka 2 kubus = 54 cm³.' },
-                    { question: 'Bangun prisma segitiga memiliki berapa sisi total?', options: ['5 sisi', '6 sisi', '4 sisi'], correctIndex: 0, explanation: '2 sisi segitiga (alas & tutup) + 3 sisi tegak = 5 sisi.' },
-                    { question: 'Volume balok 8 cm × 5 cm × 4 cm adalah...', options: ['120 cm³', '160 cm³', '200 cm³'], correctIndex: 1, explanation: '8 × 5 × 4 = 160 cm³.' }
-                ]
-            }
-        ]
-    }
-};
-
-// State Jalur Duolingo & Sesi Quiz Aktif
-const duolingoQuizState = {
-    activeUnitKey: 'kpk_fpb',
-    topicKey: 'kpk_fpb',
-    levelIndex: 0,
-    currentIndex: 0,
-    sessionXp: 0,
-    correctCount: 0,
-    answered: false,
-    rewardSaved: false,
-    completedNodes: {},   // contoh: { 'kpk_fpb_0': true }
-    claimedChests: {},    // contoh: { 'kpk_fpb': true }
-    dailyQuizzesDone: 0,
-    dailyQuizXp: 0
-};
-
-// Muat progres bulatan selesai dari localStorage
-try {
-    const savedDuo = localStorage.getItem('mv_duo_progress');
-    if (savedDuo) {
-        const parsedDuo = JSON.parse(savedDuo);
-        if (parsedDuo.completedNodes) duolingoQuizState.completedNodes = parsedDuo.completedNodes;
-        if (parsedDuo.claimedChests) duolingoQuizState.claimedChests = parsedDuo.claimedChests;
-        if (typeof parsedDuo.dailyQuizzesDone === 'number') duolingoQuizState.dailyQuizzesDone = parsedDuo.dailyQuizzesDone;
-        if (typeof parsedDuo.dailyQuizXp === 'number') duolingoQuizState.dailyQuizXp = parsedDuo.dailyQuizXp;
-    }
-} catch (e) {}
-
-function saveDuoProgress() {
-    try {
-        localStorage.setItem('mv_duo_progress', JSON.stringify({
-            completedNodes: duolingoQuizState.completedNodes,
-            claimedChests: duolingoQuizState.claimedChests,
-            dailyQuizzesDone: duolingoQuizState.dailyQuizzesDone,
-            dailyQuizXp: duolingoQuizState.dailyQuizXp
-        }));
-    } catch (e) {}
-}
-
-// Ganti Unit di Menu Quiz (Unit 1 Pecahan / Unit 2 KPK & FPB / Unit 3 Bangun Ruang)
-function selectDuolingoUnit(unitKey) {
-    duolingoQuizState.activeUnitKey = duolingoUnits[unitKey] ? unitKey : 'kpk_fpb';
-    ['pecahan', 'kpk_fpb', 'bangun_ruang'].forEach(k => {
-        const btn = document.getElementById('duo-unit-tab-' + k);
-        if (btn) {
-            if (k === duolingoQuizState.activeUnitKey) {
-                btn.classList.remove('btn-outline');
-                btn.classList.add('btn-primary');
-            } else {
-                btn.classList.remove('btn-primary');
-                btn.classList.add('btn-outline');
-            }
-        }
-    });
-    renderDuolingoPath();
-}
-
-function openCurrentUnitGuide() {
-    const unit = duolingoUnits[duolingoQuizState.activeUnitKey] || duolingoUnits.kpk_fpb;
-    openMaterialById(unit.materialId);
-}
-
-// Klaim Peti Harta Karun di tengah jalur bulat Duolingo
-async function claimDuolingoChest(unitKey) {
-    if (duolingoQuizState.claimedChests[unitKey]) {
-        showToast('🎁 Peti hadiah Unit ini sudah kamu klaim!');
-        return;
-    }
-    duolingoQuizState.claimedChests[unitKey] = true;
-    state.student.coins += 30;
-    saveDuoProgress();
-    saveToStorage();
-    refreshAllUI();
-    renderDuolingoPath();
-    await syncProfileToSupabase();
-    showToast('🎉 Peti Harta Karun terbuka! Kamu mendapat +30 Koin 🪙!');
-}
-
-// Render Jalur Bulat-Bulat Berkelok Gaya Duolingo (5 Bulatan × 5 Soal + Peti + Maskot)
-function renderDuolingoPath() {
-    const container = document.getElementById('duo-path-container');
-    if (!container) return;
-
-    const unitKey = duolingoQuizState.activeUnitKey || 'kpk_fpb';
-    const unit = duolingoUnits[unitKey] || duolingoUnits.kpk_fpb;
-
-    const subEl = document.getElementById('duo-unit-sub');
-    const titleEl = document.getElementById('duo-unit-title');
-    if (subEl) subEl.textContent = unit.unitSub;
-    if (titleEl) titleEl.textContent = unit.unitTitle;
-
-    // Tentukan bulatan pertama yang belum selesai sebagai bulatan "MULAI" (aktif)
-    let activeIdx = 0;
-    for (let i = 0; i < unit.levels.length; i++) {
-        if (!duolingoQuizState.completedNodes[unitKey + '_' + i]) {
-            activeIdx = i;
-            break;
-        }
-        activeIdx = unit.levels.length - 1;
-    }
-
-    // Offset zig-zag S-curve persis seperti jalur Duolingo
-    const offsets = [0, 64, 96, -54, -84];
-    let html = '<div style="display:flex; flex-direction:column; align-items:center; gap: 22px; position:relative;">';
-
-    unit.levels.forEach((lvl, idx) => {
-        const nodeId = unitKey + '_' + idx;
-        const isDone = Boolean(duolingoQuizState.completedNodes[nodeId]);
-        const isActive = (idx === activeIdx && !isDone);
-        const shiftX = offsets[idx] || 0;
-
-        // Warna 3D lingkaran gaya Duolingo (Ungu Aktif, Emas Selesai, Abu-abu Berikutnya tapi tetap bisa diklik!)
-        let bg = '#E5E7EB';
-        let shadow = '#CBD5E1';
-        let textColor = '#71717A';
-        let ringHtml = '';
-        let startBubbleHtml = '';
-
-        if (isDone) {
-            bg = '#FFCE47';
-            shadow = '#D9A404';
-            textColor = '#18181B';
-        } else if (isActive) {
-            bg = '#6344E8';
-            shadow = '#4326B0';
-            textColor = '#FFFFFF';
-            ringHtml = 'box-shadow: 0 0 0 8px rgba(99,68,232,0.16), 0 8px 0 ' + shadow + ';';
-            startBubbleHtml = '<div class="duo-start-bubble" style="position:relative; background:#FFFFFF; color:#6344E8; font-weight:800; font-size:13px; letter-spacing:0.6px; padding:7px 16px; border-radius:12px; border:2px solid #DDD6FE; box-shadow: 0 4px 12px rgba(99,68,232,0.16); margin-bottom:10px;">MULAI</div>';
-        }
-
-        const boxShadowStyle = ringHtml || ('box-shadow: 0 8px 0 ' + shadow + ';');
-
-        // Di sebelah Bulatan ke-3 (idx === 2), tampilkan Maskot Planet Mathverse di kiri persis seperti Duo!
-        const mascotHtml = idx === 2
-            ? '<div style="position:absolute; left: 8px; top: 50%; transform: translateY(-50%); text-align:center; pointer-events:none;">'
-              + '<div style="font-size: 56px; line-height:1; filter: drop-shadow(0 8px 12px rgba(99,68,232,0.22));">🦉</div>'
-              + '<div style="background:#FFFBEB; color:#92400E; border:1.5px solid #FDE68A; font-size:10.5px; font-weight:800; padding:3px 10px; border-radius:999px; margin-top:4px;">Ayo semangat!</div>'
-              + '</div>'
-            : '';
-
-        html += '<div style="width:100%; display:flex; justify-content:center; position:relative;">'
-            + mascotHtml
-            + '<div style="transform: translateX(' + shiftX + 'px); display:flex; flex-direction:column; align-items:center;">'
-            + startBubbleHtml
-            + '<button type="button" onclick="startDuolingoQuiz(\'' + unitKey + '\', ' + idx + ')" class="duo-node-btn" title="Klik untuk mulai ' + lvl.label + ': ' + lvl.title + ' (5 Soal)" style="width: 82px; height: 82px; border-radius: 50%; border: 4px solid #FFFFFF; background: ' + bg + '; color: ' + textColor + '; font-size: 32px; display:flex; align-items:center; justify-content:center; ' + boxShadowStyle + '">'
-            + (isDone ? '✓' : lvl.icon)
-            + '</button>'
-            + '<div style="margin-top: 12px; text-align:center;">'
-            + '<div style="font-size: 13px; font-weight: 800; color: #18181B;">' + lvl.label + ' · ' + lvl.title + '</div>'
-            + '<div style="font-size: 11px; font-weight: 700; color: ' + (isDone ? '#059669' : '#6344E8') + ';">' + (isDone ? '✓ Selesai · Main lagi (5 Soal)' : '5 Soal · +50 XP') + '</div>'
-            + '</div>'
-            + '</div>'
-            + '</div>';
-
-        // Sisipkan Peti Harta Karun di antara Bulatan 3 dan Bulatan 4 (persis seperti Duolingo!)
-        if (idx === 2) {
-            const chestDone = Boolean(duolingoQuizState.claimedChests[unitKey]);
-            html += '<div style="width:100%; display:flex; justify-content:center; margin: 4px 0;">'
-                + '<div style="transform: translateX(36px); display:flex; flex-direction:column; align-items:center;">'
-                + '<button type="button" onclick="claimDuolingoChest(\'' + unitKey + '\')" class="duo-node-btn" style="width: 74px; height: 64px; border-radius: 18px; border: 3px solid ' + (chestDone ? '#D1FAE5' : '#FDE68A') + '; background: ' + (chestDone ? '#ECFDF5' : '#FFFBEB') + '; font-size: 34px; display:flex; align-items:center; justify-content:center; box-shadow: 0 6px 0 ' + (chestDone ? '#6EE7B7' : '#F59E0B') + ';">'
-                + (chestDone ? '✨' : '🎁')
-                + '</button>'
-                + '<div style="font-size: 11.5px; font-weight: 800; color: ' + (chestDone ? '#059669' : '#B45309') + '; margin-top: 10px;">' + (chestDone ? 'Peti Terbuka (+30 🪙)' : 'Peti Bonus (+30 Koin)') + '</div>'
-                + '</div>'
-                + '</div>';
-        }
-    });
-
-    html += '</div>';
-    container.innerHTML = html;
-
-    // Sinkronkan juga progres Misi Harian di kolom kanan halaman Quiz
-    const mBar = document.getElementById('duo-side-mission-bar');
-    const mText = document.getElementById('duo-side-mission-text');
-    const xBar = document.getElementById('duo-side-xp-bar');
-    const xText = document.getElementById('duo-side-xp-text');
-    const doneCount = Math.min(duolingoQuizState.dailyQuizzesDone, 1);
-    const xpCount = Math.min(duolingoQuizState.dailyQuizXp, 50);
-    if (mBar) mBar.style.width = (doneCount * 100) + '%';
-    if (mText) mText.textContent = doneCount + ' / 1';
-    if (xBar) xBar.style.width = Math.round((xpCount / 50) * 100) + '%';
-    if (xText) xText.textContent = xpCount + ' / 50';
-}
-
-// Helper mengambil objek level aktif (berisi 5 pertanyaan)
-function getActiveDuolingoLevel() {
-    const unit = duolingoUnits[duolingoQuizState.topicKey] || duolingoUnits.kpk_fpb;
-    return unit.levels[duolingoQuizState.levelIndex] || unit.levels[0];
-}
-
-// LANGKAH 1 PERPINDAHAN LAYAR: Jalur Quiz / Dashboard --> Layar Mode Game Fullscreen (#view-quiz-game)
-function startDuolingoQuiz(topicKey, levelIdx) {
-    const validKey = (topicKey && duolingoUnits[topicKey]) ? topicKey : 'kpk_fpb';
-    const unit = duolingoUnits[validKey];
-    const safeLevelIdx = (typeof levelIdx === 'number' && unit.levels[levelIdx]) ? levelIdx : 0;
-    const selectedLevel = unit.levels[safeLevelIdx];
-
-    // Reset state kuis ke soal ke-1 dari 5 soal pada bulatan ini
-    duolingoQuizState.activeUnitKey = validKey;
-    duolingoQuizState.topicKey = validKey;
-    duolingoQuizState.levelIndex = safeLevelIdx;
-    duolingoQuizState.currentIndex = 0;
-    duolingoQuizState.sessionXp = 0;
-    duolingoQuizState.correctCount = 0;
-    duolingoQuizState.answered = false;
-    duolingoQuizState.rewardSaved = false;
-
-    const topicLabel = document.getElementById('dq-topic-label');
-    const levelBadge = document.getElementById('dq-level-badge');
-    const sessionXpEl = document.getElementById('dq-session-xp');
-    if (topicLabel) topicLabel.textContent = selectedLevel.label + ' · ' + selectedLevel.title;
-    if (levelBadge) levelBadge.textContent = selectedLevel.label;
-    if (sessionXpEl) sessionXpEl.textContent = '+0 XP';
-
-    // Tampilkan Stage Pertanyaan, sembunyikan Stage Selesai (.hidden)
-    const qStage = document.getElementById('dq-question-stage');
-    const fStage = document.getElementById('dq-finish-stage');
-    if (qStage) {
-        qStage.classList.remove('hidden');
-        qStage.style.display = 'block';
-    }
-    if (fStage) {
-        fStage.classList.add('hidden');
-        fStage.style.display = 'none';
-    }
-
-    // SEMBUNYIKAN Sidebar & Dashboard Siswa (.hidden), TAMPILKAN Layar Mode Game!
-    switchView('quiz-game');
-
-    // Render soal ke-1 dari 5
-    renderDuolingoQuestion();
-}
-
-// LANGKAH 2: Render Soal Aktif, Progress Bar (Soal ke-X dari 5), dan 3 Pilihan Ganda Besar (Warna Teks Gelap Jelas!)
-function renderDuolingoQuestion() {
-    const lvl = getActiveDuolingoLevel();
-    const total = lvl.questions.length;
-    const idx = duolingoQuizState.currentIndex;
-    const q = lvl.questions[idx];
-
-    duolingoQuizState.answered = false;
-
-    const percent = Math.round(((idx + 1) / total) * 100);
-    const fillEl = document.getElementById('dq-progress-fill');
-    const progressTextEl = document.getElementById('dq-progress-text');
-    const qChipEl = document.getElementById('dq-q-chip');
-    const qTextEl = document.getElementById('dq-question-text');
-    const xpPopupEl = document.getElementById('dq-xp-popup');
-    const feedbackEl = document.getElementById('dq-feedback-box');
-    const nextBtnEl = document.getElementById('dq-next-btn');
-
-    if (fillEl) fillEl.style.width = percent + '%';
-    if (progressTextEl) progressTextEl.textContent = 'Soal ' + (idx + 1) + ' dari ' + total;
-    if (qChipEl) qChipEl.textContent = 'Pertanyaan ' + (idx + 1) + ' dari ' + total;
-    if (qTextEl) {
-        qTextEl.textContent = q.question;
-        qTextEl.style.color = '#18181B';
-    }
-    if (xpPopupEl) xpPopupEl.textContent = '';
-
-    if (feedbackEl) {
-        feedbackEl.classList.add('hidden');
-        feedbackEl.style.display = 'none';
-    }
-    if (nextBtnEl) {
-        nextBtnEl.classList.add('hidden');
-        nextBtnEl.style.display = 'none';
-        nextBtnEl.textContent = (idx + 1 < total) ? 'Lanjut ➔' : 'Lihat Hasil Kuis 🏆';
-    }
-
-    // Render 3 tombol pilihan ganda besar (A, B, C) dengan warna teks #18181B & border #E4E4E7 yang tegas & jelas!
-    const optionsContainer = document.getElementById('dq-options-container');
-    if (optionsContainer) {
-        const letters = ['A', 'B', 'C'];
-        optionsContainer.innerHTML = q.options.map((optText, optIdx) => {
-            return '<button type="button" id="dq-opt-' + optIdx + '" onclick="selectDuolingoAnswer(' + optIdx + ')" class="btn btn-outline dq-choice-btn" style="width:100%; justify-content:flex-start; padding: 16px 20px; font-size: 17px; font-weight: 800; border-radius: 16px; border: 2px solid #E4E4E7; background: #FFFFFF; color: #18181B; gap: 14px; text-align:left;">'
-                + '<span id="dq-opt-badge-' + optIdx + '" style="width: 38px; height: 38px; border-radius: 50%; background: #F5F3FF; color: #6344E8; border: 1.5px solid #DDD6FE; display:inline-flex; align-items:center; justify-content:center; font-size: 15px; font-weight: 800; flex-shrink:0;">' + letters[optIdx] + '</span>'
-                + '<span id="dq-opt-text-' + optIdx + '" style="color: #18181B; font-size: 17px; font-weight: 800;">' + optText + '</span>'
-                + '</button>';
-        }).join('');
-    }
-
-    // Animasi Fade-In & Slide-Up halus pada kartu soal setiap pindah pertanyaan
-    const qCardEl = document.getElementById('dq-question-card');
-    triggerFadeSlideUp(qCardEl);
-}
-
-// LANGKAH 3: Cek Jawaban Siswa (Benar -> HIJAU + "+10 XP", Salah -> MERAH, lalu muncul tombol "Lanjut")
-function selectDuolingoAnswer(choiceIdx) {
-    if (duolingoQuizState.answered) return;
-    duolingoQuizState.answered = true;
-
-    const lvl = getActiveDuolingoLevel();
-    const q = lvl.questions[duolingoQuizState.currentIndex];
-    const isCorrect = (choiceIdx === q.correctIndex);
-
-    for (let i = 0; i < q.options.length; i++) {
-        const btn = document.getElementById('dq-opt-' + i);
-        if (btn) {
-            btn.disabled = true;
-            btn.style.cursor = 'default';
-        }
-    }
-
-    const clickedBtn = document.getElementById('dq-opt-' + choiceIdx);
-    const clickedText = document.getElementById('dq-opt-text-' + choiceIdx);
-    const correctBtn = document.getElementById('dq-opt-' + q.correctIndex);
-    const xpPopupEl = document.getElementById('dq-xp-popup');
-    const sessionXpEl = document.getElementById('dq-session-xp');
-    const feedbackEl = document.getElementById('dq-feedback-box');
-    const nextBtnEl = document.getElementById('dq-next-btn');
-
-    if (isCorrect) {
-        duolingoQuizState.sessionXp += 10;
-        duolingoQuizState.correctCount += 1;
-
-        if (clickedBtn) {
-            clickedBtn.style.background = '#10B981';
-            clickedBtn.style.borderColor = '#059669';
-            clickedBtn.style.color = '#FFFFFF';
-        }
-        if (clickedText) clickedText.style.color = '#FFFFFF';
-        if (xpPopupEl) xpPopupEl.textContent = '✨ +10 XP!';
-        if (sessionXpEl) sessionXpEl.textContent = '+' + duolingoQuizState.sessionXp + ' XP';
-
-        if (feedbackEl) {
-            feedbackEl.classList.remove('hidden');
-            feedbackEl.style.display = 'block';
-            feedbackEl.style.background = '#ECFDF5';
-            feedbackEl.style.color = '#065F46';
-            feedbackEl.style.border = '1.5px solid #A7F3D0';
-            feedbackEl.innerHTML = '🎉 Hebat! Jawaban Benar · <strong>+10 XP</strong><div style="font-size:12.5px; font-weight:600; margin-top:4px; color:#047857;">' + q.explanation + '</div>';
-        }
-    } else {
-        if (clickedBtn) {
-            clickedBtn.style.background = '#EF4444';
-            clickedBtn.style.borderColor = '#DC2626';
-            clickedBtn.style.color = '#FFFFFF';
-        }
-        if (clickedText) clickedText.style.color = '#FFFFFF';
-        if (correctBtn) {
-            correctBtn.style.borderColor = '#10B981';
-            correctBtn.style.background = '#ECFDF5';
-        }
-        if (xpPopupEl) xpPopupEl.textContent = 'Tetap semangat! 💪';
-
-        if (feedbackEl) {
-            feedbackEl.classList.remove('hidden');
-            feedbackEl.style.display = 'block';
-            feedbackEl.style.background = '#FEF2F2';
-            feedbackEl.style.color = '#991B1B';
-            feedbackEl.style.border = '1.5px solid #FECACA';
-            feedbackEl.innerHTML = '❌ Kurang tepat! Jawaban benarnya adalah <strong>' + q.options[q.correctIndex] + '</strong>.<div style="font-size:12.5px; font-weight:600; margin-top:4px; color:#991B1B;">' + q.explanation + '</div>';
-        }
-    }
-
-    if (nextBtnEl) {
-        nextBtnEl.classList.remove('hidden');
-        nextBtnEl.style.display = 'inline-flex';
-    }
-}
-
-// LANGKAH 4: Tombol "Lanjut" -> Pindah ke soal berikutnya atau Layar "Kuis Selesai!"
-function nextDuolingoQuestion() {
-    const lvl = getActiveDuolingoLevel();
-    if (duolingoQuizState.currentIndex + 1 < lvl.questions.length) {
-        duolingoQuizState.currentIndex += 1;
-        renderDuolingoQuestion();
-    } else {
-        showDuolingoFinishScreen();
-    }
-}
-
-// LANGKAH 5 PERPINDAHAN LAYAR: Soal ke-5 Selesai --> Layar "Kuis Selesai!" (#dq-finish-stage)
-async function showDuolingoFinishScreen() {
-    const lvl = getActiveDuolingoLevel();
-    const total = lvl.questions.length;
-    const score = Math.round((duolingoQuizState.correctCount / total) * 100);
-    const earnedXp = duolingoQuizState.sessionXp;
-    const earnedCoins = duolingoQuizState.correctCount >= 3 ? 20 : 10;
-
-    const qStage = document.getElementById('dq-question-stage');
-    const fStage = document.getElementById('dq-finish-stage');
-    if (qStage) {
-        qStage.classList.add('hidden');
-        qStage.style.display = 'none';
-    }
-    if (fStage) {
-        fStage.classList.remove('hidden');
-        fStage.style.display = 'block';
-        triggerFadeSlideUp(fStage);
-    }
-
-    // Tandai bulatan level ini selesai (✓) dan simpan progres
-    const nodeKey = duolingoQuizState.topicKey + '_' + duolingoQuizState.levelIndex;
-    duolingoQuizState.completedNodes[nodeKey] = true;
-    duolingoQuizState.dailyQuizzesDone += 1;
-    duolingoQuizState.dailyQuizXp += earnedXp;
-    saveDuoProgress();
-
-    // Update progres Misi Harian di Beranda
-    const missionBar = document.getElementById('mission-quiz-bar');
-    const missionStatus = document.getElementById('mission-quiz-status');
-    const missionBadge = document.getElementById('mission-quiz-badge');
-    const continueBar = document.getElementById('beranda-continue-bar');
-    if (missionBar) missionBar.style.width = '100%';
-    if (missionStatus) missionStatus.textContent = '✓ Misi Harian tercapai! ' + duolingoQuizState.dailyQuizzesDone + ' Quiz selesai hari ini.';
-    if (missionBadge) {
-        missionBadge.className = 'badge-pill badge-success';
-        missionBadge.textContent = '✓ Selesai';
-    }
-    if (continueBar) continueBar.style.width = '100%';
-
-    const badgeEl = document.getElementById('dq-finish-badge');
-    const scoreEl = document.getElementById('dq-final-score');
-    const correctEl = document.getElementById('dq-final-correct');
-    const xpEl = document.getElementById('dq-final-xp');
-    const coinsEl = document.getElementById('dq-final-coins');
-    const subtitleEl = document.getElementById('dq-finish-subtitle');
-
-    if (badgeEl) badgeEl.textContent = '🎉 ' + lvl.label + ' (' + lvl.title + ') Selesai!';
-    if (scoreEl) scoreEl.textContent = score + ' / 100';
-    if (correctEl) correctEl.textContent = duolingoQuizState.correctCount + ' dari ' + total + ' Benar';
-    if (xpEl) xpEl.textContent = '+' + earnedXp + ' XP';
-    if (coinsEl) coinsEl.textContent = '+' + earnedCoins + ' 🪙';
-    if (subtitleEl) {
-        subtitleEl.textContent = score >= 80
-            ? 'Luar biasa! Bulatan ' + lvl.label + ' berhasil kamu taklukkan!'
-            : 'Bagus sekali! Terus berlatih agar skormu mencapai 100!';
-    }
-
-    // Tambahkan XP & Koin ke profil siswa + simpan permanen ke localStorage & Supabase
-    if (!duolingoQuizState.rewardSaved) {
-        duolingoQuizState.rewardSaved = true;
-        state.student.xp += earnedXp;
-        state.student.coins += earnedCoins;
-        saveToStorage();
-        refreshAllUI();
-        await syncProfileToSupabase();
-    }
-}
-
-// LANGKAH 6A: Tombol "X" -> Keluar kembali ke Jalur Quiz
-function exitDuolingoQuiz() {
-    switchView('student');
-    switchStudentLmsTab('quiz');
-    showToast('Kembali ke Jalur Quiz.');
-}
-
-// LANGKAH 6B: Tombol "Kembali ke Jalur Quiz" di layar "Kuis Selesai!"
-function finishDuolingoQuizToDashboard() {
-    switchView('student');
-    switchStudentLmsTab('quiz');
-    refreshAllUI();
-    showToast('🏆 Kuis selesai! +' + duolingoQuizState.sessionXp + ' XP telah ditambahkan ke profilmu!');
-}
-
-// Bonus: Tombol "Main Lagi" di layar Kuis Selesai
-function replayCurrentDuolingoQuiz() {
-    startDuolingoQuiz(duolingoQuizState.topicKey, duolingoQuizState.levelIndex);
-}
+// (Engine Kurikulum Kelas 4-6 SD & Quiz Duolingo dimuat dari generator/duolingo_engine.js)
 
 
 /* =========================================================================
@@ -6512,6 +5807,708 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 </script>
 
+
+<script>
+// generator/duolingo_engine.js
+// =========================================================================
+// ENGINE KURIKULUM DINAMIS (KELAS 4, 5, 6 SD) + MATERI + JALUR BULAT DUOLINGO
+// - Mendukung seluruh 24 Bab & 93 Bulatan Sub-Bab × 5 Soal (= 465 Soal Asli!)
+// - Otomatis menyesuaikan Kelas Siswa, plus bisa ganti Kelas 4/5/6 dengan 1 klik!
+// =========================================================================
+
+const duolingoQuizState = {
+    activeGrade: 'Kelas 5 SD',
+    activeChapterId: 'k5_b2',
+    topicKey: 'k5_b2',
+    levelIndex: 0,
+    currentIndex: 0,
+    sessionXp: 0,
+    correctCount: 0,
+    answered: false,
+    rewardSaved: false,
+    completedNodes: {},   // contoh: { 'k5_b2_0': true }
+    claimedChests: {},    // contoh: { 'k5_b2': true }
+    dailyQuizzesDone: 0,
+    dailyQuizXp: 0,
+    gradeInitialized: false
+};
+
+// Muat progres bulatan selesai dari localStorage
+try {
+    const savedDuo = localStorage.getItem('mv_duo_progress_v2');
+    if (savedDuo) {
+        const parsedDuo = JSON.parse(savedDuo);
+        if (parsedDuo.completedNodes) duolingoQuizState.completedNodes = parsedDuo.completedNodes;
+        if (parsedDuo.claimedChests) duolingoQuizState.claimedChests = parsedDuo.claimedChests;
+        if (typeof parsedDuo.dailyQuizzesDone === 'number') duolingoQuizState.dailyQuizzesDone = parsedDuo.dailyQuizzesDone;
+        if (typeof parsedDuo.dailyQuizXp === 'number') duolingoQuizState.dailyQuizXp = parsedDuo.dailyQuizXp;
+    }
+} catch (e) {}
+
+function saveDuoProgress() {
+    try {
+        localStorage.setItem('mv_duo_progress_v2', JSON.stringify({
+            completedNodes: duolingoQuizState.completedNodes,
+            claimedChests: duolingoQuizState.claimedChests,
+            dailyQuizzesDone: duolingoQuizState.dailyQuizzesDone,
+            dailyQuizXp: duolingoQuizState.dailyQuizXp
+        }));
+    } catch (e) {}
+}
+
+function getCurriculumData(grade) {
+    const all = window.MATHVERSE_CURRICULUM || {};
+    return all[grade] || all['Kelas 5 SD'] || all['Kelas 4 SD'];
+}
+
+function getDefaultChapterForGrade(grade) {
+    if (grade === 'Kelas 4 SD') return 'k4_b1';
+    if (grade === 'Kelas 6 SD') return 'k6_b1';
+    return 'k5_b2'; // Default Kelas 5 SD: Bab 2 KPK dan FPB
+}
+
+function findChapterById(chapterId) {
+    const aliases = {
+        kpk_fpb: 'k5_b2',
+        pecahan: 'k4_b6',
+        bangun_ruang: 'k6_b3'
+    };
+    const targetId = aliases[chapterId] || chapterId;
+    const all = window.MATHVERSE_CURRICULUM || {};
+    const grades = Object.keys(all);
+    for (let g = 0; g < grades.length; g++) {
+        const gradeObj = all[grades[g]];
+        if (gradeObj && Array.isArray(gradeObj.chapters)) {
+            const found = gradeObj.chapters.find(c => c.id === targetId);
+            if (found) return { grade: grades[g], chapter: found };
+        }
+    }
+    const fallbackGrade = getCurriculumData(duolingoQuizState.activeGrade);
+    return { grade: fallbackGrade.grade, chapter: fallbackGrade.chapters[0] };
+}
+
+function syncCurriculumWithStudentGrade(force) {
+    const studentGrade = (typeof state !== 'undefined' && state.student && state.student.grade) ? state.student.grade : 'Kelas 5 SD';
+    if (force || !duolingoQuizState.gradeInitialized) {
+        duolingoQuizState.gradeInitialized = true;
+        duolingoQuizState.activeGrade = studentGrade;
+        duolingoQuizState.activeChapterId = getDefaultChapterForGrade(studentGrade);
+    }
+}
+
+// Pilih Kelas (Kelas 4 SD / Kelas 5 SD / Kelas 6 SD) di halaman Materi & Quiz
+function selectCurriculumGrade(grade) {
+    if (!window.MATHVERSE_CURRICULUM || !window.MATHVERSE_CURRICULUM[grade]) return;
+    duolingoQuizState.gradeInitialized = true;
+    duolingoQuizState.activeGrade = grade;
+    duolingoQuizState.activeChapterId = getDefaultChapterForGrade(grade);
+
+    updateGradeSelectorButtons();
+    renderMateriGrid();
+    renderDuolingoPath();
+    updateBerandaContinueBanner();
+}
+
+function updateGradeSelectorButtons() {
+    const gradeMap = [
+        { grade: 'Kelas 4 SD', num: '4' },
+        { grade: 'Kelas 5 SD', num: '5' },
+        { grade: 'Kelas 6 SD', num: '6' }
+    ];
+    gradeMap.forEach(item => {
+        const isSelected = (duolingoQuizState.activeGrade === item.grade);
+        ['materi-grade-btn-' + item.num, 'quiz-grade-btn-' + item.num].forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) {
+                if (isSelected) {
+                    btn.classList.remove('btn-outline');
+                    btn.classList.add('btn-primary');
+                } else {
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('btn-outline');
+                }
+            }
+        });
+    });
+}
+
+// Update Banner "Lanjutkan Belajar" di Halaman Beranda sesuai Kelas & Bab Aktif
+function updateBerandaContinueBanner() {
+    const found = findChapterById(duolingoQuizState.activeChapterId);
+    if (!found || !found.chapter) return;
+    const ch = found.chapter;
+
+    const titleEl = document.getElementById('beranda-continue-title');
+    const descEl = document.getElementById('beranda-continue-desc');
+    const btnEl = document.getElementById('beranda-continue-quiz-btn');
+
+    if (titleEl) titleEl.textContent = ch.bab + ': ' + ch.title + ' (' + found.grade + ')';
+    if (descEl) descEl.innerHTML = ch.desc + ' Selesaikan <strong>' + ch.subChapters.length + ' bulatan Quiz</strong> (5 soal/bulatan) untuk meraih bonus XP &amp; Koin!';
+    if (btnEl) btnEl.textContent = 'Mulai Quiz ' + ch.title + ' 🚀';
+}
+
+function startActiveChapterQuiz() {
+    syncCurriculumWithStudentGrade(false);
+    startDuolingoQuiz(duolingoQuizState.activeChapterId, 0);
+}
+
+// =========================================================================
+// RENDER MENU MATERI (MENAMPILKAN SEMUA BAB & SUB-BAB SESUAI KELAS)
+// =========================================================================
+function renderMateriGrid() {
+    syncCurriculumWithStudentGrade(false);
+    updateGradeSelectorButtons();
+
+    const grid = document.getElementById('materi-chapters-grid');
+    if (!grid) return;
+
+    const gradeData = getCurriculumData(duolingoQuizState.activeGrade);
+    if (!gradeData) return;
+
+    const subTitle = document.getElementById('materi-grade-subtitle');
+    if (subTitle) {
+        const totalSub = gradeData.chapters.reduce((acc, c) => acc + c.subChapters.length, 0);
+        subTitle.textContent = gradeData.grade + ' · ' + gradeData.chapters.length + ' Bab Lengkap (' + totalSub + ' Sub-Bab · ' + (totalSub * 5) + ' Soal Quiz).';
+    }
+
+    grid.innerHTML = gradeData.chapters.map((ch, idx) => {
+        const isCurrent = (ch.id === duolingoQuizState.activeChapterId);
+        const subListHtml = ch.subChapters.map(sub => {
+            return '<li style="font-size:12px; color:#52525B; line-height:1.45; display:flex; align-items:flex-start; gap:6px;">'
+                + '<span style="color:#6344E8; font-weight:800; flex-shrink:0;">' + sub.code + '.</span>'
+                + '<span>' + sub.title + '</span>'
+                + '</li>';
+        }).join('');
+
+        return '<div class="mv-card quiz-card-interactive" style="padding: 20px; display:flex; flex-direction:column; justify-content:space-between; gap: 14px; border: ' + (isCurrent ? '2px solid #6344E8' : '1.5px solid #E4E4E7') + '; background: ' + (isCurrent ? 'linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 100%)' : '#FFFFFF') + ';">'
+            + '<div>'
+            + '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">'
+            + '<div style="width: 48px; height: 48px; border-radius: 14px; background: #F5F3FF; border: 1.5px solid #DDD6FE; display:flex; align-items:center; justify-content:center; font-size: 24px;">' + ch.icon + '</div>'
+            + '<span class="badge-pill ' + (isCurrent ? 'badge-purple-soft' : 'badge-yellow') + '" style="font-size: 10.5px; font-weight: 800;">' + ch.bab + ' · ' + ch.subChapters.length + ' Sub-Bab</span>'
+            + '</div>'
+            + '<h3 style="font-size: 17px; font-weight: 800; color: #18181B; margin: 0 0 8px 0;">' + ch.title + '</h3>'
+            + '<ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:4px;">' + subListHtml + '</ul>'
+            + '</div>'
+            + '<div style="display:flex; gap: 8px; flex-wrap:wrap; padding-top: 8px; border-top: 1px solid #F4F4F5;">'
+            + '<button type="button" onclick="openChapterGuide(\'' + ch.id + '\')" class="btn btn-primary quiz-action-btn" style="flex:1; padding: 9px 10px; font-size: 12px; font-weight: 800; border-radius: 12px;">📖 Baca Materi</button>'
+            + '<button type="button" onclick="openChapterVideo(\'' + ch.id + '\')" class="btn btn-outline quiz-action-btn" style="padding: 9px 10px; font-size: 12px; font-weight: 700; border-radius: 12px;">🎬 Video</button>'
+            + '<button type="button" onclick="openChapterQuizPath(\'' + ch.id + '\')" class="btn btn-yellow quiz-action-btn" style="padding: 9px 12px; font-size: 12px; font-weight: 800; border-radius: 12px;">🎯 Quiz</button>'
+            + '</div>'
+            + '</div>';
+    }).join('');
+}
+
+// Buka Modal Bacaan (Buku Panduan) untuk Bab tertentu
+function openChapterGuide(chapterId) {
+    const found = findChapterById(chapterId);
+    if (!found || !found.chapter) return;
+    const ch = found.chapter;
+
+    duolingoQuizState.activeGrade = found.grade;
+    duolingoQuizState.activeChapterId = ch.id;
+
+    const tagTitle = document.getElementById('modal-reading-tag-title');
+    const illu = document.getElementById('modal-reading-illustration');
+    const heading = document.getElementById('modal-reading-heading');
+    const story = document.getElementById('modal-reading-story');
+
+    if (tagTitle) tagTitle.textContent = found.grade + ' · ' + ch.bab + ' — ' + ch.title;
+    if (illu) illu.innerHTML = '<div style="font-size:52px;">' + ch.icon + '</div>';
+    if (heading) heading.textContent = ch.bab + ': ' + ch.title;
+    if (story) story.innerHTML = ch.guide;
+
+    const modal = document.getElementById('modal-reading');
+    if (modal) modal.style.display = 'flex';
+
+    // Update progres Misi Harian Membaca Materi
+    const readBar = document.getElementById('mission-read-bar');
+    const readStatus = document.getElementById('mission-read-status');
+    const readBadge = document.getElementById('mission-read-badge');
+    if (readBar) readBar.style.width = '100%';
+    if (readStatus) readStatus.textContent = '✓ Misi tercapai! Kamu sudah membaca rangkuman ' + ch.title + '.';
+    if (readBadge) {
+        readBadge.className = 'badge-pill badge-success';
+        readBadge.textContent = '✓ Selesai';
+    }
+}
+
+function openCurrentUnitGuide() {
+    syncCurriculumWithStudentGrade(false);
+    openChapterGuide(duolingoQuizState.activeChapterId);
+}
+
+// Buka Video Pembahasan untuk Bab tertentu (Cek Premium / Xendit)
+function openChapterVideo(chapterId) {
+    const found = findChapterById(chapterId);
+    if (state.student.plan === 'premium') {
+        const ch = found.chapter;
+        const vidTitle = document.getElementById('modal-video-title');
+        const vidHost = document.getElementById('modal-video-host');
+        if (vidTitle) vidTitle.textContent = 'Video Pembahasan ' + found.grade + ' — ' + ch.bab + ': ' + ch.title;
+        if (vidHost) vidHost.textContent = found.grade === 'Kelas 4 SD' ? 'Kak Mourin Aulia' : (found.grade === 'Kelas 6 SD' ? 'Kak Firda Nabila' : 'Kak Farhana Wahidiyah');
+        const modal = document.getElementById('modal-video');
+        if (modal) modal.style.display = 'flex';
+    } else {
+        showToast('⚠️ Video pembahasan eksklusif hanya untuk paket Premium. Silakan berlangganan via Xendit!');
+        openUpgradeModal();
+    }
+}
+
+// Dari tab Materi -> Langsung buka Jalur Bulat Duolingo untuk Bab yang diklik
+function openChapterQuizPath(chapterId) {
+    const found = findChapterById(chapterId);
+    if (found && found.chapter) {
+        duolingoQuizState.gradeInitialized = true;
+        duolingoQuizState.activeGrade = found.grade;
+        duolingoQuizState.activeChapterId = found.chapter.id;
+    }
+    switchStudentLmsTab('quiz');
+    renderDuolingoPath();
+}
+
+function selectDuolingoChapter(chapterId) {
+    const found = findChapterById(chapterId);
+    if (found && found.chapter) {
+        duolingoQuizState.activeGrade = found.grade;
+        duolingoQuizState.activeChapterId = found.chapter.id;
+    }
+    renderDuolingoPath();
+    updateBerandaContinueBanner();
+}
+
+// Klaim Peti Harta Karun di tengah jalur bulat Duolingo
+async function claimDuolingoChest(chapterId) {
+    if (duolingoQuizState.claimedChests[chapterId]) {
+        showToast('🎁 Peti hadiah Bab ini sudah kamu klaim!');
+        return;
+    }
+    duolingoQuizState.claimedChests[chapterId] = true;
+    state.student.coins += 30;
+    saveDuoProgress();
+    saveToStorage();
+    refreshAllUI();
+    renderDuolingoPath();
+    await syncProfileToSupabase();
+    showToast('🎉 Peti Harta Karun terbuka! Kamu mendapat +30 Koin 🪙!');
+}
+
+// =========================================================================
+// RENDER MENU QUIZ: JALUR BULAT BERKELOK GAYA DUOLINGO (SETIAP BULATAN = 5 SOAL)
+// =========================================================================
+function renderDuolingoPath() {
+    syncCurriculumWithStudentGrade(false);
+    updateGradeSelectorButtons();
+    updateBerandaContinueBanner();
+
+    const container = document.getElementById('duo-path-container');
+    const babPillsEl = document.getElementById('duo-bab-pills');
+    if (!container) return;
+
+    const gradeData = getCurriculumData(duolingoQuizState.activeGrade);
+    if (!gradeData) return;
+
+    // Pastikan activeChapterId milik activeGrade
+    let ch = gradeData.chapters.find(c => c.id === duolingoQuizState.activeChapterId);
+    if (!ch) {
+        ch = gradeData.chapters[0];
+        duolingoQuizState.activeChapterId = ch.id;
+    }
+
+    // 1. Render Pill Pilihan Bab (Bab 1, Bab 2, ..., Bab 8/9/7)
+    if (babPillsEl) {
+        babPillsEl.innerHTML = gradeData.chapters.map(item => {
+            const isAct = (item.id === ch.id);
+            return '<button type="button" onclick="selectDuolingoChapter(\'' + item.id + '\')" class="btn ' + (isAct ? 'btn-yellow' : 'btn-outline') + ' quiz-action-btn" style="padding: 7px 14px; font-size: 12px; font-weight: 800; border-radius: 999px; ' + (isAct ? 'color:#18181B;' : '') + '">'
+                + item.icon + ' ' + item.bab + ': ' + item.title
+                + '</button>';
+        }).join('');
+    }
+
+    // 2. Update Banner Unit Ungu di atas Jalur Bulat
+    const subEl = document.getElementById('duo-unit-sub');
+    const titleEl = document.getElementById('duo-unit-title');
+    const summaryPill = document.getElementById('duo-bab-summary-pill');
+    const totalQuestions = ch.subChapters.length * 5;
+    if (subEl) subEl.textContent = '← ' + gradeData.grade.toUpperCase() + ' · ' + ch.bab.toUpperCase() + ' · ' + ch.subChapters.length + ' BULATAN (' + totalQuestions + ' SOAL)';
+    if (titleEl) titleEl.textContent = ch.title;
+    if (summaryPill) summaryPill.textContent = '⭐ ' + ch.subChapters.length + ' Bulatan · 5 Soal/Bulatan';
+
+    // 3. Tentukan bulatan aktif (bulatan pertama yang belum selesai)
+    let activeIdx = 0;
+    for (let i = 0; i < ch.subChapters.length; i++) {
+        if (!duolingoQuizState.completedNodes[ch.id + '_' + i]) {
+            activeIdx = i;
+            break;
+        }
+        activeIdx = ch.subChapters.length - 1;
+    }
+
+    // 4. Offset S-Curve berkelok gaya Duolingo (mendukung 2 hingga 9 bulatan per bab!)
+    const offsets = [0, 62, 92, 46, -42, -84, -46, 36, 76];
+    const chestAfterIdx = Math.min(2, Math.max(0, Math.floor(ch.subChapters.length / 2) - 1));
+    const mascotIdx = Math.min(1, ch.subChapters.length - 1);
+
+    let html = '<div style="display:flex; flex-direction:column; align-items:center; gap: 22px; position:relative;">';
+
+    ch.subChapters.forEach((sub, idx) => {
+        const nodeId = ch.id + '_' + idx;
+        const isDone = Boolean(duolingoQuizState.completedNodes[nodeId]);
+        const isActive = (idx === activeIdx && !isDone);
+        const shiftX = offsets[idx % offsets.length];
+
+        let bg = '#E5E7EB';
+        let shadow = '#CBD5E1';
+        let textColor = '#52525B';
+        let ringStyle = '';
+        let startBubbleHtml = '';
+
+        if (isDone) {
+            bg = '#FFCE47';
+            shadow = '#D9A404';
+            textColor = '#18181B';
+        } else if (isActive) {
+            bg = '#6344E8';
+            shadow = '#4326B0';
+            textColor = '#FFFFFF';
+            ringStyle = 'box-shadow: 0 0 0 8px rgba(99,68,232,0.16), 0 8px 0 ' + shadow + ';';
+            startBubbleHtml = '<div class="duo-start-bubble" style="position:relative; background:#FFFFFF; color:#6344E8; font-weight:800; font-size:13px; letter-spacing:0.6px; padding:7px 16px; border-radius:12px; border:2px solid #DDD6FE; box-shadow: 0 4px 12px rgba(99,68,232,0.16); margin-bottom:10px;">MULAI</div>';
+        }
+
+        const boxShadowStyle = ringStyle || ('box-shadow: 0 8px 0 ' + shadow + ';');
+
+        const mascotHtml = idx === mascotIdx
+            ? '<div style="position:absolute; left: 6px; top: 50%; transform: translateY(-50%); text-align:center; pointer-events:none;">'
+              + '<div style="font-size: 54px; line-height:1; filter: drop-shadow(0 8px 12px rgba(99,68,232,0.22));">🦉</div>'
+              + '<div style="background:#FFFBEB; color:#92400E; border:1.5px solid #FDE68A; font-size:10.5px; font-weight:800; padding:3px 10px; border-radius:999px; margin-top:4px;">Ayo semangat!</div>'
+              + '</div>'
+            : '';
+
+        html += '<div style="width:100%; display:flex; justify-content:center; position:relative;">'
+            + mascotHtml
+            + '<div style="transform: translateX(' + shiftX + 'px); display:flex; flex-direction:column; align-items:center; max-width: 240px;">'
+            + startBubbleHtml
+            + '<button type="button" onclick="startDuolingoQuiz(\'' + ch.id + '\', ' + idx + ')" class="duo-node-btn" title="Mulai ' + sub.code + '. ' + sub.title + ' (5 Soal)" style="width: 82px; height: 82px; border-radius: 50%; border: 4px solid #FFFFFF; background: ' + bg + '; color: ' + textColor + '; font-size: 32px; display:flex; align-items:center; justify-content:center; ' + boxShadowStyle + '">'
+            + (isDone ? '✓' : (sub.icon || '⭐'))
+            + '</button>'
+            + '<div style="margin-top: 12px; text-align:center;">'
+            + '<div style="font-size: 13px; font-weight: 800; color: #18181B; line-height:1.3;">' + sub.code + '. ' + sub.title + '</div>'
+            + '<div style="font-size: 11px; font-weight: 700; color: ' + (isDone ? '#059669' : '#6344E8') + '; margin-top:2px;">' + (isDone ? '✓ Selesai · Main lagi (5 Soal)' : '5 Soal · +50 XP') + '</div>'
+            + '</div>'
+            + '</div>'
+            + '</div>';
+
+        // Sisipkan Peti Bonus Koin di tengah jalur (gaya Duolingo!)
+        if (idx === chestAfterIdx && ch.subChapters.length >= 2) {
+            const chestDone = Boolean(duolingoQuizState.claimedChests[ch.id]);
+            html += '<div style="width:100%; display:flex; justify-content:center; margin: 4px 0;">'
+                + '<div style="transform: translateX(30px); display:flex; flex-direction:column; align-items:center;">'
+                + '<button type="button" onclick="claimDuolingoChest(\'' + ch.id + '\')" class="duo-node-btn" style="width: 74px; height: 64px; border-radius: 18px; border: 3px solid ' + (chestDone ? '#D1FAE5' : '#FDE68A') + '; background: ' + (chestDone ? '#ECFDF5' : '#FFFBEB') + '; font-size: 34px; display:flex; align-items:center; justify-content:center; box-shadow: 0 6px 0 ' + (chestDone ? '#6EE7B7' : '#F59E0B') + ';">'
+                + (chestDone ? '✨' : '🎁')
+                + '</button>'
+                + '<div style="font-size: 11.5px; font-weight: 800; color: ' + (chestDone ? '#059669' : '#B45309') + '; margin-top: 10px;">' + (chestDone ? 'Peti Terbuka (+30 🪙)' : 'Peti Bonus (+30 Koin)') + '</div>'
+                + '</div>'
+                + '</div>';
+        }
+    });
+
+    html += '</div>';
+    container.innerHTML = html;
+
+    // Sinkronkan progres Misi Harian di kolom kanan halaman Quiz
+    const mBar = document.getElementById('duo-side-mission-bar');
+    const mText = document.getElementById('duo-side-mission-text');
+    const xBar = document.getElementById('duo-side-xp-bar');
+    const xText = document.getElementById('duo-side-xp-text');
+    const doneCount = Math.min(duolingoQuizState.dailyQuizzesDone, 1);
+    const xpCount = Math.min(duolingoQuizState.dailyQuizXp, 50);
+    if (mBar) mBar.style.width = (doneCount * 100) + '%';
+    if (mText) mText.textContent = doneCount + ' / 1';
+    if (xBar) xBar.style.width = Math.round((xpCount / 50) * 100) + '%';
+    if (xText) xText.textContent = xpCount + ' / 50';
+}
+
+// Helper mengambil objek Sub-Bab aktif & mengubah format tuple soal menjadi objek bersih
+function getActiveDuolingoSubChapter() {
+    const found = findChapterById(duolingoQuizState.topicKey);
+    const ch = found.chapter;
+    const sub = ch.subChapters[duolingoQuizState.levelIndex] || ch.subChapters[0];
+    return { grade: found.grade, chapter: ch, subChapter: sub };
+}
+
+function getFormattedQuestion(rawTuple) {
+    if (Array.isArray(rawTuple)) {
+        return {
+            question: rawTuple[0],
+            options: rawTuple[1],
+            correctIndex: rawTuple[2],
+            explanation: rawTuple[3]
+        };
+    }
+    return rawTuple;
+}
+
+// =========================================================================
+// ALUR 2: MODE GAME FULLSCREEN QUIZ DUOLINGO (5 SOAL PER BULATAN)
+// =========================================================================
+function startDuolingoQuiz(chapterId, subIdx) {
+    const found = findChapterById(chapterId || duolingoQuizState.activeChapterId);
+    const ch = found.chapter;
+    const safeSubIdx = (typeof subIdx === 'number' && ch.subChapters[subIdx]) ? subIdx : 0;
+    const sub = ch.subChapters[safeSubIdx];
+
+    duolingoQuizState.activeGrade = found.grade;
+    duolingoQuizState.activeChapterId = ch.id;
+    duolingoQuizState.topicKey = ch.id;
+    duolingoQuizState.levelIndex = safeSubIdx;
+    duolingoQuizState.currentIndex = 0;
+    duolingoQuizState.sessionXp = 0;
+    duolingoQuizState.correctCount = 0;
+    duolingoQuizState.answered = false;
+    duolingoQuizState.rewardSaved = false;
+
+    const topicLabel = document.getElementById('dq-topic-label');
+    const levelBadge = document.getElementById('dq-level-badge');
+    const sessionXpEl = document.getElementById('dq-session-xp');
+    if (topicLabel) topicLabel.textContent = ch.bab + ' · ' + sub.code + '. ' + sub.title;
+    if (levelBadge) levelBadge.textContent = 'Level ' + (safeSubIdx + 1);
+    if (sessionXpEl) sessionXpEl.textContent = '+0 XP';
+
+    const qStage = document.getElementById('dq-question-stage');
+    const fStage = document.getElementById('dq-finish-stage');
+    if (qStage) {
+        qStage.classList.remove('hidden');
+        qStage.style.display = 'block';
+    }
+    if (fStage) {
+        fStage.classList.add('hidden');
+        fStage.style.display = 'none';
+    }
+
+    // Sembunyikan Sidebar & Dashboard (.hidden), tampilkan layar Mode Game penuh!
+    switchView('quiz-game');
+    renderDuolingoQuestion();
+}
+
+function renderDuolingoQuestion() {
+    const ctx = getActiveDuolingoSubChapter();
+    const total = ctx.subChapter.questions.length;
+    const idx = duolingoQuizState.currentIndex;
+    const q = getFormattedQuestion(ctx.subChapter.questions[idx]);
+
+    duolingoQuizState.answered = false;
+
+    const percent = Math.round(((idx + 1) / total) * 100);
+    const fillEl = document.getElementById('dq-progress-fill');
+    const progressTextEl = document.getElementById('dq-progress-text');
+    const qChipEl = document.getElementById('dq-q-chip');
+    const qTextEl = document.getElementById('dq-question-text');
+    const xpPopupEl = document.getElementById('dq-xp-popup');
+    const feedbackEl = document.getElementById('dq-feedback-box');
+    const nextBtnEl = document.getElementById('dq-next-btn');
+
+    if (fillEl) fillEl.style.width = percent + '%';
+    if (progressTextEl) progressTextEl.textContent = 'Soal ' + (idx + 1) + ' dari ' + total;
+    if (qChipEl) qChipEl.textContent = ctx.grade + ' · Pertanyaan ' + (idx + 1) + ' dari ' + total;
+    if (qTextEl) {
+        qTextEl.textContent = q.question;
+        qTextEl.style.color = '#18181B';
+    }
+    if (xpPopupEl) xpPopupEl.textContent = '';
+
+    if (feedbackEl) {
+        feedbackEl.classList.add('hidden');
+        feedbackEl.style.display = 'none';
+    }
+    if (nextBtnEl) {
+        nextBtnEl.classList.add('hidden');
+        nextBtnEl.style.display = 'none';
+        nextBtnEl.textContent = (idx + 1 < total) ? 'Lanjut ➔' : 'Lihat Hasil Kuis 🏆';
+    }
+
+    const optionsContainer = document.getElementById('dq-options-container');
+    if (optionsContainer) {
+        const letters = ['A', 'B', 'C'];
+        optionsContainer.innerHTML = q.options.map((optText, optIdx) => {
+            return '<button type="button" id="dq-opt-' + optIdx + '" onclick="selectDuolingoAnswer(' + optIdx + ')" class="btn btn-outline dq-choice-btn" style="width:100%; justify-content:flex-start; padding: 16px 20px; font-size: 17px; font-weight: 800; border-radius: 16px; border: 2px solid #E4E4E7; background: #FFFFFF; color: #18181B; gap: 14px; text-align:left;">'
+                + '<span id="dq-opt-badge-' + optIdx + '" style="width: 38px; height: 38px; border-radius: 50%; background: #F5F3FF; color: #6344E8; border: 1.5px solid #DDD6FE; display:inline-flex; align-items:center; justify-content:center; font-size: 15px; font-weight: 800; flex-shrink:0;">' + letters[optIdx] + '</span>'
+                + '<span id="dq-opt-text-' + optIdx + '" style="color: #18181B; font-size: 17px; font-weight: 800;">' + optText + '</span>'
+                + '</button>';
+        }).join('');
+    }
+
+    const qCardEl = document.getElementById('dq-question-card');
+    triggerFadeSlideUp(qCardEl);
+}
+
+function selectDuolingoAnswer(choiceIdx) {
+    if (duolingoQuizState.answered) return;
+    duolingoQuizState.answered = true;
+
+    const ctx = getActiveDuolingoSubChapter();
+    const q = getFormattedQuestion(ctx.subChapter.questions[duolingoQuizState.currentIndex]);
+    const isCorrect = (choiceIdx === q.correctIndex);
+
+    for (let i = 0; i < q.options.length; i++) {
+        const btn = document.getElementById('dq-opt-' + i);
+        if (btn) {
+            btn.disabled = true;
+            btn.style.cursor = 'default';
+        }
+    }
+
+    const clickedBtn = document.getElementById('dq-opt-' + choiceIdx);
+    const clickedText = document.getElementById('dq-opt-text-' + choiceIdx);
+    const correctBtn = document.getElementById('dq-opt-' + q.correctIndex);
+    const xpPopupEl = document.getElementById('dq-xp-popup');
+    const sessionXpEl = document.getElementById('dq-session-xp');
+    const feedbackEl = document.getElementById('dq-feedback-box');
+    const nextBtnEl = document.getElementById('dq-next-btn');
+
+    if (isCorrect) {
+        duolingoQuizState.sessionXp += 10;
+        duolingoQuizState.correctCount += 1;
+
+        if (clickedBtn) {
+            clickedBtn.style.background = '#10B981';
+            clickedBtn.style.borderColor = '#059669';
+            clickedBtn.style.color = '#FFFFFF';
+        }
+        if (clickedText) clickedText.style.color = '#FFFFFF';
+        if (xpPopupEl) xpPopupEl.textContent = '✨ +10 XP!';
+        if (sessionXpEl) sessionXpEl.textContent = '+' + duolingoQuizState.sessionXp + ' XP';
+
+        if (feedbackEl) {
+            feedbackEl.classList.remove('hidden');
+            feedbackEl.style.display = 'block';
+            feedbackEl.style.background = '#ECFDF5';
+            feedbackEl.style.color = '#065F46';
+            feedbackEl.style.border = '1.5px solid #A7F3D0';
+            feedbackEl.innerHTML = '🎉 Hebat! Jawaban Benar · <strong>+10 XP</strong><div style="font-size:12.5px; font-weight:600; margin-top:4px; color:#047857;">' + q.explanation + '</div>';
+        }
+    } else {
+        if (clickedBtn) {
+            clickedBtn.style.background = '#EF4444';
+            clickedBtn.style.borderColor = '#DC2626';
+            clickedBtn.style.color = '#FFFFFF';
+        }
+        if (clickedText) clickedText.style.color = '#FFFFFF';
+        if (correctBtn) {
+            correctBtn.style.borderColor = '#10B981';
+            correctBtn.style.background = '#ECFDF5';
+        }
+        if (xpPopupEl) xpPopupEl.textContent = 'Tetap semangat! 💪';
+
+        if (feedbackEl) {
+            feedbackEl.classList.remove('hidden');
+            feedbackEl.style.display = 'block';
+            feedbackEl.style.background = '#FEF2F2';
+            feedbackEl.style.color = '#991B1B';
+            feedbackEl.style.border = '1.5px solid #FECACA';
+            feedbackEl.innerHTML = '❌ Kurang tepat! Jawaban benarnya adalah <strong>' + q.options[q.correctIndex] + '</strong>.<div style="font-size:12.5px; font-weight:600; margin-top:4px; color:#991B1B;">' + q.explanation + '</div>';
+        }
+    }
+
+    if (nextBtnEl) {
+        nextBtnEl.classList.remove('hidden');
+        nextBtnEl.style.display = 'inline-flex';
+    }
+}
+
+function nextDuolingoQuestion() {
+    const ctx = getActiveDuolingoSubChapter();
+    if (duolingoQuizState.currentIndex + 1 < ctx.subChapter.questions.length) {
+        duolingoQuizState.currentIndex += 1;
+        renderDuolingoQuestion();
+    } else {
+        showDuolingoFinishScreen();
+    }
+}
+
+async function showDuolingoFinishScreen() {
+    const ctx = getActiveDuolingoSubChapter();
+    const total = ctx.subChapter.questions.length;
+    const score = Math.round((duolingoQuizState.correctCount / total) * 100);
+    const earnedXp = duolingoQuizState.sessionXp;
+    const earnedCoins = duolingoQuizState.correctCount >= 3 ? 20 : 10;
+
+    const qStage = document.getElementById('dq-question-stage');
+    const fStage = document.getElementById('dq-finish-stage');
+    if (qStage) {
+        qStage.classList.add('hidden');
+        qStage.style.display = 'none';
+    }
+    if (fStage) {
+        fStage.classList.remove('hidden');
+        fStage.style.display = 'block';
+        triggerFadeSlideUp(fStage);
+    }
+
+    // Tandai bulatan selesai (✓) dan simpan progres
+    const nodeKey = ctx.chapter.id + '_' + duolingoQuizState.levelIndex;
+    duolingoQuizState.completedNodes[nodeKey] = true;
+    duolingoQuizState.dailyQuizzesDone += 1;
+    duolingoQuizState.dailyQuizXp += earnedXp;
+    saveDuoProgress();
+
+    // Update progres Misi Harian di Beranda
+    const missionBar = document.getElementById('mission-quiz-bar');
+    const missionStatus = document.getElementById('mission-quiz-status');
+    const missionBadge = document.getElementById('mission-quiz-badge');
+    const continueBar = document.getElementById('beranda-continue-bar');
+    if (missionBar) missionBar.style.width = '100%';
+    if (missionStatus) missionStatus.textContent = '✓ Misi Harian tercapai! ' + duolingoQuizState.dailyQuizzesDone + ' Quiz selesai hari ini.';
+    if (missionBadge) {
+        missionBadge.className = 'badge-pill badge-success';
+        missionBadge.textContent = '✓ Selesai';
+    }
+    if (continueBar) continueBar.style.width = '100%';
+
+    const badgeEl = document.getElementById('dq-finish-badge');
+    const scoreEl = document.getElementById('dq-final-score');
+    const correctEl = document.getElementById('dq-final-correct');
+    const xpEl = document.getElementById('dq-final-xp');
+    const coinsEl = document.getElementById('dq-final-coins');
+    const subtitleEl = document.getElementById('dq-finish-subtitle');
+
+    if (badgeEl) badgeEl.textContent = '🎉 ' + ctx.chapter.bab + ' · ' + ctx.subChapter.code + '. ' + ctx.subChapter.title + ' Selesai!';
+    if (scoreEl) scoreEl.textContent = score + ' / 100';
+    if (correctEl) correctEl.textContent = duolingoQuizState.correctCount + ' dari ' + total + ' Benar';
+    if (xpEl) xpEl.textContent = '+' + earnedXp + ' XP';
+    if (coinsEl) coinsEl.textContent = '+' + earnedCoins + ' 🪙';
+    if (subtitleEl) {
+        subtitleEl.textContent = score >= 80
+            ? 'Luar biasa! Kamu menguasai ' + ctx.subChapter.title + ' dengan sangat baik!'
+            : 'Bagus sekali! Terus berlatih agar skormu mencapai 100!';
+    }
+
+    if (!duolingoQuizState.rewardSaved) {
+        duolingoQuizState.rewardSaved = true;
+        state.student.xp += earnedXp;
+        state.student.coins += earnedCoins;
+        saveToStorage();
+        refreshAllUI();
+        await syncProfileToSupabase();
+    }
+}
+
+function exitDuolingoQuiz() {
+    switchView('student');
+    switchStudentLmsTab('quiz');
+    showToast('Kembali ke Jalur Quiz.');
+}
+
+function finishDuolingoQuizToDashboard() {
+    switchView('student');
+    switchStudentLmsTab('quiz');
+    refreshAllUI();
+    showToast('🏆 Kuis selesai! +' + duolingoQuizState.sessionXp + ' XP telah ditambahkan ke profilmu!');
+}
+
+function replayCurrentDuolingoQuiz() {
+    startDuolingoQuiz(duolingoQuizState.topicKey, duolingoQuizState.levelIndex);
+}
+
+</script>
 
 </body>
 </html>
