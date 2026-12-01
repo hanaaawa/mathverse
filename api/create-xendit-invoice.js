@@ -33,14 +33,18 @@ async function saveTransactionToSupabase(txData) {
     const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
     if (!supabaseUrl || !serviceKey) return;
 
+    const headers = {
+        'apikey': serviceKey,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+    };
+    if (!serviceKey.startsWith('sb_secret_')) {
+        headers['Authorization'] = `Bearer ${serviceKey}`;
+    }
+
     await fetch(`${supabaseUrl}/rest/v1/transactions`, {
         method: 'POST',
-        headers: {
-            'apikey': serviceKey,
-            'Authorization': `Bearer ${serviceKey}`,
-            'Content-Type': 'application/json',
-            'Prefer': 'return=minimal'
-        },
+        headers,
         body: JSON.stringify(txData)
     });
 }

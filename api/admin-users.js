@@ -9,14 +9,18 @@ async function supabaseAdminFetch(path, options) {
         return null;
     }
 
+    const headers = {
+        'apikey': serviceKey,
+        'Content-Type': 'application/json',
+        ...(options && options.headers ? options.headers : {})
+    };
+    if (!serviceKey.startsWith('sb_secret_')) {
+        headers['Authorization'] = `Bearer ${serviceKey}`;
+    }
+
     return await fetch(`${supabaseUrl}${path}`, {
         ...options,
-        headers: {
-            'apikey': serviceKey,
-            'Authorization': `Bearer ${serviceKey}`,
-            'Content-Type': 'application/json',
-            ...(options && options.headers ? options.headers : {})
-        }
+        headers
     });
 }
 

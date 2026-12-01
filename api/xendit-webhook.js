@@ -8,14 +8,18 @@ async function supabaseAdminFetch(path, options) {
         throw new Error('SUPABASE_SERVICE_ROLE_KEY belum diatur.');
     }
 
+    const headers = {
+        'apikey': serviceKey,
+        'Content-Type': 'application/json',
+        ...(options && options.headers ? options.headers : {})
+    };
+    if (!serviceKey.startsWith('sb_secret_')) {
+        headers['Authorization'] = `Bearer ${serviceKey}`;
+    }
+
     return await fetch(`${supabaseUrl}${path}`, {
         ...options,
-        headers: {
-            'apikey': serviceKey,
-            'Authorization': `Bearer ${serviceKey}`,
-            'Content-Type': 'application/json',
-            ...(options && options.headers ? options.headers : {})
-        }
+        headers
     });
 }
 
