@@ -396,6 +396,15 @@ function refreshAllUI() {
     const profName = document.getElementById('profile-display-name');
     if (profName) profName.textContent = state.student.name;
 
+    const profUsername = document.getElementById('profile-display-username');
+    if (profUsername) profUsername.textContent = '@' + (state.student.username || 'petualang');
+
+    const profEmail = document.getElementById('profile-display-email');
+    if (profEmail) profEmail.textContent = state.student.parentEmail || '-';
+
+    const profBtnCoins = document.getElementById('profile-btn-coins');
+    if (profBtnCoins) profBtnCoins.textContent = state.student.coins;
+
     const profGrade = document.getElementById('profile-display-grade');
     if (profGrade) profGrade.textContent = state.student.grade;
 
@@ -483,16 +492,226 @@ function goOnboardStep2() {
     switchView('onboard-2');
 }
 
-function finishOnboardingAndGoStudent() {
+async function finishOnboardingAndGoStudent() {
+    state.student.onboarded = true;
     saveToStorage();
+    await syncProfileToSupabase();
     switchView('student');
     showToast('🎉 Selamat datang di ' + state.student.world + '! Ayo mulai misi pertamamu!');
+
+    if (sessionStorage.getItem('mv_pending_upgrade') === '1') {
+        sessionStorage.removeItem('mv_pending_upgrade');
+        setTimeout(() => openPaymentGatewayModal(), 500);
+    }
 }
 
 
 /* =========================================================================
-   AUTH HANDLERS (REGISTRASI ORANG TUA & LOGIN)
+   REAL BACKEND: SUPABASE AUTH (EMAIL + GOOGLE OAUTH) & DATABASE SYNC
    ========================================================================= */
+let supabaseClient = null;
+let currentSession = null;
+let currentAuthUser = null;
+let appConfig = {
+    supabaseUrl: '',
+    supabaseAnonKey: '',
+    supabaseConfigured: false,
+    xenditConfigured: false,
+    xenditMode: 'unconfigured'
+};
+
+function showAuthBoxMessage(elId, message, type) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (!message) {
+        el.style.display = 'none';
+        el.textContent = '';
+        return;
+    }
+    el.style.display = 'block';
+    el.textContent = message;
+    if (type === 'success') {
+        el.style.background = '#ECFDF5';
+        el.style.color = '#065F46';
+        el.style.border = '1px solid #A7F3D0';
+    } else if (type === 'info') {
+        el.style.background = '#EFF6FF';
+        el.style.color = '#1E40AF';
+        el.style.border = '1px solid #BFDBFE';
+    } else {
+        el.style.background = '#FEF2F2';
+        el.style.color = '#991B1B';
+        el.style.border = '1px solid #FECACA';
+    }
+}
+
+function translateAuthError(err) {
+    const msg = (err && err.message ? err.message : String(err || '')).toLowerCase();
+    if (msg.includes('invalid login credentials')) return 'Email atau kata sandi salah. Periksa kembali lalu coba lagi.';
+    if (msg.includes('email not confirmed')) return 'Email kamu belum diverifikasi. Silakan cek kotak masuk (atau folder Spam) email kamu dan klik link konfirmasi.';
+    if (msg.includes('user already registered') || msg.includes('already been registered')) return 'Email ini sudah terdaftar. Silakan masuk di halaman Login.';
+    if (msg.includes('password should be at least')) return 'Kata sandi minimal harus 8 karakter.';
+    if (msg.includes('unable to validate email')) return 'Format email tidak valid. Pastikan email ditulis dengan benar.';
+    if (msg.includes('rate limit')) return 'Terlalu banyak percobaan dalam waktu singkat. Tunggu 1 menit lalu coba lagi.';
+    return (err && err.message) ? err.message : 'Terjadi kesalahan autentikasi. Silakan coba lagi.';
+}
+
+function mapGradeToMaterialId(grade) {
+    if (grade === 'Kelas 4 SD') return 1;
+    if (grade === 'Kelas 6 SD') return 3;
+    return 2;
+}
+
+async function initBackend() {
+    try {
+        const resp = await fetch('/api/config', { cache: 'no-store' });
+        if (resp.ok) {
+            appConfig = await resp.json();
+        }
+    } catch (e) {
+        console.warn('Config endpoint unavailable (offline/local file mode).');
+    }
+
+    if (appConfig.supabaseConfigured && window.supabase && typeof window.supabase.createClient === 'function') {
+        supabaseClient = window.supabase.createClient(appConfig.supabaseUrl, appConfig.supabaseAnonKey, {
+            auth: {
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true
+            }
+        });
+
+        supabaseClient.auth.onAuthStateChange(async (event, session) => {
+            currentSession = session || null;
+            currentAuthUser = session ? session.user : null;
+
+            if (event === 'SIGNED_IN' && session && session.user) {
+                await loadUserProfileFromSupabase(session.user);
+                const params = new URLSearchParams(window.location.search);
+                const payStatus = params.get('payment');
+                const extId = params.get('external_id');
+
+                if (payStatus === 'success' && extId) {
+                    handlePaymentReturnUrl(payStatus, extId);
+                } else if (state.currentView === 'login' || state.currentView === 'register' || state.currentView === 'landing') {
+                    if (!state.student.onboarded) {
+                        switchView('onboard-1');
+                    } else {
+                        switchView('student');
+                        if (sessionStorage.getItem('mv_pending_upgrade') === '1') {
+                            sessionStorage.removeItem('mv_pending_upgrade');
+                            setTimeout(() => openPaymentGatewayModal(), 400);
+                        }
+                    }
+                }
+            } else if (event === 'SIGNED_OUT') {
+                currentSession = null;
+                currentAuthUser = null;
+            }
+        });
+
+        const { data } = await supabaseClient.auth.getSession();
+        if (data && data.session && data.session.user) {
+            currentSession = data.session;
+            currentAuthUser = data.session.user;
+            await loadUserProfileFromSupabase(data.session.user);
+
+            const params = new URLSearchParams(window.location.search);
+            const payStatus = params.get('payment');
+            const extId = params.get('external_id');
+            if (payStatus) {
+                handlePaymentReturnUrl(payStatus, extId);
+            } else if (state.currentView === 'landing' || state.currentView === 'login' || state.currentView === 'register') {
+                if (!state.student.onboarded) {
+                    switchView('onboard-1');
+                } else {
+                    switchView('student');
+                }
+            }
+        }
+    }
+}
+
+async function loadUserProfileFromSupabase(user) {
+    if (!supabaseClient || !user) return;
+    try {
+        const { data: profile, error } = await supabaseClient
+            .from('profiles')
+            .select('*')
+            .eq('id', user.id)
+            .maybeSingle();
+
+        const metaName = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || (user.email ? user.email.split('@')[0] : 'Petualang');
+
+        if (!profile && !error) {
+            const cleanUsername = metaName.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+            const newProfile = {
+                id: user.id,
+                email: user.email,
+                name: metaName,
+                username: cleanUsername,
+                grade: 'Kelas 5 SD',
+                world: 'Dunia 2 · Zona Petualang',
+                plan: 'free',
+                xp: 100,
+                coins: 50,
+                streak: 1,
+                avatar: '🦉',
+                owned_avatars: ['🦉', '🦊'],
+                onboarded: false
+            };
+            await supabaseClient.from('profiles').upsert(newProfile);
+            applyProfileToState(newProfile);
+        } else if (profile) {
+            applyProfileToState(profile);
+        }
+        saveToStorage();
+        refreshAllUI();
+    } catch (e) {
+        console.error('Error loading profile from Supabase:', e);
+    }
+}
+
+function applyProfileToState(profile) {
+    state.student.id = profile.id;
+    state.student.name = profile.name || 'Petualang Mathverse';
+    state.student.username = profile.username || state.student.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    state.student.parentEmail = profile.email || '';
+    state.student.grade = profile.grade || 'Kelas 5 SD';
+    state.student.world = profile.world || 'Dunia 2 · Zona Petualang';
+    state.student.plan = profile.plan || 'free';
+    state.student.xp = typeof profile.xp === 'number' ? profile.xp : 100;
+    state.student.coins = typeof profile.coins === 'number' ? profile.coins : 50;
+    state.student.streak = typeof profile.streak === 'number' ? profile.streak : 1;
+    state.student.avatar = profile.avatar || '🦉';
+    state.student.ownedAvatars = Array.isArray(profile.owned_avatars) && profile.owned_avatars.length > 0 ? profile.owned_avatars : ['🦉', '🦊'];
+    state.student.onboarded = Boolean(profile.onboarded);
+    state.currentMaterialId = mapGradeToMaterialId(state.student.grade);
+}
+
+async function syncProfileToSupabase() {
+    if (!supabaseClient || !currentAuthUser) return;
+    try {
+        await supabaseClient
+            .from('profiles')
+            .update({
+                name: state.student.name,
+                username: state.student.username,
+                grade: state.student.grade,
+                world: state.student.world,
+                xp: state.student.xp,
+                coins: state.student.coins,
+                streak: state.student.streak,
+                avatar: state.student.avatar,
+                owned_avatars: state.student.ownedAvatars,
+                onboarded: Boolean(state.student.onboarded)
+            })
+            .eq('id', currentAuthUser.id);
+    } catch (e) {
+        console.warn('Sync profile warning:', e);
+    }
+}
+
 function loadFromStorage() {
     try {
         const savedStudent = localStorage.getItem('mv_student');
@@ -515,78 +734,203 @@ function saveToStorage() {
 }
 
 function selectPlanAndRegister(plan) {
-    state.student.plan = plan;
     if (plan === 'premium') {
-        openPaymentGatewayModal();
-    } else {
-        switchView('register');
-        showToast('Paket Free dipilih!');
-    }
-}
-
-function handleGoogleRegisterMock() {
-    state.student.name = 'Alya Putri';
-    state.student.parentEmail = 'bunda.sinta@gmail.com';
-    saveToStorage();
-    showToast('Berhasil terhubung dengan Google! Silakan pilih kelas.');
-    switchView('onboard-1');
-}
-
-function handleRegisterSubmit(event) {
-    if (event) event.preventDefault();
-
-    const name = document.getElementById('reg-child-name').value.trim() || 'Alya Putri';
-    const parentEmail = document.getElementById('reg-parent-email').value.trim() || 'sinta.dewi@gmail.com';
-    const username = name.toLowerCase().replace(/\s+/g, '_');
-
-    state.student.name = name;
-    state.student.username = username;
-    state.student.parentEmail = parentEmail;
-
-    // Tambah ke data users
-    const existing = state.users.find(u => u.username === username || u.parentEmail === parentEmail);
-    if (!existing) {
-        state.users.unshift({
-            name: name,
-            username: username,
-            grade: state.student.grade,
-            parentEmail: parentEmail,
-            plan: state.student.plan,
-            xp: 1500,
-            streak: 5
-        });
-    }
-
-    saveToStorage();
-    showToast('Akun berhasil dibuat! Lanjutkan ke pemilihan kelas.');
-    switchView('onboard-1');
-}
-
-function handleLoginSubmit(event) {
-    if (event) event.preventDefault();
-    const ident = document.getElementById('login-identifier').value.trim();
-    if (ident) {
-        const found = state.users.find(u => u.username === ident || u.parentEmail === ident || u.name.toLowerCase() === ident.toLowerCase());
-        if (found) {
-            state.student.name = found.name;
-            state.student.username = found.username;
-            state.student.parentEmail = found.parentEmail;
-            state.student.grade = found.grade;
-            state.student.plan = found.plan;
-            state.student.xp = found.xp;
-            state.student.streak = found.streak;
+        if (currentSession && currentAuthUser) {
+            openPaymentGatewayModal();
         } else {
-            state.student.name = ident.includes('@') ? ident.split('@')[0] : ident;
-            state.student.parentEmail = ident.includes('@') ? ident : ident + '@gmail.com';
+            sessionStorage.setItem('mv_pending_upgrade', '1');
+            switchView('register');
+            showToast('Silakan buat akun dulu (Email atau Google), lalu lanjut pembayaran Premium via Xendit!');
         }
-        saveToStorage();
-        showToast('👋 Selamat datang kembali, ' + state.student.name + '!');
-        switchView('student');
+    } else {
+        sessionStorage.removeItem('mv_pending_upgrade');
+        if (currentSession && currentAuthUser) {
+            switchView('student');
+        } else {
+            switchView('register');
+            showToast('Paket Free dipilih! Silakan daftar akun.');
+        }
     }
 }
 
-function handleLogout() {
-    showToast('Anda telah keluar. Sampai jumpa lagi!');
+async function handleGoogleOAuth() {
+    if (!supabaseClient) {
+        showAuthBoxMessage('login-auth-msg', '⚠️ Koneksi Supabase belum aktif. Pastikan SUPABASE_URL dan SUPABASE_ANON_KEY sudah diisi di Vercel Environment Variables.', 'error');
+        showAuthBoxMessage('reg-auth-msg', '⚠️ Koneksi Supabase belum aktif. Pastikan SUPABASE_URL dan SUPABASE_ANON_KEY sudah diisi di Vercel Environment Variables.', 'error');
+        showToast('⚠️ Konfigurasi Supabase belum diisi di Vercel.');
+        return;
+    }
+
+    showToast('🔄 Mengarahkan ke halaman login Google...');
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+            redirectTo: window.location.origin,
+            queryParams: {
+                access_type: 'offline',
+                prompt: 'select_account'
+            }
+        }
+    });
+
+    if (error) {
+        const msg = translateAuthError(error);
+        showAuthBoxMessage('login-auth-msg', '❌ ' + msg, 'error');
+        showAuthBoxMessage('reg-auth-msg', '❌ ' + msg, 'error');
+        showToast('❌ Gagal login Google: ' + msg);
+    }
+}
+
+// Alias agar tombol lama tetap kompatibel
+function handleGoogleRegisterMock() {
+    return handleGoogleOAuth();
+}
+
+async function handleRegisterSubmit(event) {
+    if (event) event.preventDefault();
+    showAuthBoxMessage('reg-auth-msg', '', '');
+
+    const name = document.getElementById('reg-child-name').value.trim();
+    const email = document.getElementById('reg-parent-email').value.trim().toLowerCase();
+    const password = document.getElementById('reg-password').value;
+    const passwordConfirm = document.getElementById('reg-password-confirm').value;
+
+    if (!name || !email || !password) {
+        showAuthBoxMessage('reg-auth-msg', '⚠️ Mohon lengkapi nama lengkap, email, dan kata sandi.', 'error');
+        return;
+    }
+    if (password.length < 8) {
+        showAuthBoxMessage('reg-auth-msg', '⚠️ Kata sandi minimal harus 8 karakter.', 'error');
+        return;
+    }
+    if (password !== passwordConfirm) {
+        showAuthBoxMessage('reg-auth-msg', '⚠️ Konfirmasi kata sandi tidak cocok.', 'error');
+        return;
+    }
+
+    if (!supabaseClient) {
+        showAuthBoxMessage('reg-auth-msg', '⚠️ Database Supabase belum terhubung. Tambahkan SUPABASE_URL dan SUPABASE_ANON_KEY di Vercel Settings → Environment Variables.', 'error');
+        return;
+    }
+
+    const btn = document.getElementById('btn-reg-submit');
+    const origText = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '⏳ Mendaftarkan akun...';
+    }
+
+    try {
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: { full_name: name },
+                emailRedirectTo: window.location.origin
+            }
+        });
+
+        if (error) {
+            showAuthBoxMessage('reg-auth-msg', '❌ ' + translateAuthError(error), 'error');
+            return;
+        }
+
+        if (data && data.session && data.user) {
+            currentSession = data.session;
+            currentAuthUser = data.user;
+            await loadUserProfileFromSupabase(data.user);
+            state.student.name = name;
+            state.student.parentEmail = email;
+            state.student.username = name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+            await syncProfileToSupabase();
+            showToast('🎉 Akun berhasil dibuat! Lanjutkan pilih kelasmu.');
+            switchView('onboard-1');
+        } else {
+            showAuthBoxMessage('reg-auth-msg', '✉️ Pendaftaran berhasil! Kami telah mengirim link verifikasi ke email ' + email + '. Silakan cek kotak masuk (atau folder Spam), klik link tersebut, lalu login.', 'success');
+            showToast('✉️ Cek email kamu untuk verifikasi akun!');
+        }
+    } catch (err) {
+        showAuthBoxMessage('reg-auth-msg', '❌ ' + translateAuthError(err), 'error');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origText;
+        }
+    }
+}
+
+async function handleLoginSubmit(event) {
+    if (event) event.preventDefault();
+    showAuthBoxMessage('login-auth-msg', '', '');
+
+    const email = document.getElementById('login-identifier').value.trim().toLowerCase();
+    const password = document.getElementById('login-password').value;
+
+    if (!email || !password) {
+        showAuthBoxMessage('login-auth-msg', '⚠️ Masukkan email dan kata sandi kamu.', 'error');
+        return;
+    }
+
+    if (!supabaseClient) {
+        showAuthBoxMessage('login-auth-msg', '⚠️ Database Supabase belum terhubung. Tambahkan SUPABASE_URL dan SUPABASE_ANON_KEY di Vercel Settings → Environment Variables.', 'error');
+        return;
+    }
+
+    const btn = document.getElementById('btn-login-submit');
+    const origText = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '⏳ Memverifikasi akun...';
+    }
+
+    try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            showAuthBoxMessage('login-auth-msg', '❌ ' + translateAuthError(error), 'error');
+            return;
+        }
+
+        if (data && data.session && data.user) {
+            currentSession = data.session;
+            currentAuthUser = data.user;
+            await loadUserProfileFromSupabase(data.user);
+            showToast('👋 Selamat datang kembali, ' + state.student.name + '!');
+            if (!state.student.onboarded) {
+                switchView('onboard-1');
+            } else {
+                switchView('student');
+                if (sessionStorage.getItem('mv_pending_upgrade') === '1') {
+                    sessionStorage.removeItem('mv_pending_upgrade');
+                    setTimeout(() => openPaymentGatewayModal(), 400);
+                }
+            }
+        }
+    } catch (err) {
+        showAuthBoxMessage('login-auth-msg', '❌ ' + translateAuthError(err), 'error');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origText;
+        }
+    }
+}
+
+async function handleLogout() {
+    try {
+        if (supabaseClient) {
+            await supabaseClient.auth.signOut();
+        }
+    } catch (e) {}
+    currentSession = null;
+    currentAuthUser = null;
+    try {
+        localStorage.removeItem('mv_student');
+    } catch (e) {}
+    showToast('Anda telah keluar dari akun. Sampai jumpa lagi!');
     switchView('landing');
 }
 
@@ -783,26 +1127,46 @@ function selectQuizAnswer(idx) {
     }
 }
 
-function claimQuizRewardAndClose() {
+async function claimQuizRewardAndClose() {
     state.student.xp += 50;
     state.student.coins += 20;
     saveToStorage();
+    await syncProfileToSupabase();
     closeModal('modal-quiz');
     refreshAllUI();
-    showToast('✨ Hadiah +50 XP & +20 Koin berhasil ditambahkan!');
+    showToast('✨ Hadiah +50 XP & +20 Koin berhasil ditambahkan & disimpan!');
 }
 
 
 /* =========================================================================
-   PREMIUM UPGRADE & PAYMENT GATEWAY (MIDTRANS / XENDIT STYLE)
+   REAL PAYMENT GATEWAY: XENDIT INVOICE (QRIS, E-WALLET, TRANSFER BANK VA)
    ========================================================================= */
 function openUpgradeModal() {
     const modal = document.getElementById('modal-upgrade');
     if (modal) modal.style.display = 'flex';
 }
 
-let pgTimer = null;
+function showPaymentError(msg) {
+    const errEl = document.getElementById('pg-error-box');
+    if (!errEl) return;
+    if (!msg) {
+        errEl.style.display = 'none';
+        errEl.innerHTML = '';
+        return;
+    }
+    errEl.style.display = 'block';
+    errEl.innerHTML = msg;
+}
+
 function openPaymentGatewayModal() {
+    if (!currentSession || !currentAuthUser) {
+        sessionStorage.setItem('mv_pending_upgrade', '1');
+        closeModal('modal-upgrade');
+        showToast('🔐 Silakan daftar atau masuk akun terlebih dahulu untuk berlangganan Premium!');
+        switchView('register');
+        return;
+    }
+
     const modal = document.getElementById('modal-payment-gateway');
     if (!modal) return;
 
@@ -810,94 +1174,159 @@ function openPaymentGatewayModal() {
     document.getElementById('pg-checkout-view').style.display = 'block';
     document.getElementById('pg-loading-view').style.display = 'none';
     document.getElementById('pg-success-view').style.display = 'none';
+    showPaymentError('');
 
-    switchPaymentMethod('qris');
+    const buyerName = document.getElementById('pg-buyer-name');
+    const buyerEmail = document.getElementById('pg-buyer-email');
+    const modeBadge = document.getElementById('pg-mode-badge');
 
-    let secondsLeft = 15 * 60;
-    const timerEl = document.getElementById('pg-countdown-timer');
-    if (pgTimer) clearInterval(pgTimer);
-    pgTimer = setInterval(() => {
-        secondsLeft--;
-        if (secondsLeft <= 0) {
-            clearInterval(pgTimer);
-            if (timerEl) timerEl.textContent = '00:00 (Kedaluwarsa)';
-            return;
+    if (buyerName) buyerName.textContent = state.student.name || 'Siswa Mathverse';
+    if (buyerEmail) buyerEmail.textContent = currentAuthUser.email || state.student.parentEmail || '-';
+    if (modeBadge) {
+        if (appConfig.xenditMode === 'production') {
+            modeBadge.textContent = 'Xendit Live · Pembayaran Asli';
+        } else if (appConfig.xenditMode === 'sandbox') {
+            modeBadge.textContent = 'Xendit Test Mode (Sandbox)';
+        } else {
+            modeBadge.textContent = 'Xendit Official Checkout';
         }
-        const m = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
-        const s = (secondsLeft % 60).toString().padStart(2, '0');
-        if (timerEl) timerEl.textContent = m + ':' + s;
-    }, 1000);
-}
-
-function switchPaymentMethod(method) {
-    const btnQris = document.getElementById('btn-pm-qris');
-    const btnVa = document.getElementById('btn-pm-va');
-    const btnCard = document.getElementById('btn-pm-card');
-    const boxQris = document.getElementById('pg-method-qris');
-    const boxVa = document.getElementById('pg-method-va');
-    const boxCard = document.getElementById('pg-method-card');
-
-    [btnQris, btnVa, btnCard].forEach(b => {
-        if (b) {
-            b.style.borderColor = 'var(--border-light)';
-            b.style.background = '#FFFFFF';
-            b.style.color = 'var(--text-dark)';
-        }
-    });
-
-    if (boxQris) boxQris.style.display = 'none';
-    if (boxVa) boxVa.style.display = 'none';
-    if (boxCard) boxCard.style.display = 'none';
-
-    if (method === 'qris') {
-        if (btnQris) {
-            btnQris.style.borderColor = 'var(--primary)';
-            btnQris.style.background = '#FAF5FF';
-            btnQris.style.color = 'var(--primary)';
-        }
-        if (boxQris) boxQris.style.display = 'block';
-    } else if (method === 'va') {
-        if (btnVa) {
-            btnVa.style.borderColor = 'var(--primary)';
-            btnVa.style.background = '#FAF5FF';
-            btnVa.style.color = 'var(--primary)';
-        }
-        if (boxVa) boxVa.style.display = 'block';
-    } else if (method === 'card') {
-        if (btnCard) {
-            btnCard.style.borderColor = 'var(--primary)';
-            btnCard.style.background = '#FAF5FF';
-            btnCard.style.color = 'var(--primary)';
-        }
-        if (boxCard) boxCard.style.display = 'block';
     }
 }
 
-function processPaymentSimulation(methodName) {
+async function startXenditCheckout() {
+    showPaymentError('');
+
+    if (!supabaseClient) {
+        showPaymentError('⚠️ Supabase belum dikonfigurasi di Vercel Environment Variables.');
+        return;
+    }
+
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+    const session = sessionData && sessionData.session;
+    if (!session || !session.access_token) {
+        showPaymentError('⚠️ Sesi login kamu sudah habis. Silakan login kembali terlebih dahulu.');
+        return;
+    }
+
     document.getElementById('pg-checkout-view').style.display = 'none';
     document.getElementById('pg-loading-view').style.display = 'block';
+    const titleEl = document.getElementById('pg-loading-title');
+    const descEl = document.getElementById('pg-loading-desc');
+    if (titleEl) titleEl.textContent = 'Membuat Tagihan Resmi Xendit...';
+    if (descEl) descEl.textContent = 'Menghubungkan ke server Xendit untuk membuka QRIS, E-Wallet & Transfer Bank VA.';
 
-    setTimeout(() => {
+    try {
+        const resp = await fetch('/api/create-xendit-invoice', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + session.access_token
+            },
+            body: JSON.stringify({
+                studentName: state.student.name
+            })
+        });
+
+        const result = await resp.json();
+        if (!resp.ok || !result.invoice_url) {
+            document.getElementById('pg-loading-view').style.display = 'none';
+            document.getElementById('pg-checkout-view').style.display = 'block';
+            const errMsg = result && result.error === 'XENDIT_NOT_CONFIGURED'
+                ? '⚠️ <strong>XENDIT_SECRET_KEY</strong> belum ditambahkan di Vercel Environment Variables. Masukkan API Key Xendit di Vercel terlebih dahulu lalu Redeploy.'
+                : '❌ ' + (result.message || result.error || 'Gagal membuat tagihan Xendit.');
+            showPaymentError(errMsg);
+            return;
+        }
+
+        if (titleEl) titleEl.textContent = 'Mengarahkan ke Xendit Checkout...';
+        if (descEl) descEl.textContent = 'Silakan selesaikan pembayaran via QRIS, E-Wallet, atau Transfer Bank di halaman Xendit.';
+
+        // Redirect ke halaman pembayaran resmi Xendit
+        window.location.href = result.invoice_url;
+    } catch (err) {
         document.getElementById('pg-loading-view').style.display = 'none';
-        document.getElementById('pg-success-view').style.display = 'block';
+        document.getElementById('pg-checkout-view').style.display = 'block';
+        showPaymentError('❌ Gagal menghubungi server pembayaran: ' + (err.message || err));
+    }
+}
 
-        state.student.plan = 'premium';
-        const u = state.users.find(x => x.username === state.student.username || x.parentEmail === state.student.parentEmail);
-        if (u) u.plan = 'premium';
+async function handlePaymentReturnUrl(payStatus, externalId) {
+    // Bersihkan query parameter di address bar agar tidak berulang saat refresh
+    try {
+        window.history.replaceState({}, document.title, window.location.pathname);
+    } catch (e) {}
 
-        saveToStorage();
+    if (payStatus === 'failed') {
+        switchView('student');
+        showToast('⚠️ Pembayaran belum selesai atau dibatalkan. Kamu bisa mencoba lagi kapan saja.');
+        return;
+    }
 
-        const trxCode = 'TRX-' + new Date().toISOString().slice(0,10).replace(/-/g, '') + '-' + Math.floor(10000 + Math.random() * 90000);
-        const receiptTrx = document.getElementById('pg-receipt-trx');
-        const receiptMethod = document.getElementById('pg-receipt-method');
-        const receiptEmail = document.getElementById('pg-receipt-email');
+    if (payStatus === 'success' && externalId) {
+        switchView('student');
+        await verifyXenditPayment(externalId);
+    }
+}
 
-        if (receiptTrx) receiptTrx.textContent = trxCode;
-        if (receiptMethod) receiptMethod.textContent = methodName;
-        if (receiptEmail) receiptEmail.textContent = state.student.parentEmail || 'sinta.dewi@gmail.com';
+async function verifyXenditPayment(externalId) {
+    const modal = document.getElementById('modal-payment-gateway');
+    if (modal) modal.style.display = 'flex';
+    document.getElementById('pg-checkout-view').style.display = 'none';
+    document.getElementById('pg-loading-view').style.display = 'block';
+    document.getElementById('pg-success-view').style.display = 'none';
 
-        refreshAllUI();
-    }, 1200);
+    const titleEl = document.getElementById('pg-loading-title');
+    const descEl = document.getElementById('pg-loading-desc');
+    if (titleEl) titleEl.textContent = 'Memverifikasi Pembayaran Xendit...';
+    if (descEl) descEl.textContent = 'Mengecek status lunas resmi dari server Xendit & mengaktifkan paket Premium kamu.';
+
+    try {
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        const session = sessionData && sessionData.session;
+        if (!session || !session.access_token) {
+            closeModal('modal-payment-gateway');
+            showToast('Silakan masuk kembali untuk melihat status Premium kamu.');
+            return;
+        }
+
+        const resp = await fetch('/api/check-payment?external_id=' + encodeURIComponent(externalId), {
+            method: 'GET',
+            headers: {
+                'Authorization': 'Bearer ' + session.access_token
+            }
+        });
+
+        const data = await resp.json();
+        if (resp.ok && (data.status === 'PAID' || data.status === 'SETTLED')) {
+            await loadUserProfileFromSupabase(session.user);
+            state.student.plan = 'premium';
+            saveToStorage();
+            refreshAllUI();
+
+            document.getElementById('pg-loading-view').style.display = 'none';
+            document.getElementById('pg-success-view').style.display = 'block';
+
+            const receiptTrx = document.getElementById('pg-receipt-trx');
+            const receiptMethod = document.getElementById('pg-receipt-method');
+            const receiptEmail = document.getElementById('pg-receipt-email');
+
+            if (receiptTrx) receiptTrx.textContent = data.external_id || externalId;
+            if (receiptMethod) {
+                const methodLabel = [data.payment_method, data.payment_channel].filter(Boolean).join(' · ') || 'Xendit Payment';
+                receiptMethod.textContent = methodLabel;
+            }
+            if (receiptEmail) receiptEmail.textContent = session.user.email || state.student.parentEmail || '-';
+        } else {
+            document.getElementById('pg-loading-view').style.display = 'none';
+            document.getElementById('pg-checkout-view').style.display = 'block';
+            const statusText = (data && data.status) ? data.status : 'PENDING';
+            showPaymentError('ℹ️ Status pembayaran untuk <strong>' + externalId + '</strong> saat ini masih <strong>' + statusText + '</strong>. Jika kamu sudah membayar via Transfer Bank/QRIS, tunggu beberapa detik lalu muat ulang halaman.');
+        }
+    } catch (err) {
+        document.getElementById('pg-loading-view').style.display = 'none';
+        document.getElementById('pg-checkout-view').style.display = 'block';
+        showPaymentError('❌ Gagal memverifikasi pembayaran: ' + (err.message || err));
+    }
 }
 
 function finishPaymentAndEnjoy() {
@@ -982,14 +1411,15 @@ function renderCostumes() {
     }).join('');
 }
 
-function equipCostume(icon) {
+async function equipCostume(icon) {
     state.student.avatar = icon;
     saveToStorage();
+    await syncProfileToSupabase();
     refreshAllUI();
     showToast('Avatar berhasil diganti menjadi ' + icon + '!');
 }
 
-function buyCostume(id) {
+async function buyCostume(id) {
     const item = state.costumes.find(c => c.id === id);
     if (!item) return;
 
@@ -1002,6 +1432,7 @@ function buyCostume(id) {
     state.student.ownedAvatars.push(item.icon);
     state.student.avatar = item.icon;
     saveToStorage();
+    await syncProfileToSupabase();
     refreshAllUI();
     showToast('🎉 Berhasil membeli ' + item.name + ' seharga ' + item.price + ' Koin!');
 }
@@ -1145,6 +1576,7 @@ function handleAdminLoginSubmit(event) {
     const email = document.getElementById('inp-admin-login-email').value.trim();
     if (email) {
         switchView('admin-dashboard');
+        fetchAdminUsersFromSupabase();
         showToast('Selamat datang di Super Admin Mathverse!');
     }
 }
@@ -1162,6 +1594,9 @@ function switchAdminSubTab(tab) {
             if (btnEl) btnEl.classList.remove('active');
         }
     });
+    if (tab === 'users') {
+        fetchAdminUsersFromSupabase();
+    }
 }
 
 function handleAdminGradeSelectChange() {
@@ -1217,17 +1652,58 @@ function handleAdminVerifyVideo(id) {
     }
 }
 
-function handleAdminToggleUserPremium(username) {
-    const u = state.users.find(x => x.username === username);
-    if (u) {
-        u.plan = u.plan === 'premium' ? 'free' : 'premium';
-        if (username === state.student.username) {
-            state.student.plan = u.plan;
+async function fetchAdminUsersFromSupabase() {
+    try {
+        const resp = await fetch('/api/admin-users', { cache: 'no-store' });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (data && data.configured && Array.isArray(data.users)) {
+            state.users = data.users.map(p => ({
+                id: p.id,
+                name: p.name || 'Siswa',
+                username: p.username || 'siswa',
+                grade: p.grade || 'Kelas 5 SD',
+                parentEmail: p.email || '-',
+                plan: p.plan || 'free',
+                xp: typeof p.xp === 'number' ? p.xp : 0,
+                streak: typeof p.streak === 'number' ? p.streak : 1
+            }));
+            renderAdminPortal();
         }
-        renderAdminPortal();
-        refreshAllUI();
-        showToast('Status paket user ' + u.name + ' diubah menjadi ' + u.plan.toUpperCase() + '!');
+    } catch (e) {
+        console.warn('Could not load admin users from Supabase:', e);
     }
+}
+
+async function handleAdminToggleUserPremium(username) {
+    const u = state.users.find(x => x.username === username);
+    if (!u) return;
+
+    const nextPlan = u.plan === 'premium' ? 'free' : 'premium';
+    if (u.id) {
+        try {
+            const resp = await fetch('/api/admin-users', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: u.id, plan: nextPlan })
+            });
+            if (!resp.ok) {
+                showToast('❌ Gagal mengubah status paket di database Supabase.');
+                return;
+            }
+        } catch (e) {
+            showToast('❌ Error koneksi ke server Admin.');
+            return;
+        }
+    }
+
+    u.plan = nextPlan;
+    if (username === state.student.username || (u.id && u.id === state.student.id)) {
+        state.student.plan = u.plan;
+    }
+    renderAdminPortal();
+    refreshAllUI();
+    showToast('Status paket user ' + u.name + ' diubah menjadi ' + u.plan.toUpperCase() + '!');
 }
 
 function handleAdminSendAllMonthlyEmails() {
@@ -1321,11 +1797,24 @@ function openForgotModal() {
     if (el) el.style.display = 'flex';
 }
 
-function handleForgotSubmit() {
+async function handleForgotSubmit() {
     const ident = document.getElementById('inp-forgot-ident');
-    if (ident && ident.value.trim()) {
-        closeModal('modal-forgot');
-        showToast('Tautan pemulihan kata sandi telah dikirimkan ke email terdaftar.');
+    const email = ident ? ident.value.trim().toLowerCase() : '';
+    if (!email) return;
+
+    if (!supabaseClient) {
+        showToast('⚠️ Supabase belum dikonfigurasi di Vercel.');
+        return;
+    }
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin
+    });
+    closeModal('modal-forgot');
+    if (error) {
+        showToast('❌ Gagal mengirim email reset: ' + translateAuthError(error));
+    } else {
+        showToast('✉️ Link reset kata sandi sungguhan telah dikirim ke ' + email + '. Cek Inbox / Spam!');
     }
 }
 
@@ -1343,14 +1832,14 @@ function showToast(msg, icon) {
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
         banner.style.display = 'none';
-    }, 4000);
+    }, 4500);
 }
 
 
 /* =========================================================================
    INITIALIZATION UPON DOM LOAD
    ========================================================================= */
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     loadFromStorage();
     let initialView = 'landing';
     const hash = window.location.hash.replace('#/', '').replace('#', '');
@@ -1364,6 +1853,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     switchView(initialView);
     refreshAllUI();
+
+    await initBackend();
+    if (pathname.includes('admin') || hash === 'admin' || hash === 'admin-dashboard') {
+        fetchAdminUsersFromSupabase();
+    }
 });
 </script>
 `;

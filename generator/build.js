@@ -20,6 +20,7 @@ const fullSingleFileHtml = `<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mathverse — Petualangan Belajar Matematika SD</title>
     ${cssContent}
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 

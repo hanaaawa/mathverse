@@ -340,9 +340,9 @@ module.exports = `
     </div>
 
 
-    <!-- MODAL 6B: PAYMENT GATEWAY (MIDTRANS / XENDIT STYLE CHECKOUT) -->
+    <!-- MODAL 6B: PAYMENT GATEWAY RESMI (POWERED BY XENDIT — QRIS, E-WALLET, TRANSFER BANK VA) -->
     <div id="modal-payment-gateway" class="modal-backdrop" style="display:none;">
-        <div class="mv-card" style="width: 100%; max-width: 620px; padding: 0; overflow:hidden; border-radius: 24px; border: 2px solid var(--primary-border); background:#FFFFFF; box-shadow: 0 20px 50px rgba(0,0,0,0.25);">
+        <div class="mv-card" style="width: 100%; max-width: 580px; padding: 0; overflow:hidden; border-radius: 24px; border: 2px solid var(--primary-border); background:#FFFFFF; box-shadow: 0 20px 50px rgba(0,0,0,0.25);">
             <!-- Gateway Header Bar -->
             <div style="background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); color: #FFFFFF; padding: 18px 24px; display:flex; justify-content:space-between; align-items:center;">
                 <div style="display:flex; align-items:center; gap: 12px;">
@@ -350,8 +350,8 @@ module.exports = `
                         💳
                     </div>
                     <div>
-                        <div style="font-size: 15px; font-weight: 800;">Mathverse Payment Gateway</div>
-                        <div style="font-size: 11.5px; color: #C7D2FE;">Enkripsi SSL 256-Bit · Aman &amp; Terverifikasi</div>
+                        <div style="font-size: 15px; font-weight: 800;">Mathverse Checkout · Powered by Xendit</div>
+                        <div style="font-size: 11.5px; color: #C7D2FE;">Pembayaran Resmi QRIS, E-Wallet &amp; Transfer Bank · SSL 256-Bit</div>
                     </div>
                 </div>
                 <button type="button" onclick="closeModal('modal-payment-gateway')" style="background:none; border:none; color:#FFFFFF; font-size:22px; cursor:pointer;">✕</button>
@@ -360,11 +360,13 @@ module.exports = `
             <!-- Body Checkout -->
             <div style="padding: 24px;" id="pg-checkout-view">
                 <!-- Ringkasan Tagihan Order -->
-                <div style="background: #F8FAFC; border: 1.5px solid var(--border-light); border-radius: 16px; padding: 16px 20px; margin-bottom: 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div style="background: #F8FAFC; border: 1.5px solid var(--border-light); border-radius: 16px; padding: 16px 20px; margin-bottom: 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
                     <div>
-                        <span class="badge-pill badge-yellow" style="font-size:10px; margin-bottom:2px;">Order #MV-9024</span>
-                        <div style="font-size: 15px; font-weight: 800; color:var(--text-dark);">Paket Langganan Mathverse Premium (1 Bulan)</div>
-                        <div style="font-size: 11.5px; color:var(--text-muted);">Akses penuh Live Class Zoom &amp; Video Pembahasan</div>
+                        <span class="badge-pill badge-yellow" style="font-size:10px; margin-bottom:4px;" id="pg-mode-badge">Xendit Official Checkout</span>
+                        <div style="font-size: 15px; font-weight: 800; color:var(--text-dark);">Paket Langganan Mathverse Premium (30 Hari)</div>
+                        <div style="font-size: 12px; color:var(--text-muted); margin-top:2px;">
+                            Akun: <strong id="pg-buyer-name">-</strong> (<span id="pg-buyer-email">-</span>)
+                        </div>
                     </div>
                     <div style="text-align:right;">
                         <div style="font-size: 11px; color:var(--text-muted);">Total Tagihan</div>
@@ -372,116 +374,50 @@ module.exports = `
                     </div>
                 </div>
 
-                <!-- Tab Pemilihan Metode Pembayaran -->
-                <div style="margin-bottom: 14px;">
-                    <label class="form-label" style="font-size:12.5px; font-weight:800; margin-bottom:8px;">Pilih Metode Pembayaran:</label>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
-                        <button type="button" onclick="switchPaymentMethod('qris')" id="btn-pm-qris" class="btn btn-outline" style="padding: 10px 8px; font-size: 12px; font-weight: 800; border-radius: 12px; border-color: var(--primary); background: #FAF5FF; color: var(--primary);">
-                            📱 QRIS (Instant)
-                        </button>
-                        <button type="button" onclick="switchPaymentMethod('va')" id="btn-pm-va" class="btn btn-outline" style="padding: 10px 8px; font-size: 12px; font-weight: 800; border-radius: 12px;">
-                            🏦 Virtual Account
-                        </button>
-                        <button type="button" onclick="switchPaymentMethod('card')" id="btn-pm-card" class="btn btn-outline" style="padding: 10px 8px; font-size: 12px; font-weight: 800; border-radius: 12px;">
-                            💳 Kartu Kredit
-                        </button>
+                <!-- Daftar Metode Pembayaran Resmi Xendit -->
+                <div style="margin-bottom: 18px;">
+                    <div style="font-size: 12.5px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px;">
+                        Metode Pembayaran yang Tersedia di Halaman Xendit:
                     </div>
-                </div>
-
-                <!-- Konten 1: QRIS -->
-                <div id="pg-method-qris" style="background:#FAF5FF; border:1.5px solid #E9D5FF; border-radius:18px; padding:20px; text-align:center; margin-bottom:20px;">
-                    <div style="font-size: 12.5px; font-weight: 800; color: var(--primary); margin-bottom: 4px;">
-                        Pindai Kode QRIS dengan E-Wallet atau M-Banking:
-                    </div>
-                    <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">
-                        Mendukung: GoPay, OVO, Dana, ShopeePay, LinkAja, BCA, Mandiri, BRI
-                    </div>
-
-                    <!-- Kode QR SVG Realistis -->
-                    <div style="display:inline-block; background:#FFFFFF; padding:14px; border-radius:14px; border:2px solid #DDD6FE; box-shadow: 0 4px 14px rgba(0,0,0,0.06); margin-bottom:12px;">
-                        <svg width="150" height="150" viewBox="0 0 100 100" fill="none">
-                            <rect width="100" height="100" fill="#FFFFFF"/>
-                            <!-- Pojok Kiri Atas -->
-                            <rect x="10" y="10" width="24" height="24" rx="4" stroke="#1E1B4B" stroke-width="4"/>
-                            <rect x="16" y="16" width="12" height="12" fill="#6344E8"/>
-                            <!-- Pojok Kanan Atas -->
-                            <rect x="66" y="10" width="24" height="24" rx="4" stroke="#1E1B4B" stroke-width="4"/>
-                            <rect x="72" y="16" width="12" height="12" fill="#6344E8"/>
-                            <!-- Pojok Kiri Bawah -->
-                            <rect x="10" y="66" width="24" height="24" rx="4" stroke="#1E1B4B" stroke-width="4"/>
-                            <rect x="16" y="72" width="12" height="12" fill="#6344E8"/>
-                            <!-- Pola QR Tengah -->
-                            <rect x="42" y="14" width="6" height="6" fill="#1E1B4B"/>
-                            <rect x="52" y="24" width="6" height="6" fill="#1E1B4B"/>
-                            <rect x="42" y="38" width="16" height="16" rx="2" fill="#FFCE47"/>
-                            <rect x="20" y="44" width="6" height="6" fill="#1E1B4B"/>
-                            <rect x="74" y="44" width="8" height="6" fill="#1E1B4B"/>
-                            <rect x="42" y="66" width="8" height="8" fill="#1E1B4B"/>
-                            <rect x="66" y="66" width="6" height="12" fill="#1E1B4B"/>
-                            <rect x="80" y="76" width="8" height="8" fill="#1E1B4B"/>
-                        </svg>
-                        <div style="font-size: 11px; font-weight: 800; color: #1E1B4B; margin-top: 4px;">NMID: ID10248839201</div>
-                    </div>
-
-                    <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
-                        Batas waktu pembayaran: <strong style="color:#EF4444;" id="pg-countdown-timer">14:59</strong>
-                    </div>
-
-                    <button type="button" onclick="processPaymentSimulation('QRIS Instant')" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(112,79,230,0.35);">
-                        ⚡ Konfirmasi Pembayaran QRIS (Simulasi Bayar)
-                    </button>
-                </div>
-
-                <!-- Konten 2: Virtual Account -->
-                <div id="pg-method-va" style="display:none; background:#F8FAFC; border:1.5px solid var(--border-light); border-radius:18px; padding:20px; margin-bottom:20px;">
-                    <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Nomor Virtual Account (BCA / Mandiri / BRI):</div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:12px; padding:12px 16px; margin-bottom:12px;">
-                        <span style="font-size: 20px; font-weight: 800; letter-spacing: 1.5px; color:#1E1B4B;">8808 2026 8924 0122</span>
-                        <button type="button" onclick="navigator.clipboard.writeText('8808202689240122'); showToast('Nomor VA berhasil disalin!');" class="btn btn-outline" style="padding: 5px 12px; font-size:11.5px;">
-                            Salin 📋
-                        </button>
-                    </div>
-                    <div style="font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 18px;">
-                        Atas Nama: <strong>MATHVERSE - KURSUS SD</strong><br>
-                        Transfer dari ATM, Internet Banking, atau Mobile Banking sesuai nominal Rp 50.000.
-                    </div>
-
-                    <button type="button" onclick="processPaymentSimulation('Virtual Account')" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 14px;">
-                        🏦 Konfirmasi Transfer Virtual Account (Simulasi)
-                    </button>
-                </div>
-
-                <!-- Konten 3: Kartu Kredit / Debit -->
-                <div id="pg-method-card" style="display:none; background:#F8FAFC; border:1.5px solid var(--border-light); border-radius:18px; padding:20px; margin-bottom:20px;">
-                    <div class="form-group">
-                        <label class="form-label" style="font-size:12px;">Nomor Kartu (Visa / Mastercard)</label>
-                        <input type="text" class="form-input pill-input" value="4122 8901 2345 6789" placeholder="4xxx xxxx xxxx xxxx">
-                    </div>
-                    <div class="grid-2">
-                        <div class="form-group">
-                            <label class="form-label" style="font-size:12px;">Berlaku Hingga</label>
-                            <input type="text" class="form-input pill-input" value="12/28" placeholder="MM/YY">
+                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                        <div style="background:#FAF5FF; border:1.5px solid #E9D5FF; border-radius:14px; padding:12px; text-align:center;">
+                            <div style="font-size: 22px; margin-bottom:4px;">📱</div>
+                            <div style="font-size: 12px; font-weight: 800; color: var(--primary);">QRIS</div>
+                            <div style="font-size: 10.5px; color: var(--text-muted); margin-top:2px;">Scan semua E-Wallet &amp; M-Banking</div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label" style="font-size:12px;">CVV / CVC</label>
-                            <input type="password" class="form-input pill-input" value="882" placeholder="3 digit">
+                        <div style="background:#F0FDF4; border:1.5px solid #BBF7D0; border-radius:14px; padding:12px; text-align:center;">
+                            <div style="font-size: 22px; margin-bottom:4px;">👛</div>
+                            <div style="font-size: 12px; font-weight: 800; color: #15803D;">E-Wallet</div>
+                            <div style="font-size: 10.5px; color: var(--text-muted); margin-top:2px;">OVO, DANA, ShopeePay, LinkAja</div>
+                        </div>
+                        <div style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:14px; padding:12px; text-align:center;">
+                            <div style="font-size: 22px; margin-bottom:4px;">🏦</div>
+                            <div style="font-size: 12px; font-weight: 800; color: #1D4ED8;">Transfer Bank</div>
+                            <div style="font-size: 10.5px; color: var(--text-muted); margin-top:2px;">VA BCA, Mandiri, BRI, BNI, Permata</div>
                         </div>
                     </div>
-
-                    <button type="button" onclick="processPaymentSimulation('Kartu Kredit/Debit')" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 14px;">
-                        💳 Bayar Sekarang Rp 50.000 (Simulasi)
-                    </button>
                 </div>
+
+                <!-- Pesan Error / Status Konfigurasi -->
+                <div id="pg-error-box" style="display:none; background:#FEF2F2; border:1px solid #FECACA; color:#991B1B; padding:12px 14px; border-radius:12px; font-size:12.5px; margin-bottom:16px; line-height:1.45;"></div>
+
+                <button type="button" id="btn-pay-xendit" onclick="startXenditCheckout()" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 14.5px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(112,79,230,0.35);">
+                    Bayar Sekarang via Xendit (Rp 50.000) 💳 ↗
+                </button>
+
+                <p style="font-size: 11.5px; color: var(--text-muted); text-align: center; margin: 12px 0 0 0; line-height: 1.45;">
+                    Kamu akan diarahkan ke halaman checkout resmi <strong>Xendit</strong> untuk memilih QRIS, E-Wallet, atau Virtual Account Bank. Setelah pembayaran terverifikasi, akun otomatis menjadi <strong>Premium ⭐</strong>.
+                </p>
             </div>
 
             <!-- Tampilan Loading Verifikasi Gateway -->
             <div id="pg-loading-view" style="display:none; padding: 50px 24px; text-align:center;">
                 <div style="font-size: 48px; margin-bottom: 16px;">⏳</div>
-                <h3 style="font-size: 18px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px;">
-                    Menghubungkan ke Gateway Pembayaran...
+                <h3 id="pg-loading-title" style="font-size: 18px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px;">
+                    Menghubungkan ke Xendit Payment Gateway...
                 </h3>
-                <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
-                    Memverifikasi status transfer dan mengaktifkan akun Premium Anda.
+                <p id="pg-loading-desc" style="font-size: 13px; color: var(--text-muted); margin: 0;">
+                    Mohon tunggu sebentar, sedang membuat tagihan pembayaran resmi Anda.
                 </p>
             </div>
 
@@ -491,31 +427,31 @@ module.exports = `
                     ✓
                 </div>
 
-                <span class="badge-pill badge-success" style="font-size:11px; margin-bottom:8px;">Transaksi Berhasil · LUNAS</span>
+                <span class="badge-pill badge-success" style="font-size:11px; margin-bottom:8px;">Transaksi Xendit Berhasil · LUNAS</span>
                 <h2 style="font-size: 24px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px;">
                     Selamat! Akun Anda Telah Premium ⭐
                 </h2>
                 <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
-                    Pembayaran sebesar <strong>Rp 50.000</strong> berhasil diverifikasi. Seluruh fitur bimbingan Live Zoom dan Video Pembahasan kini aktif!
+                    Pembayaran sebesar <strong>Rp 50.000</strong> telah diverifikasi resmi oleh Xendit. Seluruh fitur bimbingan Live Zoom dan Video Pembahasan kini aktif!
                 </p>
 
                 <!-- Kwitansi / Bukti Pembayaran -->
                 <div style="background: #F8FAFC; border: 1.5px dashed #CBD5E1; border-radius: 16px; padding: 16px 20px; text-align:left; font-size:12.5px; margin-bottom: 24px; line-height: 1.6;">
-                    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-                        <span style="color:var(--text-muted);">No. Referensi:</span>
-                        <strong id="pg-receipt-trx">TRX-20261130-98421</strong>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:8px;">
+                        <span style="color:var(--text-muted);">No. Invoice:</span>
+                        <strong id="pg-receipt-trx">-</strong>
                     </div>
-                    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:8px;">
                         <span style="color:var(--text-muted);">Metode Bayar:</span>
-                        <strong id="pg-receipt-method">QRIS Instant</strong>
+                        <strong id="pg-receipt-method">Xendit</strong>
                     </div>
-                    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:8px;">
                         <span style="color:var(--text-muted);">Status Langganan:</span>
-                        <span style="color:#10B981; font-weight:800;">AKTIF (1 Bulan)</span>
+                        <span style="color:#10B981; font-weight:800;">AKTIF (30 Hari)</span>
                     </div>
-                    <div style="display:flex; justify-content:space-between;">
-                        <span style="color:var(--text-muted);">Email Siswa / Ortu:</span>
-                        <strong id="pg-receipt-email">sinta.dewi@gmail.com</strong>
+                    <div style="display:flex; justify-content:space-between; gap:8px;">
+                        <span style="color:var(--text-muted);">Email Akun:</span>
+                        <strong id="pg-receipt-email">-</strong>
                     </div>
                 </div>
 

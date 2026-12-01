@@ -65,7 +65,7 @@ module.exports = `
                     <form id="form-login-public" onsubmit="handleLoginSubmit(event)">
                         <div class="form-group">
                             <label class="form-label">Email</label>
-                            <input type="text" id="login-identifier" class="form-input pill-input" value="sinta.dewi@gmail.com" placeholder="Masukkan email kamu" required>
+                            <input type="email" id="login-identifier" class="form-input pill-input" placeholder="contoh@gmail.com" autocomplete="email" required>
                         </div>
 
                         <div class="form-group">
@@ -74,12 +74,14 @@ module.exports = `
                                 <button type="button" onclick="openForgotModal()" style="background:none; border:none; color:var(--primary); font-size:12px; font-weight:700; cursor:pointer; margin-bottom:6px;">Lupa kata sandi?</button>
                             </div>
                             <div class="pass-wrap">
-                                <input type="password" id="login-password" class="form-input pill-input" value="mathverse123" placeholder="Masukkan kata sandi" style="padding-right: 84px;" required>
+                                <input type="password" id="login-password" class="form-input pill-input" placeholder="Masukkan kata sandi" autocomplete="current-password" style="padding-right: 84px;" required>
                                 <button type="button" id="btn-toggle-login-pass" onclick="togglePassVisibility('login-password', 'btn-toggle-login-pass')" class="pass-toggle-btn">Tampilkan</button>
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 999px; margin-top: 10px;">
+                        <div id="login-auth-msg" style="display:none; padding: 10px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; line-height: 1.45;"></div>
+
+                        <button type="submit" id="btn-login-submit" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 999px; margin-top: 10px;">
                             Masuk
                             <span class="arrow-circle">↗</span>
                         </button>
@@ -91,8 +93,8 @@ module.exports = `
                         <div style="flex:1; height:1px; background:var(--border-light);"></div>
                     </div>
 
-                    <!-- Tombol Masuk dengan Google -->
-                    <button type="button" onclick="handleGoogleRegisterMock()" class="btn btn-outline" style="width: 100%; padding: 11px; font-size: 13px; font-weight: 700; display:flex; align-items:center; justify-content:center; gap: 10px; border-radius: 999px;">
+                    <!-- Tombol Masuk dengan Google Sungguhan (Google OAuth via Supabase) -->
+                    <button type="button" onclick="handleGoogleOAuth()" class="btn btn-outline" style="width: 100%; padding: 11px; font-size: 13px; font-weight: 700; display:flex; align-items:center; justify-content:center; gap: 10px; border-radius: 999px;">
                         <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
                         <span>Masuk dengan Google</span>
                     </button>
@@ -173,21 +175,21 @@ module.exports = `
                     <form id="form-registration" onsubmit="handleRegisterSubmit(event)">
                         <div class="form-group">
                             <label class="form-label">Nama Lengkap</label>
-                            <input type="text" id="reg-child-name" class="form-input pill-input" placeholder="Masukkan nama lengkap" value="Alya Putri" required>
+                            <input type="text" id="reg-child-name" class="form-input pill-input" placeholder="Masukkan nama lengkap siswa" autocomplete="name" required>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label">Email</label>
-                            <input type="email" id="reg-parent-email" class="form-input pill-input" placeholder="Masukkan email kamu" value="sinta.dewi@gmail.com" required>
+                            <input type="email" id="reg-parent-email" class="form-input pill-input" placeholder="contoh@gmail.com" autocomplete="email" required>
                             <span style="font-size: 11px; color: var(--primary); display:block; margin-top: 3px;">
-                                ✉️ Email orang tua digunakan untuk pengiriman laporan nilai bulanan.
+                                ✉️ Email aktif digunakan untuk verifikasi akun &amp; laporan nilai bulanan.
                             </span>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label">Kata Sandi</label>
                             <div class="pass-wrap">
-                                <input type="password" id="reg-password" class="form-input pill-input" placeholder="Buat kata sandi" value="mathverse123" required>
+                                <input type="password" id="reg-password" class="form-input pill-input" placeholder="Buat kata sandi (min. 8 karakter)" minlength="8" autocomplete="new-password" style="padding-right: 84px;" required>
                                 <button type="button" id="btn-toggle-reg-pass" onclick="togglePassVisibility('reg-password', 'btn-toggle-reg-pass')" class="pass-toggle-btn">Tampilkan</button>
                             </div>
                             <span style="font-size: 11px; color: var(--text-muted); display:block; margin-top: 3px;">Gunakan minimal 8 karakter.</span>
@@ -196,16 +198,30 @@ module.exports = `
                         <div class="form-group">
                             <label class="form-label">Konfirmasi Kata Sandi</label>
                             <div class="pass-wrap">
-                                <input type="password" id="reg-password-confirm" class="form-input pill-input" placeholder="Masukkan kembali kata sandi" value="mathverse123" required>
+                                <input type="password" id="reg-password-confirm" class="form-input pill-input" placeholder="Masukkan kembali kata sandi" minlength="8" autocomplete="new-password" style="padding-right: 84px;" required>
                                 <button type="button" id="btn-toggle-reg-pass2" onclick="togglePassVisibility('reg-password-confirm', 'btn-toggle-reg-pass2')" class="pass-toggle-btn">Tampilkan</button>
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 999px; margin-top: 8px;">
-                            Daftar
+                        <div id="reg-auth-msg" style="display:none; padding: 10px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; line-height: 1.45;"></div>
+
+                        <button type="submit" id="btn-reg-submit" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 999px; margin-top: 8px;">
+                            Daftar Sekarang
                             <span class="arrow-circle">↗</span>
                         </button>
                     </form>
+
+                    <div style="display:flex; align-items:center; gap: 12px; margin: 16px 0;">
+                        <div style="flex:1; height:1px; background:var(--border-light);"></div>
+                        <span style="font-size: 12px; color: var(--text-muted);">atau daftar cepat dengan</span>
+                        <div style="flex:1; height:1px; background:var(--border-light);"></div>
+                    </div>
+
+                    <!-- Tombol Daftar dengan Google Sungguhan (Google OAuth via Supabase) -->
+                    <button type="button" onclick="handleGoogleOAuth()" class="btn btn-outline" style="width: 100%; padding: 11px; font-size: 13px; font-weight: 700; display:flex; align-items:center; justify-content:center; gap: 10px; border-radius: 999px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+                        <span>Daftar dengan Akun Google</span>
+                    </button>
 
                     <div style="font-size: 11.5px; color: var(--text-muted); text-align: center; margin-top: 14px; line-height: 1.4;">
                         Dengan mendaftar, kamu menyetujui Syarat Layanan dan Kebijakan Privasi Mathverse.

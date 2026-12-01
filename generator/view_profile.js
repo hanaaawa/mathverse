@@ -37,22 +37,22 @@ module.exports = `
                 </div>
 
                 <h1 style="font-size: 24px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px;" id="profile-display-name">
-                    Alya Putri
+                    Petualang Mathverse
                 </h1>
                 <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
-                    @alya_math · <span id="profile-display-grade">Kelas 5 SD</span>
+                    <span id="profile-display-username">@petualang</span> · <span id="profile-display-grade">Kelas 5 SD</span>
                 </div>
 
-                <div style="display:flex; justify-content:center; align-items:center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 20px;">
-                    <span>📅</span>
-                    <span>Bergabung sejak November 2026</span>
+                <div style="display:flex; justify-content:center; align-items:center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 20px; flex-wrap:wrap;">
+                    <span>✉️</span>
+                    <span id="profile-display-email">-</span>
                     <span>·</span>
                     <span id="profile-display-plan" class="badge-pill badge-yellow" style="font-size: 11px;">Paket Free</span>
                 </div>
 
                 <div style="display:flex; justify-content:center; gap: 12px; flex-wrap:wrap;">
                     <button type="button" onclick="openCostumeModal()" class="btn btn-yellow" style="padding: 10px 22px; font-size: 13px; font-weight: 800; border-radius: 12px;">
-                        🎨 Ganti Kostum / Avatar (140 Koin)
+                        🎨 Ganti Kostum / Avatar (<span id="profile-btn-coins">50</span> Koin)
                     </button>
                     <button type="button" onclick="openUpgradeModal()" class="btn btn-primary" style="padding: 10px 22px; font-size: 13px; font-weight: 800; border-radius: 12px;">
                         ⭐ Tingkatkan ke Premium
