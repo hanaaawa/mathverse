@@ -3867,7 +3867,7 @@ const allViews = [
     'admin-dashboard'
 ];
 
-function switchView(viewName) {
+function switchView(viewName, skipHashUpdate) {
     state.currentView = viewName;
 
     allViews.forEach(v => {
@@ -3884,7 +3884,11 @@ function switchView(viewName) {
     });
 
     try {
-        window.location.hash = '#/' + viewName;
+        const rawHash = window.location.hash || '';
+        const isOAuthHash = rawHash.includes('access_token=') || rawHash.includes('refresh_token=') || rawHash.includes('error_description=');
+        if (!skipHashUpdate && !isOAuthHash) {
+            window.location.hash = '#/' + viewName;
+        }
     } catch(e) {}
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4135,8 +4139,16 @@ async function initBackend() {
             currentSession = session || null;
             currentAuthUser = session ? session.user : null;
 
-            if (event === 'SIGNED_IN' && session && session.user) {
+            if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session && session.user) {
                 await loadUserProfileFromSupabase(session.user);
+
+                // Bersihkan token OAuth dari URL hash agar rapi
+                if ((window.location.hash || '').includes('access_token=') || (window.location.search || '').includes('code=')) {
+                    try {
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                    } catch (e) {}
+                }
+
                 const params = new URLSearchParams(window.location.search);
                 const payStatus = params.get('payment');
                 const extId = params.get('external_id');
@@ -5392,7 +5404,9 @@ function showToast(msg, icon) {
 document.addEventListener('DOMContentLoaded', async () => {
     loadFromStorage();
     let initialView = 'landing';
-    const hash = window.location.hash.replace('#/', '').replace('#', '');
+    const rawHash = window.location.hash || '';
+    const isOAuthCallback = rawHash.includes('access_token=') || rawHash.includes('refresh_token=') || (window.location.search || '').includes('code=');
+    const hash = isOAuthCallback ? '' : rawHash.replace('#/', '').replace('#', '');
     const pathname = window.location.pathname.toLowerCase();
 
     if (pathname.includes('admin') || hash === 'admin' || hash === 'admin-dashboard') {
@@ -5401,8 +5415,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         initialView = hash;
     }
 
-    switchView(initialView);
+    // Jangan ubah URL hash sebelum Supabase selesai membaca token Google OAuth!
+    switchView(initialView, true);
     refreshAllUI();
+
+    if (isOAuthCallback) {
+        showToast('🔄 Menyelesaikan masuk dengan akun Google...');
+    }
 
     await initBackend();
     if (pathname.includes('admin') || hash === 'admin' || hash === 'admin-dashboard') {
