@@ -1255,6 +1255,9 @@ function switchStudentLmsTab(tabName) {
     if (normalizedTab === 'quiz' && typeof renderDuolingoPath === 'function') {
         renderDuolingoPath();
     }
+    if (normalizedTab === 'live' && typeof renderLiveClassesByGrade === 'function') {
+        renderLiveClassesByGrade();
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 

@@ -194,7 +194,7 @@ module.exports = `
                                     </div>
                                     <div style="flex:1;">
                                         <div style="display:flex; justify-content:space-between; align-items:center; gap: 8px; margin-bottom: 4px;">
-                                            <strong style="font-size: 15px; color: var(--text-dark);">Selesaikan 1 Quiz KPK &amp; FPB (5 Soal)</strong>
+                                            <strong id="mission-quiz-title" style="font-size: 15px; color: var(--text-dark);">Selesaikan 1 Quiz Hari Ini (5 Soal)</strong>
                                             <span id="mission-quiz-badge" class="badge-pill badge-purple-soft" style="font-size: 11px;">+50 XP</span>
                                         </div>
                                         <div style="width: 100%; height: 8px; background: #F3F4F6; border-radius: 999px; overflow: hidden;">
@@ -203,7 +203,7 @@ module.exports = `
                                         <div id="mission-quiz-status" style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;">Target: 0 / 1 Quiz selesai hari ini</div>
                                     </div>
                                 </div>
-                                <button type="button" onclick="startDuolingoQuiz('kpk_fpb')" class="btn btn-primary quiz-action-btn" style="padding: 10px 18px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">
+                                <button type="button" onclick="startActiveChapterQuiz()" class="btn btn-primary quiz-action-btn" style="padding: 10px 18px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">
                                     Mulai Quiz 🚀
                                 </button>
                             </div>
@@ -222,7 +222,7 @@ module.exports = `
                                         <div style="width: 100%; height: 8px; background: #F3F4F6; border-radius: 999px; overflow: hidden;">
                                             <div id="mission-read-bar" style="width: 35%; height: 100%; background: #FFCE47; border-radius: 999px; transition: width 0.35s ease;"></div>
                                         </div>
-                                        <div id="mission-read-status" style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;">Buka menu Materi untuk membaca modul Pecahan, KPK &amp; FPB, atau Bangun Ruang</div>
+                                        <div id="mission-read-status" style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;">Buka menu Materi untuk membaca modul sesuai kelasmu</div>
                                     </div>
                                 </div>
                                 <button type="button" onclick="switchStudentLmsTab('materi')" class="btn btn-outline quiz-action-btn" style="padding: 10px 18px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">
@@ -263,10 +263,10 @@ module.exports = `
                             <div>
                                 <div style="display:flex; align-items:center; gap: 8px; margin-bottom: 3px; flex-wrap:wrap;">
                                     <span class="badge-pill badge-yellow" style="font-size: 10px; font-weight:800;">🔔 Live Class Zoom Minggu Ini</span>
-                                    <span style="font-size: 11.5px; color: #FEF08A;">Sabtu · Pkl 09:00 - 10:15 WIB</span>
+                                    <span id="beranda-live-time" style="font-size: 11.5px; color: #FEF08A;">Sabtu · Pkl 09:00 - 10:15 WIB</span>
                                 </div>
-                                <h3 style="font-size: 15.5px; font-weight: 800; margin: 0; color: #FFFFFF;">
-                                    Kupas Tuntas Soal Cerita KPK &amp; FPB bersama Kak Farhana
+                                <h3 id="beranda-live-title" style="font-size: 15.5px; font-weight: 800; margin: 0; color: #FFFFFF;">
+                                    Live Class Matematika Sesuai Kelasmu
                                 </h3>
                             </div>
                         </div>
@@ -279,61 +279,47 @@ module.exports = `
 
 
                 <!-- ===============================================================
-                     TAB 2: MATERI (DAFTAR LENGKAP KURIKULUM KELAS 4, 5, DAN 6 SD)
+                     TAB 2: MATERI (HANYA MENAMPILKAN KURIKULUM KELAS YANG DIPILIH USER)
                      =============================================================== -->
                 <div id="student-lms-materi" class="hidden" style="display:none;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap: 14px; margin-bottom: 18px;">
                         <div>
-                            <h2 style="font-size: 22px; font-weight: 800; color: #18181B; margin: 0 0 4px 0;">
-                                📚 Pustaka Materi Matematika SD
+                            <h2 id="materi-grade-heading" style="font-size: 22px; font-weight: 800; color: #18181B; margin: 0 0 4px 0;">
+                                📚 Materi Belajar Matematika
                             </h2>
                             <p id="materi-grade-subtitle" style="font-size: 13px; color: var(--text-muted); margin: 0;">
-                                Menampilkan seluruh Bab &amp; Sub-Bab sesuai kurikulum kelasmu.
+                                Menampilkan seluruh Bab &amp; Sub-Bab khusus untuk kelasmu.
                             </p>
                         </div>
 
-                        <!-- Selector Kelas 4 / 5 / 6 SD -->
-                        <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                            <button type="button" id="materi-grade-btn-4" onclick="selectCurriculumGrade('Kelas 4 SD')" class="btn btn-outline quiz-action-btn" style="padding: 8px 14px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
-                                🧭 Kelas 4 SD (8 Bab)
-                            </button>
-                            <button type="button" id="materi-grade-btn-5" onclick="selectCurriculumGrade('Kelas 5 SD')" class="btn btn-primary quiz-action-btn" style="padding: 8px 14px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
-                                🚩 Kelas 5 SD (9 Bab)
-                            </button>
-                            <button type="button" id="materi-grade-btn-6" onclick="selectCurriculumGrade('Kelas 6 SD')" class="btn btn-outline quiz-action-btn" style="padding: 8px 14px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
-                                👑 Kelas 6 SD (7 Bab)
-                            </button>
-                        </div>
+                        <!-- Badge Kelas Terdaftar (Hanya Akses Kelas yang Dipilih saat Registrasi) -->
+                        <span id="materi-locked-grade-badge" class="badge-pill badge-purple-soft" style="padding: 8px 16px; font-size: 12.5px; font-weight: 800; color: #5838CC;">
+                            🧭 Khusus Kelasmu
+                        </span>
                     </div>
 
-                    <!-- Grid Bab & Sub-Bab (Dirender Dinamis oleh JavaScript dari MATHVERSE_CURRICULUM) -->
+                    <!-- Grid Bab & Sub-Bab (Khusus Kelas yang Dipilih Siswa) -->
                     <div id="materi-chapters-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;"></div>
                 </div>
 
 
                 <!-- ===============================================================
-                     TAB 3: QUIZ — JALUR BULAT BERKELOK GAYA DUOLINGO (KELAS 4, 5, 6 SD)
+                     TAB 3: QUIZ — JALUR BULAT BERKELOK GAYA DUOLINGO (KHUSUS KELAS USER)
                      Setiap bulatan = 1 Sub-Bab berisi 5 Soal Asli!
                      =============================================================== -->
                 <div id="student-lms-quiz" class="hidden" style="display:none;">
 
-                    <!-- Baris 1: Pilih Kelas (Kelas 4 SD / Kelas 5 SD / Kelas 6 SD) -->
+                    <!-- Header Kelas Terdaftar & Info Bulatan -->
                     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: 10px; margin-bottom: 14px;">
-                        <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                            <button type="button" id="quiz-grade-btn-4" onclick="selectCurriculumGrade('Kelas 4 SD')" class="btn btn-outline quiz-action-btn" style="padding: 8px 16px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
-                                🧭 Kelas 4 SD
-                            </button>
-                            <button type="button" id="quiz-grade-btn-5" onclick="selectCurriculumGrade('Kelas 5 SD')" class="btn btn-primary quiz-action-btn" style="padding: 8px 16px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
-                                🚩 Kelas 5 SD
-                            </button>
-                            <button type="button" id="quiz-grade-btn-6" onclick="selectCurriculumGrade('Kelas 6 SD')" class="btn btn-outline quiz-action-btn" style="padding: 8px 16px; font-size: 12.5px; font-weight: 800; border-radius: 999px;">
-                                👑 Kelas 6 SD
-                            </button>
+                        <div style="display:flex; align-items:center; gap: 10px; flex-wrap:wrap;">
+                            <span id="quiz-locked-grade-badge" class="badge-pill badge-purple-soft" style="padding: 8px 16px; font-size: 12.5px; font-weight: 800; color: #5838CC;">
+                                🎯 Jalur Quiz Kelasmu
+                            </span>
                         </div>
                         <span id="duo-bab-summary-pill" class="badge-pill badge-yellow" style="font-size: 11.5px; font-weight: 800; color: #18181B;">⭐ Setiap Bulatan = 5 Soal</span>
                     </div>
 
-                    <!-- Baris 2: Pill Pilihan Bab (Bab 1, Bab 2, ... sesuai kelas aktif) -->
+                    <!-- Pill Pilihan Bab (Khusus Bab dari Kelas yang Dipilih Siswa) -->
                     <div id="duo-bab-pills" style="display:flex; gap: 8px; flex-wrap:wrap; margin-bottom: 20px;"></div>
 
                     <!-- Layout 2 Kolom Persis Gaya Duolingo (Kiri: Banner Unit + Jalur Bulat Berkelok, Kanan: Liga & Misi Harian) -->
@@ -443,52 +429,25 @@ module.exports = `
 
 
                 <!-- ===============================================================
-                     TAB 4: LIVE CLASS (JADWAL ZOOM & AKSES PREMIUM XENDIT)
+                     TAB 4: LIVE CLASS (KHUSUS JADWAL ZOOM SESUAI KELAS YANG DIPILIH USER)
                      =============================================================== -->
                 <div id="student-lms-live" class="hidden" style="display:none;">
-                    <div style="margin-bottom: 20px;">
-                        <h2 style="font-size: 22px; font-weight: 800; color: var(--text-dark); margin: 0 0 4px 0;">
-                            📹 Jadwal Live Class Zoom Mingguan
-                        </h2>
-                        <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
-                            Belajar langsung bersama tutor Mathverse melalui sesi Zoom interaktif setiap pekan.
-                        </p>
+                    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap: 12px; margin-bottom: 20px;">
+                        <div>
+                            <h2 style="font-size: 22px; font-weight: 800; color: #18181B; margin: 0 0 4px 0;">
+                                📹 Jadwal Live Class Zoom Mingguan
+                            </h2>
+                            <p id="live-grade-subtitle" style="font-size: 13px; color: var(--text-muted); margin: 0;">
+                                Jadwal bimbingan tatap muka Zoom khusus untuk kelasmu.
+                            </p>
+                        </div>
+                        <span id="live-locked-grade-badge" class="badge-pill badge-purple-soft" style="padding: 8px 16px; font-size: 12.5px; font-weight: 800; color: #5838CC;">
+                            📹 Khusus Kelasmu
+                        </span>
                     </div>
 
-                    <div style="display:flex; flex-direction:column; gap: 16px;">
-                        <div class="mv-card quiz-card-interactive" style="padding: 22px; border-left: 5px solid var(--primary); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 14px;">
-                            <div>
-                                <span class="badge-pill badge-yellow" style="font-size: 10.5px; margin-bottom: 4px;">Sabtu · 09:00 - 10:15 WIB</span>
-                                <h3 style="font-size: 17px; font-weight: 800; margin: 0 0 4px 0;">Kupas Tuntas Soal Cerita KPK &amp; FPB</h3>
-                                <div style="font-size: 12.5px; color: var(--text-muted);">Fasilitator: <strong>Kak Farhana Wahidiyah</strong> · Kelas 5 SD</div>
-                            </div>
-                            <button type="button" onclick="handleStudentZoomClick()" class="btn btn-primary quiz-action-btn" style="padding: 10px 20px; font-size: 13px; font-weight: 800; border-radius: 999px;">
-                                Gabung Live Zoom ↗
-                            </button>
-                        </div>
-
-                        <div class="mv-card quiz-card-interactive" style="padding: 22px; border-left: 5px solid #FFCE47; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 14px;">
-                            <div>
-                                <span class="badge-pill badge-purple-soft" style="font-size: 10.5px; margin-bottom: 4px;">Minggu · 10:00 - 11:15 WIB</span>
-                                <h3 style="font-size: 17px; font-weight: 800; margin: 0 0 4px 0;">Trik Cepat Pecahan Senilai &amp; Campuran</h3>
-                                <div style="font-size: 12.5px; color: var(--text-muted);">Fasilitator: <strong>Kak Mourin Aulia</strong> · Kelas 4 SD</div>
-                            </div>
-                            <button type="button" onclick="handleStudentZoomClick()" class="btn btn-outline quiz-action-btn" style="padding: 10px 20px; font-size: 13px; font-weight: 800; border-radius: 999px;">
-                                Gabung Live Zoom ↗
-                            </button>
-                        </div>
-
-                        <div class="mv-card quiz-card-interactive" style="padding: 22px; border-left: 5px solid #10B981; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 14px;">
-                            <div>
-                                <span class="badge-pill badge-purple-soft" style="font-size: 10.5px; margin-bottom: 4px;">Minggu · 13:30 - 14:45 WIB</span>
-                                <h3 style="font-size: 17px; font-weight: 800; margin: 0 0 4px 0;">Visualisasi Volume Kubus, Balok &amp; Tabung</h3>
-                                <div style="font-size: 12.5px; color: var(--text-muted);">Fasilitator: <strong>Kak Firda Nabila</strong> · Kelas 6 SD</div>
-                            </div>
-                            <button type="button" onclick="handleStudentZoomClick()" class="btn btn-outline quiz-action-btn" style="padding: 10px 20px; font-size: 13px; font-weight: 800; border-radius: 999px;">
-                                Gabung Live Zoom ↗
-                            </button>
-                        </div>
-                    </div>
+                    <!-- Daftar Jadwal Live Class (Dirender Dinamis Khusus Kelas Siswa) -->
+                    <div id="student-live-class-list" style="display:flex; flex-direction:column; gap: 16px;"></div>
                 </div>
 
             </main>

@@ -76,53 +76,118 @@ function findChapterById(chapterId) {
     return { grade: fallbackGrade.grade, chapter: fallbackGrade.chapters[0] };
 }
 
+// Jadwal Live Class khusus masing-masing kelas (hanya tampil sesuai kelas pilihan siswa!)
+const liveClassesByGrade = {
+    'Kelas 4 SD': [
+        {
+            dayTime: 'Sabtu · 09:00 - 10:15 WIB',
+            title: 'Kupas Tuntas Operasi Hitung & Kelipatan Bilangan',
+            host: 'Kak Mourin Aulia Renata',
+            accent: '#6344E8'
+        },
+        {
+            dayTime: 'Minggu · 10:00 - 11:15 WIB',
+            title: 'Trik Cepat Pengukuran, Pecahan & Bilangan Romawi',
+            host: 'Kak Mourin Aulia Renata',
+            accent: '#FFCE47'
+        }
+    ],
+    'Kelas 5 SD': [
+        {
+            dayTime: 'Sabtu · 09:00 - 10:15 WIB',
+            title: 'Kupas Tuntas Soal Cerita KPK & FPB',
+            host: 'Kak Farhana Wahidiyah',
+            accent: '#6344E8'
+        },
+        {
+            dayTime: 'Minggu · 10:00 - 11:15 WIB',
+            title: 'Bedah Keliling, Luas Bangun Datar & Pengolahan Data',
+            host: 'Kak Farhana Wahidiyah',
+            accent: '#FFCE47'
+        }
+    ],
+    'Kelas 6 SD': [
+        {
+            dayTime: 'Sabtu · 13:30 - 14:45 WIB',
+            title: 'Tuntas Bilangan Bulat, Akar Pangkat Tiga & Debit',
+            host: 'Kak Rifalsya Dwi Putra S',
+            accent: '#6344E8'
+        },
+        {
+            dayTime: 'Minggu · 13:30 - 14:45 WIB',
+            title: 'Visualisasi Bangun Ruang, Sistem Koordinat & Rata-Rata',
+            host: 'Kak Rifalsya Dwi Putra S',
+            accent: '#10B981'
+        }
+    ]
+};
+
 function syncCurriculumWithStudentGrade(force) {
     const studentGrade = (typeof state !== 'undefined' && state.student && state.student.grade) ? state.student.grade : 'Kelas 5 SD';
-    if (force || !duolingoQuizState.gradeInitialized) {
+    const gradeChanged = duolingoQuizState.activeGrade !== studentGrade;
+    if (force || !duolingoQuizState.gradeInitialized || gradeChanged) {
         duolingoQuizState.gradeInitialized = true;
         duolingoQuizState.activeGrade = studentGrade;
-        duolingoQuizState.activeChapterId = getDefaultChapterForGrade(studentGrade);
+        const gradeData = getCurriculumData(studentGrade);
+        const chapterBelongsToGrade = gradeData && gradeData.chapters.some(c => c.id === duolingoQuizState.activeChapterId);
+        if (!chapterBelongsToGrade || force || gradeChanged) {
+            duolingoQuizState.activeChapterId = getDefaultChapterForGrade(studentGrade);
+        }
     }
 }
 
-// Pilih Kelas (Kelas 4 SD / Kelas 5 SD / Kelas 6 SD) di halaman Materi & Quiz
-function selectCurriculumGrade(grade) {
-    if (!window.MATHVERSE_CURRICULUM || !window.MATHVERSE_CURRICULUM[grade]) return;
-    duolingoQuizState.gradeInitialized = true;
-    duolingoQuizState.activeGrade = grade;
-    duolingoQuizState.activeChapterId = getDefaultChapterForGrade(grade);
+function updateLockedGradeBadges() {
+    const gradeData = getCurriculumData(duolingoQuizState.activeGrade);
+    if (!gradeData) return;
 
-    updateGradeSelectorButtons();
-    renderMateriGrid();
-    renderDuolingoPath();
-    updateBerandaContinueBanner();
+    const materiHead = document.getElementById('materi-grade-heading');
+    const materiBadge = document.getElementById('materi-locked-grade-badge');
+    const quizBadge = document.getElementById('quiz-locked-grade-badge');
+    const liveBadge = document.getElementById('live-locked-grade-badge');
+    const liveSub = document.getElementById('live-grade-subtitle');
+
+    if (materiHead) materiHead.textContent = '📚 Materi Belajar ' + gradeData.grade;
+    if (materiBadge) materiBadge.textContent = gradeData.icon + ' Khusus ' + gradeData.grade + ' (' + gradeData.chapters.length + ' Bab)';
+    if (quizBadge) quizBadge.textContent = gradeData.icon + ' Jalur Quiz ' + gradeData.grade + ' (' + gradeData.chapters.length + ' Bab)';
+    if (liveBadge) liveBadge.textContent = '📹 Khusus ' + gradeData.grade;
+    if (liveSub) liveSub.textContent = 'Jadwal bimbingan tatap muka Zoom eksklusif untuk siswa ' + gradeData.grade + '.';
 }
 
-function updateGradeSelectorButtons() {
-    const gradeMap = [
-        { grade: 'Kelas 4 SD', num: '4' },
-        { grade: 'Kelas 5 SD', num: '5' },
-        { grade: 'Kelas 6 SD', num: '6' }
-    ];
-    gradeMap.forEach(item => {
-        const isSelected = (duolingoQuizState.activeGrade === item.grade);
-        ['materi-grade-btn-' + item.num, 'quiz-grade-btn-' + item.num].forEach(id => {
-            const btn = document.getElementById(id);
-            if (btn) {
-                if (isSelected) {
-                    btn.classList.remove('btn-outline');
-                    btn.classList.add('btn-primary');
-                } else {
-                    btn.classList.remove('btn-primary');
-                    btn.classList.add('btn-outline');
-                }
-            }
-        });
-    });
+// Render Jadwal Live Class khusus kelas siswa (di Beranda & Tab Live Class)
+function renderLiveClassesByGrade() {
+    syncCurriculumWithStudentGrade(false);
+    updateLockedGradeBadges();
+
+    const grade = duolingoQuizState.activeGrade;
+    const sessions = liveClassesByGrade[grade] || liveClassesByGrade['Kelas 5 SD'];
+
+    // 1. Update banner Live Class di halaman Beranda (sesi pertama khusus kelas siswa)
+    if (sessions && sessions.length > 0) {
+        const berandaTime = document.getElementById('beranda-live-time');
+        const berandaTitle = document.getElementById('beranda-live-title');
+        if (berandaTime) berandaTime.textContent = sessions[0].dayTime + ' · ' + grade;
+        if (berandaTitle) berandaTitle.textContent = sessions[0].title + ' bersama ' + sessions[0].host;
+    }
+
+    // 2. Render daftar sesi khusus kelas siswa di tab Live Class
+    const listEl = document.getElementById('student-live-class-list');
+    if (listEl) {
+        listEl.innerHTML = sessions.map((s, idx) => {
+            return '<div class="mv-card quiz-card-interactive" style="padding: 22px; border-left: 5px solid ' + s.accent + '; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 14px;">'
+                + '<div>'
+                + '<span class="badge-pill ' + (idx === 0 ? 'badge-yellow' : 'badge-purple-soft') + '" style="font-size: 10.5px; margin-bottom: 4px;">' + s.dayTime + '</span>'
+                + '<h3 style="font-size: 17px; font-weight: 800; color: #18181B; margin: 0 0 4px 0;">' + s.title + '</h3>'
+                + '<div style="font-size: 12.5px; color: var(--text-muted);">Fasilitator: <strong>' + s.host + '</strong> · ' + grade + '</div>'
+                + '</div>'
+                + '<button type="button" onclick="handleStudentZoomClick()" class="btn ' + (idx === 0 ? 'btn-primary' : 'btn-outline') + ' quiz-action-btn" style="padding: 10px 20px; font-size: 13px; font-weight: 800; border-radius: 999px;">Gabung Live Zoom ↗</button>'
+                + '</div>';
+        }).join('');
+    }
 }
 
-// Update Banner "Lanjutkan Belajar" di Halaman Beranda sesuai Kelas & Bab Aktif
+// Update Banner "Lanjutkan Belajar" & Misi Harian di Halaman Beranda sesuai Kelas Siswa
 function updateBerandaContinueBanner() {
+    syncCurriculumWithStudentGrade(false);
     const found = findChapterById(duolingoQuizState.activeChapterId);
     if (!found || !found.chapter) return;
     const ch = found.chapter;
@@ -130,10 +195,12 @@ function updateBerandaContinueBanner() {
     const titleEl = document.getElementById('beranda-continue-title');
     const descEl = document.getElementById('beranda-continue-desc');
     const btnEl = document.getElementById('beranda-continue-quiz-btn');
+    const missionQuizTitle = document.getElementById('mission-quiz-title');
 
     if (titleEl) titleEl.textContent = ch.bab + ': ' + ch.title + ' (' + found.grade + ')';
     if (descEl) descEl.innerHTML = ch.desc + ' Selesaikan <strong>' + ch.subChapters.length + ' bulatan Quiz</strong> (5 soal/bulatan) untuk meraih bonus XP &amp; Koin!';
     if (btnEl) btnEl.textContent = 'Mulai Quiz ' + ch.title + ' 🚀';
+    if (missionQuizTitle) missionQuizTitle.textContent = 'Selesaikan 1 Quiz ' + ch.title + ' (5 Soal)';
 }
 
 function startActiveChapterQuiz() {
@@ -142,11 +209,12 @@ function startActiveChapterQuiz() {
 }
 
 // =========================================================================
-// RENDER MENU MATERI (MENAMPILKAN SEMUA BAB & SUB-BAB SESUAI KELAS)
+// RENDER MENU MATERI (HANYA BAB & SUB-BAB SESUAI KELAS YANG DIPILIH SISWA)
 // =========================================================================
 function renderMateriGrid() {
     syncCurriculumWithStudentGrade(false);
-    updateGradeSelectorButtons();
+    updateLockedGradeBadges();
+    renderLiveClassesByGrade();
 
     const grid = document.getElementById('materi-chapters-grid');
     if (!grid) return;
@@ -157,7 +225,7 @@ function renderMateriGrid() {
     const subTitle = document.getElementById('materi-grade-subtitle');
     if (subTitle) {
         const totalSub = gradeData.chapters.reduce((acc, c) => acc + c.subChapters.length, 0);
-        subTitle.textContent = gradeData.grade + ' · ' + gradeData.chapters.length + ' Bab Lengkap (' + totalSub + ' Sub-Bab · ' + (totalSub * 5) + ' Soal Quiz).';
+        subTitle.textContent = 'Khusus ' + gradeData.grade + ' · ' + gradeData.chapters.length + ' Bab Lengkap (' + totalSub + ' Sub-Bab · ' + (totalSub * 5) + ' Soal Quiz).';
     }
 
     grid.innerHTML = gradeData.chapters.map((ch, idx) => {
@@ -286,7 +354,7 @@ async function claimDuolingoChest(chapterId) {
 // =========================================================================
 function renderDuolingoPath() {
     syncCurriculumWithStudentGrade(false);
-    updateGradeSelectorButtons();
+    updateLockedGradeBadges();
     updateBerandaContinueBanner();
 
     const container = document.getElementById('duo-path-container');
