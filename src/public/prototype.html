@@ -3378,89 +3378,7 @@
     </div>
 
 
-    <!-- MODAL 5: SIMULASI ZOOM LIVE CLASS -->
-    <div id="modal-zoom" class="modal-backdrop" style="display:none;">
-        <div class="mv-card" style="width: 100%; max-width: 820px; padding: 0; overflow: hidden; background: #0F172A; color: #FFFFFF; border: 1.5px solid #334155;">
-            <!-- Zoom Header Bar -->
-            <div style="background: #1E293B; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155;">
-                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                    <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #EF4444;"></span>
-                    <span id="modal-zoom-title" style="font-size: 13px; font-weight: 800; color: #F8FAFC;">LIVE: Kelas 5 SD — Kupas Tuntas KPK &amp; FPB</span>
-                    <span id="modal-zoom-link-display" class="badge-pill" style="background: rgba(99, 102, 241, 0.2); color: #A5B4FC; font-size: 11px;">Zoom ID: 883-9201-9485</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 12px;">
-                    <span style="font-size: 12px; color: #94A3B8;">Fasilitator: <strong style="color:#FFCE47;" id="modal-zoom-host">Kak Farhana Wahidiyah</strong></span>
-                    <button type="button" onclick="closeModal('modal-zoom')" class="btn" style="background: #EF4444; color: #FFFFFF; padding: 5px 12px; font-size: 11.5px; border-radius: 6px;">
-                        Tinggalkan Sesi ✕
-                    </button>
-                </div>
-            </div>
-
-            <!-- Zoom Video Stage Layout -->
-            <div style="display: flex; min-height: 380px; background: #0B0F19;">
-                <div style="flex: 1; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(circle at center, #1E293B 0%, #0F172A 100%); position: relative;">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span class="badge-pill badge-yellow" style="color: #000; font-weight: 800;">Papan Tulis Interaktif</span>
-                        <span style="font-size: 12px; color: #34D399;">Presensi Siswa: Tercatat Otomatis ✓</span>
-                    </div>
-
-                    <div style="text-align: center; padding: 24px; background: rgba(15, 23, 42, 0.75); border: 1.5px dashed #475569; border-radius: 14px; margin: 20px 0;">
-                        <div style="font-size: 13px; color: #38BDF8; font-weight: 700; margin-bottom: 6px;">PEMBAHASAN SOAL KPK &amp; FPB:</div>
-                        <h3 style="font-size: 19px; font-weight: 800; color: #FFFFFF; margin-bottom: 12px; line-height: 1.4;">
-                            "Lampu A menyala tiap 6 detik, Lampu B tiap 8 detik.<br>Pada detik keberapakah menyala bersama?"
-                        </h3>
-                        <div style="display: inline-flex; gap: 14px; background: #1E293B; padding: 8px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;">
-                            <span style="color: #FBBF24;">KPK(6, 8) = 24</span>
-                            <span style="color: #94A3B8;">·</span>
-                            <span style="color: #34D399;">Jawaban: Detik ke-24</span>
-                        </div>
-                    </div>
-
-                    <div style="position: absolute; bottom: 20px; right: 20px; width: 130px; height: 95px; background: #334155; border-radius: 10px; border: 2px solid #6366F1; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 6px;">
-                        <div style="text-align: center; margin-bottom: 4px; font-size: 26px;">👩‍🏫</div>
-                        <div style="font-size: 9.5px; font-weight: 800; background: rgba(0,0,0,0.7); padding: 2px 4px; border-radius: 4px; text-align: center;" id="modal-zoom-badge-host">
-                            Kak Farhana (Host)
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Chat Box Sidebar -->
-                <div style="width: 250px; background: #1E293B; border-left: 1px solid #334155; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div style="padding: 10px 14px; border-bottom: 1px solid #334155; font-size: 12px; font-weight: 800; color: #94A3B8;">
-                        Obrolan Kelas Live
-                    </div>
-                    <div style="padding: 12px; font-size: 11.5px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex: 1;">
-                        <div>
-                            <strong style="color: #FBBF24;">Fasilitator:</strong>
-                            <div style="color: #E2E8F0;">Halo adik-adik, mari kita diskusikan soal KPK!</div>
-                        </div>
-                        <div>
-                            <strong style="color: #60A5FA;">Alya Putri:</strong>
-                            <div style="color: #CBD5E1;">Siap Kak, caranya mudah dipahami!</div>
-                        </div>
-                    </div>
-                    <div style="padding: 8px; border-top: 1px solid #334155;">
-                        <button type="button" onclick="showToast('Pesan sapaan terkirim ke Fasilitator!')" class="btn btn-outline" style="width:100%; font-size:11px; padding:6px; color:#A5B4FC; border-color:#475569;">
-                            Kirim Sapaan ✋
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Footer Control Bar -->
-            <div style="background: #1E293B; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #334155; flex-wrap: wrap; gap: 10px;">
-                <span style="font-size: 12px; color: #94A3B8;">Koneksi Live: Stabil (28 ms) · Link Zoom resmi diatur oleh Admin</span>
-                <div style="display: flex; gap: 8px; align-items: center;">
-                    <a id="modal-zoom-open-btn" href="https://zoom.us/j/88392019485" target="_blank" rel="noopener noreferrer" class="btn btn-yellow" style="padding: 6px 16px; font-size: 12px; font-weight: 800; text-decoration: none;">
-                        Buka Aplikasi Zoom ↗
-                    </a>
-                    <button type="button" onclick="closeModal('modal-zoom')" class="btn btn-primary" style="padding: 6px 18px; font-size: 12px;">
-                        Selesai &amp; Kembali
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- MODAL SIMULASI ZOOM DIHAPUS: Tombol "Gabung Live Zoom" siswa sekarang langsung redirect ke Link Zoom dari Admin (window.open) -->
 
 
     <!-- MODAL 6: UPGRADE KE PAKET PREMIUM (TRIGGERED DARI TOMBOL ZOOM / VIDEO JIKA FREE) -->
@@ -3902,7 +3820,7 @@ const state = {
             sessionSlot: 'Sesi 1 / Minggu',
             day: 'Setiap Rabu',
             time: '15:30 - 16:45 WIB',
-            topic: 'Kupas Tuntas Operasi Hitung &amp; Kelipatan Bilangan',
+            topic: 'Kupas Tuntas Operasi Hitung & Kelipatan Bilangan',
             host: 'Kak Mourin Aulia Renata',
             zoomLink: 'https://zoom.us/j/88392019484',
             youtubeLink: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+operasi+hitung+bilangan'
@@ -3913,7 +3831,7 @@ const state = {
             sessionSlot: 'Sesi 2 / Minggu',
             day: 'Setiap Sabtu',
             time: '09:00 - 10:15 WIB',
-            topic: 'Trik Cepat Pengukuran, Pecahan &amp; Bilangan Romawi',
+            topic: 'Trik Cepat Pengukuran, Pecahan & Bilangan Romawi',
             host: 'Kak Mourin Aulia Renata',
             zoomLink: 'https://zoom.us/j/88392019485',
             youtubeLink: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+pecahan+senilai'
@@ -3924,7 +3842,7 @@ const state = {
             sessionSlot: 'Sesi 1 / Minggu',
             day: 'Setiap Kamis',
             time: '16:00 - 17:15 WIB',
-            topic: 'Kupas Tuntas Soal Cerita KPK &amp; FPB',
+            topic: 'Kupas Tuntas Soal Cerita KPK & FPB',
             host: 'Kak Farhana Wahidiyah',
             zoomLink: 'https://zoom.us/j/88392019501',
             youtubeLink: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+kpk+dan+fpb'
@@ -3935,7 +3853,7 @@ const state = {
             sessionSlot: 'Sesi 2 / Minggu',
             day: 'Setiap Sabtu',
             time: '10:30 - 11:45 WIB',
-            topic: 'Bedah Keliling, Luas Bangun Datar &amp; Pengolahan Data',
+            topic: 'Bedah Keliling, Luas Bangun Datar & Pengolahan Data',
             host: 'Kak Farhana Wahidiyah',
             zoomLink: 'https://zoom.us/j/88392019502',
             youtubeLink: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+keliling+bangun+datar'
@@ -3946,7 +3864,7 @@ const state = {
             sessionSlot: 'Sesi 1 / Minggu',
             day: 'Setiap Jumat',
             time: '16:00 - 17:15 WIB',
-            topic: 'Tuntas Bilangan Bulat, Akar Pangkat Tiga &amp; Debit',
+            topic: 'Tuntas Bilangan Bulat, Akar Pangkat Tiga & Debit',
             host: 'Kak Rifalsya Dwi Putra S',
             zoomLink: 'https://zoom.us/j/88392019601',
             youtubeLink: 'https://www.youtube.com/results?search_query=matematika+kelas+6+sd+bilangan+bulat'
@@ -3957,7 +3875,7 @@ const state = {
             sessionSlot: 'Sesi 2 / Minggu',
             day: 'Setiap Minggu',
             time: '13:30 - 14:45 WIB',
-            topic: 'Visualisasi Bangun Ruang, Sistem Koordinat &amp; Rata-Rata',
+            topic: 'Visualisasi Bangun Ruang, Sistem Koordinat & Rata-Rata',
             host: 'Kak Rifalsya Dwi Putra S',
             zoomLink: 'https://zoom.us/j/88392019602',
             youtubeLink: 'https://www.youtube.com/results?search_query=matematika+kelas+6+sd+bangun+ruang'
@@ -4681,7 +4599,10 @@ function loadFromStorage() {
         if (savedSessions) {
             const parsedSessions = JSON.parse(savedSessions);
             if (Array.isArray(parsedSessions) && parsedSessions.length > 0) {
-                state.liveSessions = parsedSessions;
+                state.liveSessions = parsedSessions.map(s => ({
+                    ...s,
+                    topic: typeof s.topic === 'string' ? s.topic.replace(/&amp;/g, '&') : s.topic
+                }));
             }
         }
         // Muat tabel daftar verifikasi video YouTube di Panel Admin
@@ -5407,33 +5328,37 @@ function getYoutubeLinkForChapter(chapterId) {
     return '';
 }
 
-// Klik tombol "Gabung Live Zoom" pada Dashboard Siswa
-// Mengambil Link Zoom asli yang diatur Admin di state.liveSessions sesuai kelas siswa
+// =========================================================================
+// REDIRECT LANGSUNG KE LINK ZOOM DARI ADMIN (TANPA POP-UP SIMULASI!)
+// Cara kerja:
+// 1. Saat siswa mengklik "Gabung Live Zoom ↗", sistem mengecek paket Premium.
+// 2. Sistem mencari objek sesi yang cocok di state.liveSessions (yang dikelola Admin).
+// 3. Browser langsung membuka URL Zoom tersebut di tab baru via window.open(linkZoom, '_blank').
+// =========================================================================
 function handleStudentZoomClick(sessionId) {
-    if (state.student.plan === 'premium') {
-        const gradeSessions = state.liveSessions.filter(s => s.grade === state.student.grade);
-        const session = (sessionId ? state.liveSessions.find(s => s.id === sessionId) : null) || gradeSessions[0] || state.liveSessions[0];
-
-        if (session) {
-            const titleEl = document.getElementById('modal-zoom-title');
-            const hostEl = document.getElementById('modal-zoom-host');
-            const badgeHostEl = document.getElementById('modal-zoom-badge-host');
-            const linkDispEl = document.getElementById('modal-zoom-link-display');
-            const openBtnEl = document.getElementById('modal-zoom-open-btn');
-
-            if (titleEl) titleEl.textContent = 'LIVE: ' + session.grade + ' — ' + session.topic;
-            if (hostEl) hostEl.textContent = session.host;
-            if (badgeHostEl) badgeHostEl.textContent = session.host.split(' ').slice(0, 2).join(' ') + ' (Host)';
-            if (linkDispEl) linkDispEl.textContent = session.zoomLink || 'Zoom Diatur Admin';
-            if (openBtnEl) openBtnEl.href = session.zoomLink || 'https://zoom.us';
-        }
-
-        const modal = document.getElementById('modal-zoom');
-        if (modal) modal.style.display = 'flex';
-    } else {
+    if (state.student.plan !== 'premium') {
         showToast('⚠️ Sesi Live Class Zoom hanya untuk paket Premium. Silakan upgrade!');
         openUpgradeModal();
+        return;
     }
+
+    // Ambil jadwal Live Class sesuai ID yang diklik atau jadwal pertama di kelas siswa
+    const gradeSessions = state.liveSessions.filter(s => s.grade === state.student.grade);
+    const session = (sessionId ? state.liveSessions.find(s => s.id === sessionId) : null) || gradeSessions[0] || state.liveSessions[0];
+
+    let linkZoom = (session && session.zoomLink) ? session.zoomLink.trim() : '';
+    if (!linkZoom) {
+        showToast('⚠️ Link Zoom untuk sesi ini belum diatur oleh Admin.');
+        return;
+    }
+    // Pastikan format URL memiliki protokol https:// agar terbuka dengan benar
+    if (!/^https?:\/\//i.test(linkZoom)) {
+        linkZoom = 'https://' + linkZoom;
+    }
+
+    // Langsung redirect ke Link Zoom yang dikelola Admin di tab baru!
+    window.open(linkZoom, '_blank', 'noopener,noreferrer');
+    showToast('📹 Mengarahkan langsung ke Zoom: "' + (session ? session.topic : 'Live Class') + '"!');
 }
 
 // Handler tombol Video (tanpa pop-up TV — langsung redirect ke YouTube via window.open)
@@ -5868,6 +5793,27 @@ function handleAdminCreateSchedule(event) {
     showToast('✓ Jadwal Live Class (' + sessionSlot + ') & Link Zoom berhasil diterbitkan untuk ' + host + '!');
 }
 
+function handleAdminUpdateZoomLink(id) {
+    const inp = document.getElementById('adm-edit-zoom-' + id);
+    const s = state.liveSessions.find(x => x.id === id);
+    if (!inp || !s) return;
+    let url = inp.value.trim();
+    if (!url) {
+        showToast('⚠️ Link Zoom tidak boleh kosong.');
+        return;
+    }
+    if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+        inp.value = url;
+    }
+    s.zoomLink = url;
+    saveToStorage();
+    renderAdminPortal();
+    renderFacilitatorPortal();
+    if (typeof renderLiveClassesByGrade === 'function') renderLiveClassesByGrade();
+    showToast('✓ Link Zoom sesi "' + s.topic + '" berhasil diperbarui! Siswa kini langsung diarahkan ke link baru ini.');
+}
+
 function handleAdminDeleteSchedule(id) {
     if (confirm('Apakah Anda yakin ingin menghapus jadwal live ini?')) {
         state.liveSessions = state.liveSessions.filter(s => s.id !== id);
@@ -5967,7 +5913,12 @@ function renderAdminPortal() {
                 <td><code>${s.time}</code></td>
                 <td>${s.topic}</td>
                 <td><strong>${s.host}</strong></td>
-                <td><a href="${s.zoomLink}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-size:11.5px; text-decoration:none; font-weight:700;">Buka Zoom ↗</a></td>
+                <td>
+                    <div style="display:flex; align-items:center; gap:6px; min-width:210px;">
+                        <input type="url" id="adm-edit-zoom-${s.id}" class="form-input" value="${s.zoomLink}" style="padding:5px 8px; font-size:11.5px; min-width:150px;">
+                        <button type="button" onclick="handleAdminUpdateZoomLink(${s.id})" class="btn btn-primary" style="padding:5px 10px; font-size:11px; white-space:nowrap;">Simpan</button>
+                    </div>
+                </td>
                 <td>
                     <button type="button" onclick="handleAdminDeleteSchedule(${s.id})" class="btn btn-outline" style="padding:4px 10px; font-size:11px; color:#DC2626; border-color:#FECACA;">
                         Hapus
