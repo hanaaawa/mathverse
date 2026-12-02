@@ -129,12 +129,15 @@ module.exports = `
 
             <!-- ==================== TABEL 1: JADWAL LIVE CLASS ==================== -->
             <div id="adm-subpage-jadwal" class="admin-subpage">
-                <!-- Form Tambah Jadwal Baru -->
+                <!-- Form Tambah Jadwal Baru (Mingguan, 2x Seminggu + Input Link Zoom oleh Admin) -->
                 <div class="mv-card" style="padding: 22px; margin-bottom: 24px;">
-                    <span class="badge-pill badge-purple-soft" style="margin-bottom:6px;">Wewenang Super Admin</span>
-                    <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 4px;">Tambah Jadwal Live Class Baru</h3>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                        <span class="badge-pill badge-purple-soft">Wewenang Super Admin</span>
+                        <span class="badge-pill badge-yellow">📅 Jadwal Mingguan · 2x Seminggu / Kelas</span>
+                    </div>
+                    <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 4px;">Buat Jadwal Live Class Zoom Mingguan</h3>
                     <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
-                        Tentukan kelas, hari/tanggal, jam tayang, topik, dan tugaskan ke salah satu dari 3 Fasilitator resmi.
+                        Admin mengatur jadwal Live Class (<strong>2x seminggu</strong> untuk setiap kelas) beserta <strong>Link Zoom Meeting</strong>. Link Zoom ini akan otomatis tampil Read-Only di Panel Fasilitator dan langsung aktif di Dashboard Siswa.
                     </p>
 
                     <form id="form-adm-create-sched" onsubmit="handleAdminCreateSchedule(event)">
@@ -159,12 +162,26 @@ module.exports = `
 
                         <div class="grid-2">
                             <div class="form-group">
-                                <label class="form-label">Hari &amp; Tanggal</label>
-                                <input type="text" id="adm-input-day" class="form-input" placeholder="contoh: Sabtu, 6 Desember 2026" value="Sabtu, 6 Desember 2026" required>
+                                <label class="form-label">Slot Pertemuan Mingguan (2x Seminggu)</label>
+                                <select id="adm-input-session-slot" class="form-input" required>
+                                    <option value="Sesi 1 / Minggu">Sesi 1 / Minggu (Pertemuan Pertama)</option>
+                                    <option value="Sesi 2 / Minggu">Sesi 2 / Minggu (Pertemuan Kedua)</option>
+                                </select>
                             </div>
                             <div class="form-group">
+                                <label class="form-label">Hari / Jadwal Mingguan</label>
+                                <input type="text" id="adm-input-day" class="form-input" placeholder="contoh: Setiap Rabu / Sabtu, 6 Desember 2026" value="Setiap Rabu" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
                                 <label class="form-label">Waktu Pelaksanaan</label>
-                                <input type="text" id="adm-input-time" class="form-input" placeholder="contoh: 09:00 - 10:15 WIB" value="09:00 - 10:15 WIB" required>
+                                <input type="text" id="adm-input-time" class="form-input" placeholder="contoh: 16:00 - 17:15 WIB" value="16:00 - 17:15 WIB" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Link Zoom Meeting (Diisi oleh Admin)</label>
+                                <input type="url" id="adm-input-zoom" class="form-input" placeholder="https://zoom.us/j/98451234567" value="https://zoom.us/j/98451234567" required>
                             </div>
                         </div>
 
@@ -175,7 +192,7 @@ module.exports = `
 
                         <div style="text-align: right;">
                             <button type="submit" class="btn btn-primary" style="padding: 10px 24px; font-weight: 800;">
-                                + Terbitkan Jadwal Live 🚀
+                                + Terbitkan Jadwal Live Zoom 🚀
                             </button>
                         </div>
                     </form>
@@ -183,9 +200,9 @@ module.exports = `
 
                 <!-- Tabel Jadwal Live Class -->
                 <div class="mv-card" style="padding: 24px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
-                        <h3 style="font-size: 16px; font-weight: 800; margin: 0;">Daftar Jadwal Live Class Aktif</h3>
-                        <span class="badge-pill badge-yellow" id="adm-count-schedules">3 Jadwal</span>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px; flex-wrap:wrap; gap:8px;">
+                        <h3 style="font-size: 16px; font-weight: 800; margin: 0;">Daftar Jadwal Live Class Mingguan Aktif (2x Seminggu/Kelas)</h3>
+                        <span class="badge-pill badge-yellow" id="adm-count-schedules">6 Jadwal Aktif</span>
                     </div>
 
                     <div style="overflow-x:auto;">
@@ -193,11 +210,11 @@ module.exports = `
                             <thead>
                                 <tr>
                                     <th>Kelas</th>
-                                    <th>Hari / Tanggal</th>
+                                    <th>Sesi &amp; Hari</th>
                                     <th>Waktu</th>
                                     <th>Topik</th>
                                     <th>Fasilitator</th>
-                                    <th>Link Zoom</th>
+                                    <th>Link Zoom (Admin)</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>

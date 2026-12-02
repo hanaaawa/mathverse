@@ -100,15 +100,15 @@ module.exports = `
             <div class="container" style="display:flex; justify-content:space-between; align-items:center; padding: 10px 16px;">
                 <div class="nav-pills" style="margin: 0; gap: 8px;">
                     <button id="guru-tab-btn-jadwal" type="button" onclick="switchGuruSubTab('jadwal')" class="nav-pill active">
-                        📹 1. Jadwal Live Class
+                        ▶️ 1. Jadwal &amp; Link YouTube
                     </button>
                     <button id="guru-tab-btn-progress" type="button" onclick="switchGuruSubTab('progress')" class="nav-pill">
-                        📊 2. Progress Nilai Siswa
+                        📊 2. Progress Siswa
                     </button>
                 </div>
 
                 <div>
-                    <span class="badge-pill badge-yellow" id="guru-status-pill">Sesi Aktif: Terjadwal</span>
+                    <span class="badge-pill badge-yellow" id="guru-status-pill">Sesi Aktif: 2x Seminggu</span>
                 </div>
             </div>
         </div>
@@ -123,7 +123,7 @@ module.exports = `
                         Halo, Kak Mourin! Anda mengampu Kelas 4 SD
                     </h1>
                     <p style="font-size: 13px; color: #C7D2FE; margin: 0; max-width: 640px;">
-                        Kelola tautan Zoom dan materi video pembahasan yang ditugaskan oleh Admin, serta pantau riwayat nilai kuis siswa binaan Anda.
+                        Fokus mengelola <strong>Link Video YouTube</strong> pembahasan materi untuk siswa Anda. Link Zoom Live Class diatur oleh Admin (Read-Only), dan pantau progress nilai kuis serta kehadiran siswa di tab Progress Siswa.
                     </p>
                 </div>
                 <div>
@@ -135,16 +135,36 @@ module.exports = `
             </div>
 
 
-            <!-- ==================== MENU 1: JADWAL LIVE ==================== -->
+            <!-- ==================== MENU 1: JADWAL LIVE (ZOOM READ-ONLY) & LINK YOUTUBE MATERI ==================== -->
             <div id="guru-subpage-jadwal">
+                <!-- BAGIAN A: KELOLA LINK VIDEO YOUTUBE PER BAB MATERI (TERHUBUNG KE TOMBOL VIDEO SISWA) -->
+                <div class="mv-card" style="padding: 24px; margin-bottom: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 16px;">
+                        <div>
+                            <span class="badge-pill badge-yellow" style="margin-bottom:4px;">Terhubung ke Dashboard Siswa</span>
+                            <h2 style="font-size: 18px; font-weight: 800; color: var(--text-dark); margin: 0 0 4px 0;">
+                                ▶️ Kelola Link Video YouTube Materi (<span id="guru-materi-class-tag">Kelas 4 SD</span>)
+                            </h2>
+                            <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
+                                Masukkan URL YouTube untuk setiap bab materi. Saat siswa mengklik tombol <strong>"🎬 Video"</strong> di dashboardnya, browser akan langsung membuka link YouTube yang Anda simpan di sini!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="guru-materi-youtube-container" style="display:flex; flex-direction:column; gap:12px;">
+                        <!-- Rendered dynamically via state.materiVideos -->
+                    </div>
+                </div>
+
+                <!-- BAGIAN B: JADWAL LIVE CLASS DARI ADMIN (LINK ZOOM READ-ONLY) -->
                 <div class="mv-card" style="padding: 24px; margin-bottom: 24px;">
                     <div style="margin-bottom: 16px;">
-                        <span class="badge-pill badge-purple-soft" style="margin-bottom:4px;">Sesi Pembelajaran Interaktif</span>
-                        <h2 style="font-size: 18px; font-weight: 800; color: var(--text-dark);">
-                            1. Jadwal Live Class dari Admin
+                        <span class="badge-pill badge-purple-soft" style="margin-bottom:4px;">Jadwal Mingguan (2x Seminggu) · Diatur Admin</span>
+                        <h2 style="font-size: 18px; font-weight: 800; color: var(--text-dark); margin: 0 0 4px 0;">
+                            📹 Jadwal Live Class dari Admin
                         </h2>
                         <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
-                            Silakan masukkan <strong>Link Zoom</strong> dan <strong>Link PPT / YouTube</strong> untuk setiap sesi yang ditugaskan kepada Anda, lalu klik <strong>Simpan Perubahan</strong>.
+                            <strong>Tautan Zoom Meeting bersifat Read-Only</strong> karena diatur langsung oleh Admin. Anda cukup menginput atau memperbarui <strong>Link Video YouTube Pembahasan</strong> untuk setiap sesi.
                         </p>
                     </div>
 
@@ -156,22 +176,22 @@ module.exports = `
             </div>
 
 
-            <!-- ==================== MENU 2: PROGRESS SISWA (READ-ONLY) ==================== -->
+            <!-- ==================== MENU 2: PROGRESS SISWA (PROGRESS BAR NILAI KUIS & KEHADIRAN LIVE) ==================== -->
             <div id="guru-subpage-progress" style="display:none;">
                 <div class="mv-card" style="padding: 24px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px; flex-wrap:wrap; gap:12px;">
                         <div>
-                            <span class="badge-pill badge-yellow" style="margin-bottom:4px;">Pantauan Nilai Siswa</span>
-                            <h2 style="font-size: 18px; font-weight: 800; color: var(--text-dark);">
-                                2. Progress Nilai Kuis Siswa Binaan
+                            <span class="badge-pill badge-yellow" style="margin-bottom:4px;">Pantauan Nilai &amp; Kehadiran</span>
+                            <h2 style="font-size: 18px; font-weight: 800; color: var(--text-dark); margin: 0 0 4px 0;">
+                                📊 Progress Siswa Binaan
                             </h2>
                             <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
-                                Rekapitulasi nilai latihan dan kuis siswa (hanya dapat melihat perkembangan / read-only).
+                                Daftar siswa sesuai kelas yang Anda ampu beserta <strong>progress bar nilai kuis</strong> dan <strong>status kehadiran Live Class (Hadir / Tidak Hadir)</strong>.
                             </p>
                         </div>
                         <div style="display:flex; gap: 8px; align-items:center;">
                             <span class="badge-pill badge-purple-soft" id="guru-progress-class-tag">Kelas 4 SD</span>
-                            <button type="button" onclick="showToast('Data progress siswa telah diperbarui!')" class="btn btn-outline" style="padding: 6px 12px; font-size: 11.5px;">
+                            <button type="button" onclick="renderFacilitatorPortal(); showToast('Data progress siswa telah diperbarui!')" class="btn btn-outline" style="padding: 6px 12px; font-size: 11.5px;">
                                 🔄 Refresh
                             </button>
                         </div>
@@ -182,13 +202,10 @@ module.exports = `
                             <thead>
                                 <tr>
                                     <th>Nama Siswa</th>
-                                    <th>Username</th>
                                     <th>Paket</th>
-                                    <th>Level 1: Pecahan</th>
-                                    <th>Level 2: KPK &amp; FPB</th>
-                                    <th>Level 3: Bangun Ruang</th>
+                                    <th style="min-width: 230px;">Progress Nilai Kuis</th>
                                     <th>Rata-rata</th>
-                                    <th>Kehadiran Live</th>
+                                    <th>Status Kehadiran Live Class</th>
                                 </tr>
                             </thead>
                             <tbody id="guru-students-tbody">

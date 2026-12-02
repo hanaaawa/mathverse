@@ -76,51 +76,18 @@ function findChapterById(chapterId) {
     return { grade: fallbackGrade.grade, chapter: fallbackGrade.chapters[0] };
 }
 
-// Jadwal Live Class khusus masing-masing kelas (hanya tampil sesuai kelas pilihan siswa!)
-const liveClassesByGrade = {
-    'Kelas 4 SD': [
-        {
-            dayTime: 'Sabtu · 09:00 - 10:15 WIB',
-            title: 'Kupas Tuntas Operasi Hitung & Kelipatan Bilangan',
-            host: 'Kak Mourin Aulia Renata',
-            accent: '#6344E8'
-        },
-        {
-            dayTime: 'Minggu · 10:00 - 11:15 WIB',
-            title: 'Trik Cepat Pengukuran, Pecahan & Bilangan Romawi',
-            host: 'Kak Mourin Aulia Renata',
-            accent: '#FFCE47'
-        }
-    ],
-    'Kelas 5 SD': [
-        {
-            dayTime: 'Sabtu · 09:00 - 10:15 WIB',
-            title: 'Kupas Tuntas Soal Cerita KPK & FPB',
-            host: 'Kak Farhana Wahidiyah',
-            accent: '#6344E8'
-        },
-        {
-            dayTime: 'Minggu · 10:00 - 11:15 WIB',
-            title: 'Bedah Keliling, Luas Bangun Datar & Pengolahan Data',
-            host: 'Kak Farhana Wahidiyah',
-            accent: '#FFCE47'
-        }
-    ],
-    'Kelas 6 SD': [
-        {
-            dayTime: 'Sabtu · 13:30 - 14:45 WIB',
-            title: 'Tuntas Bilangan Bulat, Akar Pangkat Tiga & Debit',
-            host: 'Kak Rifalsya Dwi Putra S',
-            accent: '#6344E8'
-        },
-        {
-            dayTime: 'Minggu · 13:30 - 14:45 WIB',
-            title: 'Visualisasi Bangun Ruang, Sistem Koordinat & Rata-Rata',
-            host: 'Kak Rifalsya Dwi Putra S',
-            accent: '#10B981'
-        }
-    ]
-};
+// =========================================================================
+// JADWAL LIVE CLASS SISWA (LANGSUNG MEMBACA DARI state.liveSessions MILIK ADMIN)
+// - Admin membuat jadwal mingguan (2x seminggu) lengkap dengan Link Zoom.
+// - Siswa hanya melihat jadwal Live Class sesuai kelas yang ia pilih saat registrasi.
+// =========================================================================
+function getLiveSessionsForStudentGrade(grade) {
+    if (typeof state !== 'undefined' && Array.isArray(state.liveSessions)) {
+        const matched = state.liveSessions.filter(s => s.grade === grade);
+        if (matched.length > 0) return matched;
+    }
+    return [];
+}
 
 function syncCurriculumWithStudentGrade(force) {
     const studentGrade = (typeof state !== 'undefined' && state.student && state.student.grade) ? state.student.grade : 'Kelas 5 SD';
@@ -149,37 +116,47 @@ function updateLockedGradeBadges() {
     if (materiHead) materiHead.textContent = '📚 Materi Belajar ' + gradeData.grade;
     if (materiBadge) materiBadge.textContent = gradeData.icon + ' Khusus ' + gradeData.grade + ' (' + gradeData.chapters.length + ' Bab)';
     if (quizBadge) quizBadge.textContent = gradeData.icon + ' Jalur Quiz ' + gradeData.grade + ' (' + gradeData.chapters.length + ' Bab)';
-    if (liveBadge) liveBadge.textContent = '📹 Khusus ' + gradeData.grade;
-    if (liveSub) liveSub.textContent = 'Jadwal bimbingan tatap muka Zoom eksklusif untuk siswa ' + gradeData.grade + '.';
+    if (liveBadge) liveBadge.textContent = '📹 Khusus ' + gradeData.grade + ' · 2x Seminggu';
+    if (liveSub) liveSub.textContent = 'Jadwal bimbingan tatap muka Zoom mingguan (2x seminggu) yang diatur Admin khusus untuk siswa ' + gradeData.grade + '.';
 }
 
 // Render Jadwal Live Class khusus kelas siswa (di Beranda & Tab Live Class)
+// Otomatis tersinkronisasi dengan jadwal & link Zoom yang dibuat Admin di Panel Admin!
 function renderLiveClassesByGrade() {
     syncCurriculumWithStudentGrade(false);
     updateLockedGradeBadges();
 
     const grade = duolingoQuizState.activeGrade;
-    const sessions = liveClassesByGrade[grade] || liveClassesByGrade['Kelas 5 SD'];
+    const sessions = getLiveSessionsForStudentGrade(grade);
 
     // 1. Update banner Live Class di halaman Beranda (sesi pertama khusus kelas siswa)
     if (sessions && sessions.length > 0) {
+        const first = sessions[0];
         const berandaTime = document.getElementById('beranda-live-time');
         const berandaTitle = document.getElementById('beranda-live-title');
-        if (berandaTime) berandaTime.textContent = sessions[0].dayTime + ' · ' + grade;
-        if (berandaTitle) berandaTitle.textContent = sessions[0].title + ' bersama ' + sessions[0].host;
+        if (berandaTime) berandaTime.textContent = first.day + ' · ' + first.time + ' · ' + grade;
+        if (berandaTitle) berandaTitle.textContent = first.topic + ' bersama ' + first.host;
     }
 
-    // 2. Render daftar sesi khusus kelas siswa di tab Live Class
+    // 2. Render daftar sesi khusus kelas siswa di tab Live Class (dari state.liveSessions)
     const listEl = document.getElementById('student-live-class-list');
     if (listEl) {
+        if (sessions.length === 0) {
+            listEl.innerHTML = '<div class="mv-card" style="padding:24px; text-align:center; color:var(--text-muted);">Belum ada jadwal Live Class dari Admin untuk ' + grade + '.</div>';
+            return;
+        }
+        const accents = ['#6344E8', '#FFCE47', '#10B981'];
         listEl.innerHTML = sessions.map((s, idx) => {
-            return '<div class="mv-card quiz-card-interactive" style="padding: 22px; border-left: 5px solid ' + s.accent + '; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 14px;">'
+            const accent = accents[idx % accents.length];
+            const slotLabel = s.sessionSlot ? (s.sessionSlot + ' · ') : '';
+            return '<div class="mv-card quiz-card-interactive" style="padding: 22px; border-left: 5px solid ' + accent + '; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 14px;">'
                 + '<div>'
-                + '<span class="badge-pill ' + (idx === 0 ? 'badge-yellow' : 'badge-purple-soft') + '" style="font-size: 10.5px; margin-bottom: 4px;">' + s.dayTime + '</span>'
-                + '<h3 style="font-size: 17px; font-weight: 800; color: #18181B; margin: 0 0 4px 0;">' + s.title + '</h3>'
+                + '<span class="badge-pill ' + (idx === 0 ? 'badge-yellow' : 'badge-purple-soft') + '" style="font-size: 10.5px; margin-bottom: 4px;">' + slotLabel + s.day + ' · ' + s.time + '</span>'
+                + '<h3 style="font-size: 17px; font-weight: 800; color: #18181B; margin: 0 0 4px 0;">' + s.topic + '</h3>'
                 + '<div style="font-size: 12.5px; color: var(--text-muted);">Fasilitator: <strong>' + s.host + '</strong> · ' + grade + '</div>'
+                + '<div style="font-size: 11.5px; color: #6344E8; margin-top: 4px; font-weight: 700;">🔗 Link Zoom: ' + (s.zoomLink || 'Disiapkan Admin') + '</div>'
                 + '</div>'
-                + '<button type="button" onclick="handleStudentZoomClick()" class="btn ' + (idx === 0 ? 'btn-primary' : 'btn-outline') + ' quiz-action-btn" style="padding: 10px 20px; font-size: 13px; font-weight: 800; border-radius: 999px;">Gabung Live Zoom ↗</button>'
+                + '<button type="button" onclick="handleStudentZoomClick(' + s.id + ')" class="btn ' + (idx === 0 ? 'btn-primary' : 'btn-outline') + ' quiz-action-btn" style="padding: 10px 20px; font-size: 13px; font-weight: 800; border-radius: 999px;">Gabung Live Zoom ↗</button>'
                 + '</div>';
         }).join('');
     }
@@ -294,21 +271,45 @@ function openCurrentUnitGuide() {
     openChapterGuide(duolingoQuizState.activeChapterId);
 }
 
-// Buka Video Pembahasan untuk Bab tertentu (Cek Premium / Xendit)
+// =========================================================================
+// REDIRECT LANGSUNG KE LINK YOUTUBE DARI FASILITATOR (TANPA POP-UP TV!)
+// Cara kerja redirect:
+// 1. Saat siswa mengklik tombol "🎬 Video" pada kartu materi (Bab tertentu),
+//    fungsi ini mengecek status paket siswa (Premium / Free).
+// 2. Jika Premium, sistem mencari URL YouTube milik Bab tersebut di dalam
+//    Array of Objects `state.materiVideos` (yang diinput & disimpan oleh Fasilitator).
+// 3. Sistem memastikan format URL lengkap (https://...) lalu membuka YouTube
+//    langsung di tab baru menggunakan `window.open(linkYoutube, '_blank')`.
+// =========================================================================
 function openChapterVideo(chapterId) {
     const found = findChapterById(chapterId);
-    if (state.student.plan === 'premium') {
-        const ch = found.chapter;
-        const vidTitle = document.getElementById('modal-video-title');
-        const vidHost = document.getElementById('modal-video-host');
-        if (vidTitle) vidTitle.textContent = 'Video Pembahasan ' + found.grade + ' — ' + ch.bab + ': ' + ch.title;
-        if (vidHost) vidHost.textContent = found.grade === 'Kelas 4 SD' ? 'Kak Mourin Aulia' : (found.grade === 'Kelas 6 SD' ? 'Kak Firda Nabila' : 'Kak Farhana Wahidiyah');
-        const modal = document.getElementById('modal-video');
-        if (modal) modal.style.display = 'flex';
-    } else {
-        showToast('⚠️ Video pembahasan eksklusif hanya untuk paket Premium. Silakan berlangganan via Xendit!');
+    const ch = found && found.chapter ? found.chapter : null;
+
+    // Cek akses paket Premium (jika masih Free, arahkan ke modal Upgrade Xendit)
+    if (typeof state !== 'undefined' && state.student && state.student.plan !== 'premium') {
+        showToast('⚠️ Video pembahasan YouTube eksklusif untuk paket Premium. Silakan berlangganan via Xendit!');
         openUpgradeModal();
+        return;
     }
+
+    // Langkah 1: Baca link YouTube yang diinput oleh Fasilitator dari Array of Objects `state.materiVideos`
+    let linkYoutube = '';
+    if (typeof getYoutubeLinkForChapter === 'function') {
+        linkYoutube = getYoutubeLinkForChapter(chapterId);
+    }
+
+    // Fallback aman jika Fasilitator mengosongkan URL: arahkan ke pencarian YouTube resmi untuk Bab tersebut
+    if (!linkYoutube) {
+        const query = encodeURIComponent('Matematika ' + (found ? found.grade : 'SD') + ' ' + (ch ? ch.title : 'Pembahasan'));
+        linkYoutube = 'https://www.youtube.com/results?search_query=' + query;
+    } else if (!/^https?:\/\//i.test(linkYoutube)) {
+        // Tambahkan https:// otomatis jika Fasilitator mengetik "youtu.be/..." tanpa protokol
+        linkYoutube = 'https://' + linkYoutube;
+    }
+
+    // Langkah 2: Redirect langsung ke tab baru menggunakan window.open(linkYoutube, '_blank')
+    window.open(linkYoutube, '_blank', 'noopener,noreferrer');
+    showToast('▶️ Membuka Video YouTube "' + (ch ? ch.title : 'Materi') + '" di tab baru!');
 }
 
 // Dari tab Materi -> Langsung buka Jalur Bulat Duolingo untuk Bab yang diklik

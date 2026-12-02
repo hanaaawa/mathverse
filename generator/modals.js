@@ -95,41 +95,7 @@ module.exports = `
     </div>
 
 
-    <!-- MODAL 3: TONTON VIDEO YOUTUBE MATERI (PREMIUM) -->
-    <div id="modal-video" class="modal-backdrop" style="display:none;">
-        <div class="mv-card" style="width: 100%; max-width: 680px; padding: 0; overflow:hidden; background: #0F172A; color: #FFFFFF;">
-            <div style="background: #1E293B; padding: 12px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid #334155;">
-                <div style="display:flex; align-items:center; gap: 8px;">
-                    <span style="color:#EF4444; font-size:18px;">▶️</span>
-                    <strong style="font-size: 13.5px;" id="modal-video-title">Video Pembahasan: Trik Cepat KPK &amp; FPB</strong>
-                </div>
-                <button type="button" onclick="closeModal('modal-video')" style="background: none; border: none; color: #FFFFFF; font-size: 18px; cursor: pointer;">✕</button>
-            </div>
-
-            <!-- Frame Simulasi Player YouTube -->
-            <div style="background: #000000; padding: 36px 20px; text-align:center;">
-                <div style="max-width: 520px; margin: 0 auto; background: #1E293B; border-radius: 16px; padding: 30px 20px; border: 2px dashed #475569;">
-                    <div style="font-size: 54px; margin-bottom: 12px;">📺</div>
-                    <h3 style="font-size: 17px; font-weight: 800; color: #F8FAFC; margin-bottom: 6px;">
-                        Kupas Tuntas Soal Cerita KPK &amp; FPB
-                    </h3>
-                    <p style="font-size: 12.5px; color: #94A3B8; margin-bottom: 16px;">
-                        Dipandu oleh: <strong style="color: #FFCE47;" id="modal-video-host">Kak Farhana Wahidiyah</strong> · Durasi: 12 Menit
-                    </p>
-                    <div style="display:inline-flex; gap:10px; background: rgba(0,0,0,0.6); padding: 8px 18px; border-radius: 999px; font-size: 12px; color: #34D399; font-weight:700;">
-                        <span>▶️ Memutar Video Definisi &amp; Contoh Soal...</span>
-                    </div>
-                </div>
-            </div>
-
-            <div style="background: #1E293B; padding: 12px 20px; display:flex; justify-content:space-between; align-items:center; border-top: 1px solid #334155;">
-                <span style="font-size: 12px; color: #94A3B8;">Akses Eksklusif Mathverse Premium</span>
-                <button type="button" onclick="closeModal('modal-video')" class="btn btn-primary" style="padding: 7px 18px; font-size: 12px;">
-                    Tutup Video
-                </button>
-            </div>
-        </div>
-    </div>
+    <!-- MODAL VIDEO SIMULASI TV DIHAPUS: Tombol Video siswa sekarang langsung redirect ke URL YouTube (window.open) -->
 
 
     <!-- MODAL 4: KUIS EVALUASI HARIAN (+50 XP, +20 KOIN) -->
@@ -212,10 +178,10 @@ module.exports = `
         <div class="mv-card" style="width: 100%; max-width: 820px; padding: 0; overflow: hidden; background: #0F172A; color: #FFFFFF; border: 1.5px solid #334155;">
             <!-- Zoom Header Bar -->
             <div style="background: #1E293B; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155;">
-                <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                     <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #EF4444;"></span>
-                    <span style="font-size: 13px; font-weight: 800; color: #F8FAFC;">LIVE: Kelas 5 SD — Kupas Tuntas KPK &amp; FPB</span>
-                    <span class="badge-pill" style="background: rgba(99, 102, 241, 0.2); color: #A5B4FC; font-size: 11px;">Zoom ID: 883-9201-9485</span>
+                    <span id="modal-zoom-title" style="font-size: 13px; font-weight: 800; color: #F8FAFC;">LIVE: Kelas 5 SD — Kupas Tuntas KPK &amp; FPB</span>
+                    <span id="modal-zoom-link-display" class="badge-pill" style="background: rgba(99, 102, 241, 0.2); color: #A5B4FC; font-size: 11px;">Zoom ID: 883-9201-9485</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 12px;">
                     <span style="font-size: 12px; color: #94A3B8;">Fasilitator: <strong style="color:#FFCE47;" id="modal-zoom-host">Kak Farhana Wahidiyah</strong></span>
@@ -277,11 +243,16 @@ module.exports = `
             </div>
 
             <!-- Footer Control Bar -->
-            <div style="background: #1E293B; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #334155;">
-                <span style="font-size: 12px; color: #94A3B8;">Koneksi Live: Stabil (28 ms)</span>
-                <button type="button" onclick="closeModal('modal-zoom')" class="btn btn-primary" style="padding: 6px 18px; font-size: 12px;">
-                    Selesai &amp; Kembali
-                </button>
+            <div style="background: #1E293B; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #334155; flex-wrap: wrap; gap: 10px;">
+                <span style="font-size: 12px; color: #94A3B8;">Koneksi Live: Stabil (28 ms) · Link Zoom resmi diatur oleh Admin</span>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <a id="modal-zoom-open-btn" href="https://zoom.us/j/88392019485" target="_blank" rel="noopener noreferrer" class="btn btn-yellow" style="padding: 6px 16px; font-size: 12px; font-weight: 800; text-decoration: none;">
+                        Buka Aplikasi Zoom ↗
+                    </a>
+                    <button type="button" onclick="closeModal('modal-zoom')" class="btn btn-primary" style="padding: 6px 18px; font-size: 12px;">
+                        Selesai &amp; Kembali
+                    </button>
+                </div>
             </div>
         </div>
     </div>

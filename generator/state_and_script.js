@@ -136,68 +136,137 @@ const state = {
     },
     currentFacilitatorKey: 'mourin',
 
-    // 5. Jadwal Live Class (Dibuat Admin, Dilengkapi Fasilitator)
+    // 5. Jadwal Live Class Mingguan (2x Seminggu per Kelas — Dibuat & Diatur Link Zoom oleh Admin)
+    // Link Zoom bersifat Read-Only bagi Fasilitator; Fasilitator hanya mengisi Link Video YouTube.
     liveSessions: [
         {
             id: 1,
             grade: 'Kelas 4 SD',
-            day: 'Jumat, 5 Desember 2026',
+            sessionSlot: 'Sesi 1 / Minggu',
+            day: 'Setiap Rabu',
             time: '15:30 - 16:45 WIB',
-            topic: 'Pecahan Senilai &amp; Operasi Hitung',
+            topic: 'Kupas Tuntas Operasi Hitung &amp; Kelipatan Bilangan',
             host: 'Kak Mourin Aulia Renata',
             zoomLink: 'https://zoom.us/j/88392019484',
-            pptLink: 'https://drive.google.com/mathverse-pecahan.pptx',
-            youtubeLink: 'https://youtu.be/mathverse-pecahan-4'
+            youtubeLink: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+operasi+hitung+bilangan'
         },
         {
             id: 2,
-            grade: 'Kelas 5 SD',
-            day: 'Sabtu, 6 Desember 2026',
+            grade: 'Kelas 4 SD',
+            sessionSlot: 'Sesi 2 / Minggu',
+            day: 'Setiap Sabtu',
             time: '09:00 - 10:15 WIB',
-            topic: 'Kupas Tuntas Soal Cerita KPK &amp; FPB',
-            host: 'Kak Farhana Wahidiyah',
+            topic: 'Trik Cepat Pengukuran, Pecahan &amp; Bilangan Romawi',
+            host: 'Kak Mourin Aulia Renata',
             zoomLink: 'https://zoom.us/j/88392019485',
-            pptLink: 'https://drive.google.com/mathverse-kpk-fpb.pptx',
-            youtubeLink: 'https://youtu.be/mathverse-kpk-5'
+            youtubeLink: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+pecahan+senilai'
         },
         {
             id: 3,
+            grade: 'Kelas 5 SD',
+            sessionSlot: 'Sesi 1 / Minggu',
+            day: 'Setiap Kamis',
+            time: '16:00 - 17:15 WIB',
+            topic: 'Kupas Tuntas Soal Cerita KPK &amp; FPB',
+            host: 'Kak Farhana Wahidiyah',
+            zoomLink: 'https://zoom.us/j/88392019501',
+            youtubeLink: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+kpk+dan+fpb'
+        },
+        {
+            id: 4,
+            grade: 'Kelas 5 SD',
+            sessionSlot: 'Sesi 2 / Minggu',
+            day: 'Setiap Sabtu',
+            time: '10:30 - 11:45 WIB',
+            topic: 'Bedah Keliling, Luas Bangun Datar &amp; Pengolahan Data',
+            host: 'Kak Farhana Wahidiyah',
+            zoomLink: 'https://zoom.us/j/88392019502',
+            youtubeLink: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+keliling+bangun+datar'
+        },
+        {
+            id: 5,
             grade: 'Kelas 6 SD',
-            day: 'Minggu, 7 Desember 2026',
-            time: '10:00 - 11:15 WIB',
-            topic: 'Volume &amp; Luas Permukaan Bangun Ruang',
+            sessionSlot: 'Sesi 1 / Minggu',
+            day: 'Setiap Jumat',
+            time: '16:00 - 17:15 WIB',
+            topic: 'Tuntas Bilangan Bulat, Akar Pangkat Tiga &amp; Debit',
             host: 'Kak Rifalsya Dwi Putra S',
-            zoomLink: 'https://zoom.us/j/88392019486',
-            pptLink: 'https://drive.google.com/mathverse-bangun.pptx',
-            youtubeLink: 'https://youtu.be/mathverse-bangun-6'
+            zoomLink: 'https://zoom.us/j/88392019601',
+            youtubeLink: 'https://www.youtube.com/results?search_query=matematika+kelas+6+sd+bilangan+bulat'
+        },
+        {
+            id: 6,
+            grade: 'Kelas 6 SD',
+            sessionSlot: 'Sesi 2 / Minggu',
+            day: 'Setiap Minggu',
+            time: '13:30 - 14:45 WIB',
+            topic: 'Visualisasi Bangun Ruang, Sistem Koordinat &amp; Rata-Rata',
+            host: 'Kak Rifalsya Dwi Putra S',
+            zoomLink: 'https://zoom.us/j/88392019602',
+            youtubeLink: 'https://www.youtube.com/results?search_query=matematika+kelas+6+sd+bangun+ruang'
         }
     ],
 
-    // 6. Tabel Video YouTube
+    // 5B. SIMULASI DATABASE LINK YOUTUBE MATERI (ARRAY OF OBJECTS)
+    // Diinput & diperbarui oleh Fasilitator di Panel Fasilitator -> langsung dibaca oleh
+    // tombol "🎬 Video" di Dashboard Siswa untuk redirect langsung (window.open) ke YouTube!
+    materiVideos: [
+        // --- KELAS 4 SD (Kak Mourin Aulia Renata) ---
+        { chapterId: 'k4_b1', grade: 'Kelas 4 SD', bab: 'Bab 1', title: 'Operasi Hitung Bilangan', host: 'Kak Mourin Aulia Renata', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+operasi+hitung+bilangan' },
+        { chapterId: 'k4_b2', grade: 'Kelas 4 SD', bab: 'Bab 2', title: 'Kelipatan dan Faktor Bilangan', host: 'Kak Mourin Aulia Renata', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+kelipatan+dan+faktor+bilangan' },
+        { chapterId: 'k4_b3', grade: 'Kelas 4 SD', bab: 'Bab 3', title: 'Pengukuran', host: 'Kak Mourin Aulia Renata', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+pengukuran+sudut+waktu+panjang+berat' },
+        { chapterId: 'k4_b4', grade: 'Kelas 4 SD', bab: 'Bab 4', title: 'Segitiga dan Jajargenjang', host: 'Kak Mourin Aulia Renata', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+segitiga+dan+jajargenjang' },
+        { chapterId: 'k4_b5', grade: 'Kelas 4 SD', bab: 'Bab 5', title: 'Bilangan Bulat', host: 'Kak Mourin Aulia Renata', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+bilangan+bulat' },
+        { chapterId: 'k4_b6', grade: 'Kelas 4 SD', bab: 'Bab 6', title: 'Bilangan Pecahan', host: 'Kak Mourin Aulia Renata', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+bilangan+pecahan' },
+        { chapterId: 'k4_b7', grade: 'Kelas 4 SD', bab: 'Bab 7', title: 'Bilangan Romawi', host: 'Kak Mourin Aulia Renata', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+bilangan+romawi' },
+        { chapterId: 'k4_b8', grade: 'Kelas 4 SD', bab: 'Bab 8', title: 'Bangun Ruang dan Bangun Datar', host: 'Kak Mourin Aulia Renata', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+bangun+ruang+dan+bangun+datar' },
+
+        // --- KELAS 5 SD (Kak Farhana Wahidiyah) ---
+        { chapterId: 'k5_b1', grade: 'Kelas 5 SD', bab: 'Bab 1', title: 'Bilangan Cacah Sampai 100.000', host: 'Kak Farhana Wahidiyah', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+bilangan+cacah+sampai+100000' },
+        { chapterId: 'k5_b2', grade: 'Kelas 5 SD', bab: 'Bab 2', title: 'KPK dan FPB', host: 'Kak Farhana Wahidiyah', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+kpk+dan+fpb' },
+        { chapterId: 'k5_b3', grade: 'Kelas 5 SD', bab: 'Bab 3', title: 'Bilangan Pecahan', host: 'Kak Farhana Wahidiyah', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+penjumlahan+pengurangan+pecahan' },
+        { chapterId: 'k5_b4', grade: 'Kelas 5 SD', bab: 'Bab 4', title: 'Keliling Bangun Datar', host: 'Kak Farhana Wahidiyah', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+keliling+bangun+datar' },
+        { chapterId: 'k5_b5', grade: 'Kelas 5 SD', bab: 'Bab 5', title: 'Luas Daerah Bangun Datar', host: 'Kak Farhana Wahidiyah', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+luas+daerah+bangun+datar' },
+        { chapterId: 'k5_b6', grade: 'Kelas 5 SD', bab: 'Bab 6', title: 'Sudut', host: 'Kak Farhana Wahidiyah', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+sudut' },
+        { chapterId: 'k5_b7', grade: 'Kelas 5 SD', bab: 'Bab 7', title: 'Membandingkan Ciri-Ciri Bangun Datar', host: 'Kak Farhana Wahidiyah', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+ciri+ciri+bangun+datar' },
+        { chapterId: 'k5_b8', grade: 'Kelas 5 SD', bab: 'Bab 8', title: 'Data', host: 'Kak Farhana Wahidiyah', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+penyajian+data+diagram' },
+        { chapterId: 'k5_b9', grade: 'Kelas 5 SD', bab: 'Bab 9', title: 'Bilangan Cacah Sampai 1.000.000', host: 'Kak Farhana Wahidiyah', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+bilangan+cacah+sampai+1000000' },
+
+        // --- KELAS 6 SD (Kak Rifalsya Dwi Putra S) ---
+        { chapterId: 'k6_b1', grade: 'Kelas 6 SD', bab: 'Bab 1', title: 'Bilangan Bulat', host: 'Kak Rifalsya Dwi Putra S', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+6+sd+bilangan+bulat' },
+        { chapterId: 'k6_b2', grade: 'Kelas 6 SD', bab: 'Bab 2', title: 'Satuan Volume dan Debit', host: 'Kak Rifalsya Dwi Putra S', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+6+sd+satuan+volume+dan+debit' },
+        { chapterId: 'k6_b3', grade: 'Kelas 6 SD', bab: 'Bab 3', title: 'Bangun Datar dan Bangun Ruang', host: 'Kak Rifalsya Dwi Putra S', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+6+sd+bangun+datar+dan+bangun+ruang' },
+        { chapterId: 'k6_b4', grade: 'Kelas 6 SD', bab: 'Bab 4', title: 'Pengumpulan dan Penyajian Data', host: 'Kak Rifalsya Dwi Putra S', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+6+sd+pengumpulan+dan+penyajian+data' },
+        { chapterId: 'k6_b5', grade: 'Kelas 6 SD', bab: 'Bab 5', title: 'Pecahan', host: 'Kak Rifalsya Dwi Putra S', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+6+sd+pecahan' },
+        { chapterId: 'k6_b6', grade: 'Kelas 6 SD', bab: 'Bab 6', title: 'Sistem Koordinat', host: 'Kak Rifalsya Dwi Putra S', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+6+sd+sistem+koordinat+kartesius' },
+        { chapterId: 'k6_b7', grade: 'Kelas 6 SD', bab: 'Bab 7', title: 'Pengolahan Data', host: 'Kak Rifalsya Dwi Putra S', youtubeUrl: 'https://www.youtube.com/results?search_query=matematika+kelas+6+sd+pengolahan+data+mean+median+modus' }
+    ],
+
+    // 6. Tabel Video YouTube (Untuk Review & ACC di Panel Admin)
     videoList: [
         {
             id: 1,
-            title: 'Trik Cepat Soal Cerita KPK &amp; FPB',
+            title: 'Kelas 5 SD · Bab 2: KPK dan FPB',
             grade: 'Kelas 5 SD',
             host: 'Kak Farhana Wahidiyah',
-            url: 'https://youtu.be/kpk-fpb-trik',
+            url: 'https://www.youtube.com/results?search_query=matematika+kelas+5+sd+kpk+dan+fpb',
             verified: true
         },
         {
             id: 2,
-            title: 'Visualisasi Bangun Ruang 3 Dimensi',
+            title: 'Kelas 6 SD · Bab 3: Bangun Datar dan Bangun Ruang',
             grade: 'Kelas 6 SD',
             host: 'Kak Rifalsya Dwi Putra S',
-            url: 'https://youtu.be/bangun-ruang-3d',
+            url: 'https://www.youtube.com/results?search_query=matematika+kelas+6+sd+bangun+datar+dan+bangun+ruang',
             verified: true
         },
         {
             id: 3,
-            title: 'Konsep Dasar &amp; Pembuktian Pecahan Senilai',
+            title: 'Kelas 4 SD · Bab 1: Operasi Hitung Bilangan',
             grade: 'Kelas 4 SD',
             host: 'Kak Mourin Aulia Renata',
-            url: 'https://youtu.be/pecahan-senilai-dasar',
-            verified: false
+            url: 'https://www.youtube.com/results?search_query=matematika+kelas+4+sd+operasi+hitung+bilangan',
+            verified: true
         }
     ],
 
@@ -232,62 +301,107 @@ const state = {
         }
     ],
 
-    // 8. Data Progress Siswa Per Kelas (Read-Only Fasilitator)
+    // 8. Data Progress Siswa Per Kelas (Tampil di Tab "Progress Siswa" Panel Fasilitator)
+    // Mencakup skor kuis (untuk progress bar) & status kehadiran Live Class (Hadir / Tidak Hadir)
     studentProgress: [
         {
             name: 'Bima Satria',
             grade: 'Kelas 4 SD',
             username: 'bima_sd4',
             plan: 'premium',
-            pecahan: 95,
-            kpk: 90,
-            bangun: 85,
-            avg: 90.0,
+            completedQuizzes: 12,
+            totalQuizzes: 15,
+            avg: 92,
+            attendanceStatus: 'Hadir',
             liveAttendance: 'Hadir 4/4 Sesi'
+        },
+        {
+            name: 'Nadia Azzahra',
+            grade: 'Kelas 4 SD',
+            username: 'nadia_sd4',
+            plan: 'premium',
+            completedQuizzes: 10,
+            totalQuizzes: 15,
+            avg: 84,
+            attendanceStatus: 'Hadir',
+            liveAttendance: 'Hadir 3/4 Sesi'
         },
         {
             name: 'Dewi Lestari',
             grade: 'Kelas 4 SD',
             username: 'dewi_sd4',
             plan: 'free',
-            pecahan: 85,
-            kpk: 80,
-            bangun: 80,
-            avg: 81.6,
-            liveAttendance: 'Free (Belum Ikut)'
-        },
-        {
-            name: 'Alya Putri',
-            grade: 'Kelas 5 SD',
-            username: 'alya_math',
-            plan: 'free',
-            pecahan: 90,
-            kpk: 85,
-            bangun: 80,
-            avg: 85.0,
-            liveAttendance: 'Free (Belum Ikut)'
+            completedQuizzes: 6,
+            totalQuizzes: 15,
+            avg: 72,
+            attendanceStatus: 'Tidak Hadir',
+            liveAttendance: 'Belum Ikut (Free)'
         },
         {
             name: 'Doni Pratama',
             grade: 'Kelas 5 SD',
             username: 'doni_sd5',
             plan: 'premium',
-            pecahan: 100,
-            kpk: 95,
-            bangun: 90,
-            avg: 95.0,
-            liveAttendance: 'Hadir 5/5 Sesi'
+            completedQuizzes: 14,
+            totalQuizzes: 15,
+            avg: 95,
+            attendanceStatus: 'Hadir',
+            liveAttendance: 'Hadir 4/4 Sesi'
+        },
+        {
+            name: 'Alya Putri',
+            grade: 'Kelas 5 SD',
+            username: 'alya_math',
+            plan: 'premium',
+            completedQuizzes: 11,
+            totalQuizzes: 15,
+            avg: 86,
+            attendanceStatus: 'Hadir',
+            liveAttendance: 'Hadir 3/4 Sesi'
+        },
+        {
+            name: 'Raka Mahendra',
+            grade: 'Kelas 5 SD',
+            username: 'raka_sd5',
+            plan: 'free',
+            completedQuizzes: 5,
+            totalQuizzes: 15,
+            avg: 65,
+            attendanceStatus: 'Tidak Hadir',
+            liveAttendance: 'Absen Sesi Terakhir'
+        },
+        {
+            name: 'Fajar Ramadhan',
+            grade: 'Kelas 6 SD',
+            username: 'fajar_k6',
+            plan: 'premium',
+            completedQuizzes: 13,
+            totalQuizzes: 15,
+            avg: 90,
+            attendanceStatus: 'Hadir',
+            liveAttendance: 'Hadir 4/4 Sesi'
         },
         {
             name: 'Citra Kirana',
             grade: 'Kelas 6 SD',
             username: 'citra_k6',
             plan: 'free',
-            pecahan: 80,
-            kpk: 75,
-            bangun: 85,
-            avg: 80.0,
-            liveAttendance: 'Free (Belum Ikut)'
+            completedQuizzes: 8,
+            totalQuizzes: 15,
+            avg: 78,
+            attendanceStatus: 'Tidak Hadir',
+            liveAttendance: 'Belum Ikut (Free)'
+        },
+        {
+            name: 'Bagas Permana',
+            grade: 'Kelas 6 SD',
+            username: 'bagas_k6',
+            plan: 'premium',
+            completedQuizzes: 11,
+            totalQuizzes: 15,
+            avg: 85,
+            attendanceStatus: 'Hadir',
+            liveAttendance: 'Hadir 3/4 Sesi'
         }
     ],
 
@@ -792,6 +906,35 @@ function loadFromStorage() {
         if (savedUsers) {
             state.users = JSON.parse(savedUsers);
         }
+        // Muat database Link YouTube Materi yang sudah diinput Fasilitator (Array of Objects)
+        const savedVideos = localStorage.getItem('mv_materi_videos_v1');
+        if (savedVideos) {
+            const parsedVideos = JSON.parse(savedVideos);
+            if (Array.isArray(parsedVideos) && parsedVideos.length > 0) {
+                parsedVideos.forEach(sv => {
+                    const target = state.materiVideos.find(v => v.chapterId === sv.chapterId);
+                    if (target && sv.youtubeUrl) {
+                        target.youtubeUrl = sv.youtubeUrl;
+                    }
+                });
+            }
+        }
+        // Muat jadwal Live Class Zoom mingguan (2x seminggu) yang diatur oleh Admin
+        const savedSessions = localStorage.getItem('mv_live_sessions_v1');
+        if (savedSessions) {
+            const parsedSessions = JSON.parse(savedSessions);
+            if (Array.isArray(parsedSessions) && parsedSessions.length > 0) {
+                state.liveSessions = parsedSessions;
+            }
+        }
+        // Muat tabel daftar verifikasi video YouTube di Panel Admin
+        const savedVideoList = localStorage.getItem('mv_video_list_v1');
+        if (savedVideoList) {
+            const parsedList = JSON.parse(savedVideoList);
+            if (Array.isArray(parsedList) && parsedList.length > 0) {
+                state.videoList = parsedList;
+            }
+        }
     } catch(e) {}
 }
 
@@ -799,6 +942,9 @@ function saveToStorage() {
     try {
         localStorage.setItem('mv_student', JSON.stringify(state.student));
         localStorage.setItem('mv_users', JSON.stringify(state.users));
+        localStorage.setItem('mv_materi_videos_v1', JSON.stringify(state.materiVideos));
+        localStorage.setItem('mv_live_sessions_v1', JSON.stringify(state.liveSessions));
+        localStorage.setItem('mv_video_list_v1', JSON.stringify(state.videoList));
     } catch(e) {}
 }
 
@@ -1491,8 +1637,40 @@ function handleConfirmUpgrade() {
     openPaymentGatewayModal();
 }
 
-function handleStudentZoomClick() {
+// =========================================================================
+// HELPER PEMBACA LINK YOUTUBE DARI SIMULASI DATABASE (ARRAY OF OBJECTS)
+// Mencari URL YouTube berdasarkan ID Bab materi yang diinput Fasilitator
+// =========================================================================
+function getYoutubeLinkForChapter(chapterId) {
+    if (!Array.isArray(state.materiVideos)) return '';
+    const item = state.materiVideos.find(v => v.chapterId === chapterId);
+    if (item && item.youtubeUrl) {
+        return item.youtubeUrl.trim();
+    }
+    return '';
+}
+
+// Klik tombol "Gabung Live Zoom" pada Dashboard Siswa
+// Mengambil Link Zoom asli yang diatur Admin di state.liveSessions sesuai kelas siswa
+function handleStudentZoomClick(sessionId) {
     if (state.student.plan === 'premium') {
+        const gradeSessions = state.liveSessions.filter(s => s.grade === state.student.grade);
+        const session = (sessionId ? state.liveSessions.find(s => s.id === sessionId) : null) || gradeSessions[0] || state.liveSessions[0];
+
+        if (session) {
+            const titleEl = document.getElementById('modal-zoom-title');
+            const hostEl = document.getElementById('modal-zoom-host');
+            const badgeHostEl = document.getElementById('modal-zoom-badge-host');
+            const linkDispEl = document.getElementById('modal-zoom-link-display');
+            const openBtnEl = document.getElementById('modal-zoom-open-btn');
+
+            if (titleEl) titleEl.textContent = 'LIVE: ' + session.grade + ' — ' + session.topic;
+            if (hostEl) hostEl.textContent = session.host;
+            if (badgeHostEl) badgeHostEl.textContent = session.host.split(' ').slice(0, 2).join(' ') + ' (Host)';
+            if (linkDispEl) linkDispEl.textContent = session.zoomLink || 'Zoom Diatur Admin';
+            if (openBtnEl) openBtnEl.href = session.zoomLink || 'https://zoom.us';
+        }
+
         const modal = document.getElementById('modal-zoom');
         if (modal) modal.style.display = 'flex';
     } else {
@@ -1501,15 +1679,26 @@ function handleStudentZoomClick() {
     }
 }
 
+// Handler tombol Video (tanpa pop-up TV — langsung redirect ke YouTube via window.open)
 function handleStudentVideoClick() {
+    // Jika siswa berada di materi kurikulum, gunakan ID bab aktif untuk membaca link YouTube dari Fasilitator
+    const activeChapterId = (typeof duolingoQuizState !== 'undefined' && duolingoQuizState.activeChapterId)
+        ? duolingoQuizState.activeChapterId
+        : (state.student.grade === 'Kelas 4 SD' ? 'k4_b1' : (state.student.grade === 'Kelas 6 SD' ? 'k6_b1' : 'k5_b2'));
+
+    if (typeof openChapterVideo === 'function') {
+        openChapterVideo(activeChapterId);
+        return;
+    }
+
     if (state.student.plan === 'premium') {
-        const mat = state.materials[state.currentMaterialId];
-        if (mat) {
-            document.getElementById('modal-video-title').textContent = mat.videoTitle;
-            document.getElementById('modal-video-host').textContent = mat.host;
+        let linkYoutube = getYoutubeLinkForChapter(activeChapterId);
+        if (!linkYoutube) {
+            linkYoutube = 'https://www.youtube.com/results?search_query=' + encodeURIComponent('Matematika ' + state.student.grade);
         }
-        const modal = document.getElementById('modal-video');
-        if (modal) modal.style.display = 'flex';
+        // Redirect langsung ke URL YouTube di tab baru
+        window.open(linkYoutube, '_blank', 'noopener,noreferrer');
+        showToast('▶️ Membuka Video YouTube pembahasan di tab baru!');
     } else {
         showToast('⚠️ Video pembahasan eksklusif hanya untuk paket Premium. Silakan upgrade!');
         openUpgradeModal();
@@ -1642,9 +1831,35 @@ function renderFacilitatorPortal() {
     const greeting = document.getElementById('guru-banner-greeting');
     if (greeting) greeting.innerHTML = 'Halo, ' + fac.name.split(' ')[0] + ' ' + fac.name.split(' ')[1] + '! Anda mengampu ' + fac.grade;
 
+    const materiClassTag = document.getElementById('guru-materi-class-tag');
+    if (materiClassTag) materiClassTag.textContent = fac.grade;
+
     const progressTag = document.getElementById('guru-progress-class-tag');
     if (progressTag) progressTag.textContent = fac.grade;
 
+    // 1. RENDER DAFTAR INPUT LINK YOUTUBE PER BAB MATERI (SESUAI KELAS AMPUAN FASILITATOR)
+    // Link YouTube yang disimpan di sini masuk ke Array of Objects state.materiVideos
+    // dan langsung dibaca saat siswa mengklik tombol "🎬 Video" di kartu materi!
+    const materiYtContainer = document.getElementById('guru-materi-youtube-container');
+    if (materiYtContainer) {
+        const myMateriVideos = state.materiVideos.filter(v => v.grade === fac.grade);
+        materiYtContainer.innerHTML = myMateriVideos.map(v => \`
+            <div class="mv-card" style="padding: 14px 16px; border: 1.5px solid #E4E4E7; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <div style="min-width: 210px; flex: 1;">
+                    <span class="badge-pill badge-purple-soft" style="font-size:10px; margin-bottom:4px;">\${v.bab} · \${v.grade}</span>
+                    <div style="font-size:14px; font-weight:800; color:#18181B;">\${v.title}</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex: 2; min-width: 260px; flex-wrap:wrap;">
+                    <input type="url" id="guru-materi-yt-\${v.chapterId}" class="form-input" value="\${v.youtubeUrl}" placeholder="https://www.youtube.com/watch?v=..." style="flex:1; min-width: 200px; font-size:12.5px;">
+                    <button type="button" onclick="handleSaveMateriYoutube('\${v.chapterId}')" class="btn btn-primary" style="padding: 8px 14px; font-size:12px; font-weight:800; white-space:nowrap;">
+                        💾 Simpan Link
+                    </button>
+                </div>
+            </div>
+        \`).join('');
+    }
+
+    // 2. RENDER JADWAL LIVE CLASS DARI ADMIN (LINK ZOOM BERSIFAT READ-ONLY, FASILITATOR FOKUS LINK YOUTUBE)
     const schedContainer = document.getElementById('guru-schedules-cards-container');
     if (schedContainer) {
         const mySessions = state.liveSessions.filter(s => s.grade === fac.grade || s.host.includes(fac.name.split(' ')[1]));
@@ -1652,30 +1867,33 @@ function renderFacilitatorPortal() {
             schedContainer.innerHTML = '<div style="padding:20px; text-align:center; color:var(--text-muted);">Belum ada jadwal live dari Admin untuk kelas Anda.</div>';
         } else {
             schedContainer.innerHTML = mySessions.map(s => \`
-                <div class="mv-card" style="padding: 20px; border: 1.5px solid var(--border-light);">
+                <div class="mv-card" style="padding: 20px; border: 1.5px solid #E4E4E7;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; flex-wrap:wrap; gap:8px;">
                         <div>
-                            <span class="badge-pill badge-yellow" style="font-size:10.5px;">\${s.grade}</span>
-                            <h3 style="font-size:16px; font-weight:800; margin: 4px 0 2px 0;">\${s.topic}</h3>
+                            <span class="badge-pill badge-yellow" style="font-size:10.5px;">\${s.grade}\${s.sessionSlot ? ' · ' + s.sessionSlot : ''}</span>
+                            <h3 style="font-size:16px; font-weight:800; margin: 4px 0 2px 0; color:#18181B;">\${s.topic}</h3>
                             <span style="font-size:12px; color:var(--text-muted);">🗓️ \${s.day} · ⏰ \${s.time}</span>
                         </div>
-                        <span class="badge-pill badge-purple-soft" style="font-size:11px;">Ditugaskan Admin</span>
+                        <span class="badge-pill badge-purple-soft" style="font-size:11px;">🔒 Link Zoom Diatur Admin</span>
                     </div>
 
                     <div class="grid-2" style="gap:12px; margin-bottom:14px;">
                         <div>
-                            <label class="form-label" style="font-size:11.5px;">Tautan Zoom Meeting</label>
-                            <input type="url" id="guru-sched-zoom-\${s.id}" class="form-input" value="\${s.zoomLink}" placeholder="https://zoom.us/j/...">
+                            <label class="form-label" style="font-size:11.5px;">Tautan Zoom Meeting <span style="color:#6344E8; font-weight:700;">(Read-Only · Diatur Admin)</span></label>
+                            <input type="url" id="guru-sched-zoom-\${s.id}" class="form-input" value="\${s.zoomLink}" readonly disabled style="background:#F1F5F9; color:#64748B; cursor:not-allowed;">
                         </div>
                         <div>
-                            <label class="form-label" style="font-size:11.5px;">Tautan Materi PPT / Video YouTube</label>
-                            <input type="url" id="guru-sched-ppt-\${s.id}" class="form-input" value="\${s.pptLink}" placeholder="https://drive.google.com/...">
+                            <label class="form-label" style="font-size:11.5px;">Link Video YouTube Pembahasan Sesi</label>
+                            <input type="url" id="guru-sched-yt-\${s.id}" class="form-input" value="\${s.youtubeLink || ''}" placeholder="https://www.youtube.com/watch?v=...">
                         </div>
                     </div>
 
-                    <div style="text-align:right;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <a href="\${s.zoomLink}" target="_blank" rel="noopener noreferrer" style="font-size:12px; font-weight:700; color:#6344E8; text-decoration:none;">
+                            🔗 Buka Ruang Zoom (Admin) ↗
+                        </a>
                         <button type="button" onclick="handleSaveGuruSchedule(\${s.id})" class="btn btn-primary" style="padding: 8px 18px; font-size:12px; font-weight:800;">
-                            💾 Simpan Perubahan Jadwal
+                            💾 Simpan Link YouTube
                         </button>
                     </div>
                 </div>
@@ -1683,36 +1901,131 @@ function renderFacilitatorPortal() {
         }
     }
 
+    // 3. RENDER TAB "PROGRESS SISWA" (FILTER SESUAI KELAS AMPUAN + PROGRESS BAR NILAI KUIS + STATUS HADIR/TIDAK HADIR)
     const tbody = document.getElementById('guru-students-tbody');
     if (tbody) {
-        const classStudents = state.studentProgress.filter(st => st.grade === fac.grade);
-        tbody.innerHTML = classStudents.map(st => \`
-            <tr>
-                <td><strong>\${st.name}</strong></td>
-                <td><code>@\${st.username}</code></td>
-                <td>
-                    <span class="badge-pill \${st.plan === 'premium' ? 'badge-purple-soft' : 'badge-yellow'}" style="font-size:10px;">
-                        \${st.plan.toUpperCase()}
-                    </span>
-                </td>
-                <td><strong style="color: #10B981;">\${st.pecahan}</strong></td>
-                <td><strong style="color: #10B981;">\${st.kpk}</strong></td>
-                <td><strong style="color: #6366F1;">\${st.bangun}</strong></td>
-                <td><strong>\${st.avg.toFixed(1)}</strong></td>
-                <td><span style="font-size:11.5px; color:var(--text-muted);">\${st.liveAttendance}</span></td>
-            </tr>
-        \`).join('');
+        const classStudents = state.studentProgress.filter(st => st.grade === fac.grade).slice();
+
+        // Sertakan juga akun siswa yang sedang login jika kelasnya sama dengan kelas Fasilitator
+        if (state.student && state.student.grade === fac.grade && state.student.name) {
+            const alreadyListed = classStudents.some(st => st.username === state.student.username || st.name === state.student.name);
+            if (!alreadyListed) {
+                const completedCount = (typeof duolingoQuizState !== 'undefined' && duolingoQuizState.completedNodes)
+                    ? Object.keys(duolingoQuizState.completedNodes).filter(k => k.startsWith(fac.grade === 'Kelas 4 SD' ? 'k4_' : (fac.grade === 'Kelas 6 SD' ? 'k6_' : 'k5_'))).length
+                    : 1;
+                const estScore = Math.min(100, Math.max(60, 70 + (completedCount * 5)));
+                classStudents.unshift({
+                    name: state.student.name + ' (Siswa Aktif)',
+                    grade: state.student.grade,
+                    username: state.student.username || 'siswa',
+                    plan: state.student.plan || 'free',
+                    completedQuizzes: completedCount,
+                    totalQuizzes: 15,
+                    avg: estScore,
+                    attendanceStatus: state.student.plan === 'premium' ? 'Hadir' : 'Tidak Hadir',
+                    liveAttendance: state.student.plan === 'premium' ? 'Hadir Sesi Terbaru' : 'Belum Ikut (Free)'
+                });
+            }
+        }
+
+        tbody.innerHTML = classStudents.map(st => {
+            const scorePct = Math.max(0, Math.min(100, Math.round(st.avg)));
+            const barColor = scorePct >= 85 ? '#10B981' : (scorePct >= 70 ? '#6344E8' : '#F59E0B');
+            const isHadir = st.attendanceStatus === 'Hadir';
+            const attendBadgeStyle = isHadir
+                ? 'background:#ECFDF5; color:#059669; border:1px solid #A7F3D0;'
+                : 'background:#FEF2F2; color:#DC2626; border:1px solid #FECACA;';
+            const attendText = isHadir ? '✓ Hadir' : '✕ Tidak Hadir';
+
+            return \`
+                <tr>
+                    <td>
+                        <strong style="color:#18181B; display:block;">\${st.name}</strong>
+                        <code style="font-size:11px; color:var(--text-muted);">@\${st.username}</code>
+                    </td>
+                    <td>
+                        <span class="badge-pill \${st.plan === 'premium' ? 'badge-purple-soft' : 'badge-yellow'}" style="font-size:10px;">
+                            \${st.plan.toUpperCase()}
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div style="flex:1; height:10px; background:#F1F5F9; border-radius:999px; overflow:hidden; min-width:120px;">
+                                <div style="width:\${scorePct}%; height:100%; background:\${barColor}; border-radius:999px; transition: width 0.3s ease;"></div>
+                            </div>
+                            <span style="font-size:12px; font-weight:800; color:#18181B; min-width:36px;">\${scorePct}%</span>
+                        </div>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">
+                            \${st.completedQuizzes || 0} / \${st.totalQuizzes || 15} modul kuis selesai
+                        </div>
+                    </td>
+                    <td><strong style="font-size:14px; color:\${barColor};">\${scorePct}</strong></td>
+                    <td>
+                        <span class="badge-pill" style="font-size:11px; font-weight:800; \${attendBadgeStyle}">
+                            \${attendText}
+                        </span>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">\${st.liveAttendance || ''}</div>
+                    </td>
+                </tr>
+            \`;
+        }).join('');
     }
 }
 
+// Simpan Link YouTube untuk Bab Materi tertentu (dari Panel Fasilitator -> langsung aktif di Dashboard Siswa!)
+function handleSaveMateriYoutube(chapterId) {
+    const inp = document.getElementById('guru-materi-yt-' + chapterId);
+    const target = state.materiVideos.find(v => v.chapterId === chapterId);
+    if (!inp || !target) return;
+
+    let url = inp.value.trim();
+    if (!url) {
+        showToast('⚠️ Mohon masukkan URL YouTube yang valid terlebih dahulu.');
+        return;
+    }
+    if (!/^https?:\\/\\//i.test(url)) {
+        url = 'https://' + url;
+        inp.value = url;
+    }
+
+    // Simpan ke variabel JS (Array of Objects state.materiVideos) & localStorage
+    target.youtubeUrl = url;
+
+    // Sinkronkan juga ke tabel verifikasi video di Panel Admin
+    const labelTitle = target.grade + ' · ' + target.bab + ': ' + target.title;
+    const existingVid = state.videoList.find(v => v.title === labelTitle);
+    if (existingVid) {
+        existingVid.url = url;
+    } else {
+        const nextId = state.videoList.length > 0 ? Math.max(...state.videoList.map(v => v.id)) + 1 : 1;
+        state.videoList.unshift({
+            id: nextId,
+            title: labelTitle,
+            grade: target.grade,
+            host: target.host,
+            url: url,
+            verified: false
+        });
+    }
+
+    saveToStorage();
+    renderAdminPortal();
+    showToast('✓ Link YouTube "' + target.title + '" disimpan! Tombol Video siswa kini langsung menuju link ini.');
+}
+
+// Simpan Link YouTube sesi Live Class (Link Zoom TIDAK diubah karena Read-Only / milik Admin)
 function handleSaveGuruSchedule(schedId) {
-    const zoomInp = document.getElementById('guru-sched-zoom-' + schedId);
-    const pptInp = document.getElementById('guru-sched-ppt-' + schedId);
+    const ytInp = document.getElementById('guru-sched-yt-' + schedId);
     const s = state.liveSessions.find(x => x.id === schedId);
-    if (s && zoomInp && pptInp) {
-        s.zoomLink = zoomInp.value;
-        s.pptLink = pptInp.value;
-        showToast('✓ Tautan Zoom & Materi untuk sesi #' + schedId + ' berhasil disimpan!');
+    if (s && ytInp) {
+        let url = ytInp.value.trim();
+        if (url && !/^https?:\\/\\//i.test(url)) {
+            url = 'https://' + url;
+            ytInp.value = url;
+        }
+        s.youtubeLink = url;
+        saveToStorage();
+        showToast('✓ Link Video YouTube untuk sesi #' + schedId + ' berhasil disimpan! (Link Zoom tetap diatur Admin)');
     }
 }
 
@@ -1763,31 +2076,48 @@ function handleAdminCreateSchedule(event) {
 
     const grade = document.getElementById('adm-input-grade').value;
     const host = document.getElementById('adm-input-host').value;
+    const sessionSlotEl = document.getElementById('adm-input-session-slot');
+    const sessionSlot = sessionSlotEl ? sessionSlotEl.value : 'Sesi 1 / Minggu';
     const day = document.getElementById('adm-input-day').value.trim();
     const time = document.getElementById('adm-input-time').value.trim();
     const topic = document.getElementById('adm-input-topic').value.trim();
+    const zoomEl = document.getElementById('adm-input-zoom');
+    let zoomLink = zoomEl ? zoomEl.value.trim() : '';
+
+    if (zoomLink && !/^https?:\\/\\//i.test(zoomLink)) {
+        zoomLink = 'https://' + zoomLink;
+    }
+    if (!zoomLink) {
+        zoomLink = 'https://zoom.us/j/mathverse-' + Date.now().toString().slice(-6);
+    }
 
     const newId = state.liveSessions.length > 0 ? Math.max(...state.liveSessions.map(s => s.id)) + 1 : 1;
     state.liveSessions.push({
         id: newId,
         grade: grade,
+        sessionSlot: sessionSlot,
         host: host,
         day: day,
         time: time,
         topic: topic,
-        zoomLink: 'https://zoom.us/j/mathverse-' + newId,
-        pptLink: 'https://drive.google.com/mathverse-sesi-' + newId,
+        zoomLink: zoomLink,
         youtubeLink: ''
     });
 
+    saveToStorage();
     renderAdminPortal();
-    showToast('✓ Jadwal Live Class baru berhasil diterbitkan untuk ' + host + '!');
+    renderFacilitatorPortal();
+    if (typeof renderLiveClassesByGrade === 'function') renderLiveClassesByGrade();
+    showToast('✓ Jadwal Live Class (' + sessionSlot + ') & Link Zoom berhasil diterbitkan untuk ' + host + '!');
 }
 
 function handleAdminDeleteSchedule(id) {
     if (confirm('Apakah Anda yakin ingin menghapus jadwal live ini?')) {
         state.liveSessions = state.liveSessions.filter(s => s.id !== id);
+        saveToStorage();
         renderAdminPortal();
+        renderFacilitatorPortal();
+        if (typeof renderLiveClassesByGrade === 'function') renderLiveClassesByGrade();
         showToast('Jadwal berhasil dihapus!');
     }
 }
@@ -1796,6 +2126,7 @@ function handleAdminVerifyVideo(id) {
     const v = state.videoList.find(x => x.id === id);
     if (v) {
         v.verified = !v.verified;
+        saveToStorage();
         renderAdminPortal();
         showToast(v.verified ? '✓ Video ' + v.title + ' telah disetujui (ACC)!' : 'Status verifikasi video dibatalkan.');
     }
@@ -1872,11 +2203,14 @@ function renderAdminPortal() {
         tbodySched.innerHTML = state.liveSessions.map(s => \`
             <tr>
                 <td><span class="badge-pill badge-yellow" style="font-size:10px;">\${s.grade}</span></td>
-                <td><strong>\${s.day}</strong></td>
+                <td>
+                    <strong>\${s.day}</strong>
+                    \${s.sessionSlot ? '<div style="font-size:11px; color:var(--primary); font-weight:700;">' + s.sessionSlot + '</div>' : ''}
+                </td>
                 <td><code>\${s.time}</code></td>
                 <td>\${s.topic}</td>
                 <td><strong>\${s.host}</strong></td>
-                <td><a href="\${s.zoomLink}" target="_blank" style="color:var(--primary); font-size:11.5px; text-decoration:none;">Buka Link ↗</a></td>
+                <td><a href="\${s.zoomLink}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-size:11.5px; text-decoration:none; font-weight:700;">Buka Zoom ↗</a></td>
                 <td>
                     <button type="button" onclick="handleAdminDeleteSchedule(\${s.id})" class="btn btn-outline" style="padding:4px 10px; font-size:11px; color:#DC2626; border-color:#FECACA;">
                         Hapus
