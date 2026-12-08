@@ -456,8 +456,8 @@ module.exports = `
             </div>
 
             <div style="background: #F4F4F5; padding: 12px 20px; display: flex; justify-content: space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                <a id="email-preview-gmail-btn" href="mailto:" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px; text-decoration:none; font-weight:700;">
-                    📧 Buka di Aplikasi Email / Gmail
+                <a id="email-preview-gmail-btn" href="https://mail.google.com/mail/?view=cm&fs=1" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px; text-decoration:none; font-weight:700;">
+                    📧 Buka di Gmail Web ↗
                 </a>
                 <div style="display:flex; gap:8px;">
                     <button type="button" onclick="closeModal('modal-email-report')" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px;">

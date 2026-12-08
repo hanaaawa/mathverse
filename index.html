@@ -3834,8 +3834,8 @@
             </div>
 
             <div style="background: #F4F4F5; padding: 12px 20px; display: flex; justify-content: space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                <a id="email-preview-gmail-btn" href="mailto:" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px; text-decoration:none; font-weight:700;">
-                    📧 Buka di Aplikasi Email / Gmail
+                <a id="email-preview-gmail-btn" href="https://mail.google.com/mail/?view=cm&fs=1" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px; text-decoration:none; font-weight:700;">
+                    📧 Buka di Gmail Web ↗
                 </a>
                 <div style="display:flex; gap:8px;">
                     <button type="button" onclick="closeModal('modal-email-report')" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px;">
@@ -6495,7 +6495,27 @@ function buildMailtoReportLink(student, period) {
         + 'Catatan Fasilitator (' + fac + '):\n'
         + note + '\n\n'
         + 'Salam hangat,\nTim Super Admin Mathverse (https://mathverse-src.vercel.app)';
-    return 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+    // Langsung buka halaman Compose Gmail Web di Chrome (bukan Outlook!)
+    return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email)
+        + '&su=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(bodyText);
+}
+
+function buildBulkGmailReportLink(studentList, period) {
+    const emails = studentList.map(u => u.parentEmail || u.email).filter(e => e && e.includes('@'));
+    const subject = 'Laporan Progres Belajar Bulanan Mathverse (' + period + ')';
+    const customNote = getReportCustomNote() || 'Terima kasih atas semangat belajar ananda bulan ini. Terus lanjutkan latihan soal dan Live Class di Mathverse agar makin mahir matematika!';
+    const bodyText =
+        'Yth. Bapak/Ibu Orang Tua & Peserta Mathverse,\n\n'
+        + 'Berikut pemberitahuan laporan progres belajar bulanan Mathverse untuk periode ' + period + '.\n\n'
+        + 'Catatan Tim Fasilitator Mathverse:\n'
+        + customNote + '\n\n'
+        + 'Silakan pantau statistik XP, Streak, dan progres Quiz ananda secara langsung di dashboard:\n'
+        + 'https://mathverse-src.vercel.app\n\n'
+        + 'Salam hangat,\nTim Super Admin Mathverse';
+    return 'https://mail.google.com/mail/?view=cm&fs=1&bcc=' + encodeURIComponent(emails.join(','))
+        + '&su=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(bodyText);
 }
 
 function getFilteredReportStudents() {
@@ -6553,8 +6573,8 @@ function renderAdminReportsTab() {
             providerBadge.className = 'badge-pill badge-success';
             providerBadge.textContent = '✓ Email Server Aktif (' + (appConfig.emailProvider || 'API').toUpperCase() + ')';
         } else {
-            providerBadge.className = 'badge-pill badge-yellow';
-            providerBadge.textContent = '📧 Mode Preview & Gmail (Siap API Key Email)';
+            providerBadge.className = 'badge-pill badge-purple-soft';
+            providerBadge.textContent = '📧 Kirim Langsung via Gmail Web';
         }
     }
 
@@ -6687,6 +6707,40 @@ async function handleAdminSendBulkReports() {
 async function executeSendMonthlyReports(studentList, isBulk) {
     const period = getReportPeriodValue();
     const customNote = getReportCustomNote();
+    const nowStr = formatReceiptDateWIB(new Date().toISOString());
+
+    // Jika server email otomatis (Brevo/Resend) belum dipasang di Vercel,
+    // langsung buka Gmail Web Compose di tab baru Chrome dengan tujuan, subjek & isi laporan sudah terisi otomatis!
+    if (!appConfig.emailConfigured) {
+        const gmailUrl = isBulk
+            ? buildBulkGmailReportLink(studentList, period)
+            : buildMailtoReportLink(studentList[0], period);
+
+        window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+
+        studentList.forEach(u => {
+            adminReportLogs.unshift({
+                name: u.name,
+                email: u.parentEmail,
+                period: period,
+                ok: true,
+                channel: 'Gmail Web',
+                time: nowStr
+            });
+        });
+        saveAdminReportLogs();
+        renderAdminReportsTab();
+        showAdminReportBanner(
+            '✓ <strong>Gmail Web dibuka di tab baru!</strong> '
+            + (isBulk
+                ? 'Semua ' + studentList.length + ' email peserta sudah terisi otomatis di kolom BCC — tinggal klik <strong>Kirim (Send)</strong> di Gmail!'
+                : 'Email laporan untuk <strong>' + studentList[0].name + '</strong> (' + studentList[0].parentEmail + ') sudah terisi otomatis — tinggal klik <strong>Kirim (Send)</strong> di Gmail!'),
+            'success'
+        );
+        showToast('📧 Membuka Gmail Web di tab baru — tinggal klik Send!');
+        return;
+    }
+
     const bulkBtn = document.getElementById('btn-adm-send-bulk');
     const origText = bulkBtn ? bulkBtn.innerHTML : '';
     if (bulkBtn) {
@@ -6713,7 +6767,6 @@ async function executeSendMonthlyReports(studentList, isBulk) {
         });
 
         const data = await resp.json();
-        const nowStr = formatReceiptDateWIB(new Date().toISOString());
 
         if (resp.ok && data.configured) {
             (data.results || []).forEach(r => {
@@ -6733,25 +6786,19 @@ async function executeSendMonthlyReports(studentList, isBulk) {
                 data.sentCount > 0 ? 'success' : 'error'
             );
             showToast('✉️ ' + data.sentCount + ' email laporan progres bulanan berhasil terkirim!');
-        } else if (resp.ok && data.configured === false) {
-            const first = studentList[0];
-            const mailtoUrl = first ? buildMailtoReportLink(first, period) : 'mailto:';
-            showAdminReportBanner(
-                '⚠️ <strong>Email server otomatis (Brevo / Resend) belum dihubungkan di Vercel.</strong><br>'
-                + 'Agar email terkirim otomatis 1-klik langsung ke Inbox peserta, tambahkan <code>BREVO_API_KEY</code> + <code>BREVO_SENDER_EMAIL</code> (gratis 300 email/hari, bisa pakai Gmail) di <strong>Vercel → Settings → Environment Variables</strong>.<br>'
-                + (isBulk
-                    ? 'Sementara itu, kamu bisa klik <strong>👁️ Preview</strong> pada masing-masing peserta untuk mengirim langsung lewat Gmail.'
-                    : '<a href="' + mailtoUrl + '" class="btn btn-primary" style="display:inline-flex; margin-top:8px; padding:6px 14px; font-size:12px; text-decoration:none;">📧 Kirim Sekarang via Gmail (' + first.parentEmail + ')</a>'),
-                'info'
-            );
-            showToast('ℹ️ Tambahkan BREVO_API_KEY di Vercel untuk kirim otomatis, atau kirim via Gmail!');
         } else {
-            showAdminReportBanner('❌ Gagal mengirim laporan: ' + (data.error || data.message || 'Server error'), 'error');
-            showToast('❌ Gagal mengirim email laporan bulanan.');
+            const gmailUrl = isBulk
+                ? buildBulkGmailReportLink(studentList, period)
+                : buildMailtoReportLink(studentList[0], period);
+            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+            showToast('📧 Membuka Gmail Web di tab baru!');
         }
     } catch (err) {
-        showAdminReportBanner('❌ Gagal menghubungi server email: ' + (err.message || err), 'error');
-        showToast('❌ Error koneksi ke server email.');
+        const gmailUrl = isBulk
+            ? buildBulkGmailReportLink(studentList, period)
+            : buildMailtoReportLink(studentList[0], period);
+        window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+        showToast('📧 Membuka Gmail Web di tab baru!');
     } finally {
         if (bulkBtn) {
             bulkBtn.disabled = false;
