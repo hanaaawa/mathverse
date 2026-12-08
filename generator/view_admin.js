@@ -294,6 +294,42 @@ module.exports = `
                         </table>
                     </div>
                 </div>
+
+                <!-- TABEL RIWAYAT TRANSAKSI XENDIT (REAL-TIME WEBHOOK PENDING -> PAID) -->
+                <div class="mv-card" style="padding: 24px; margin-top: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <span class="badge-pill badge-yellow" style="margin-bottom:4px;">Real-Time Webhook Xendit</span>
+                            <h2 style="font-size: 18px; font-weight: 800; margin: 0;">💳 Riwayat Transaksi Payment Gateway Xendit</h2>
+                            <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
+                                Pantau status pembayaran siswa secara langsung (<strong>PENDING → PAID</strong>) setelah Xendit mengirim Webhook ke server.
+                            </p>
+                        </div>
+                        <button type="button" onclick="fetchAdminUsersFromSupabase(); showToast('🔄 Memuat ulang status transaksi Xendit dari database...');" class="btn btn-primary" style="font-size: 12px; padding: 8px 16px; font-weight:800;">
+                            🔄 Refresh Transaksi
+                        </button>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>No. Invoice (External ID)</th>
+                                    <th>Siswa &amp; Email</th>
+                                    <th>Nominal</th>
+                                    <th>Metode Bayar</th>
+                                    <th>Status Transaksi</th>
+                                    <th>Waktu Bayar (WIB)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-admin-transactions">
+                                <tr>
+                                    <td colspan="6" style="text-align:center; color:var(--text-muted); padding:16px;">Memuat data transaksi Xendit...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
         </main>

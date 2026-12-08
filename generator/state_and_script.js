@@ -405,6 +405,10 @@ const state = {
         }
     ],
 
+    // 9. Riwayat Transaksi Xendit (Live dari Supabase & Webhook Xendit)
+    transactions: [],
+    myTransactions: [],
+
     // Kuis Aktif
     currentQuiz: {
         materialId: 2,
@@ -468,6 +472,9 @@ function switchView(viewName, skipHashUpdate) {
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
     refreshAllUI();
+    if (viewName === 'profile' && typeof fetchMyTransactions === 'function') {
+        fetchMyTransactions(false);
+    }
 }
 
 function setLandingNavActive(navKey) {
@@ -1545,6 +1552,14 @@ function showPaymentError(msg) {
 }
 
 function openPaymentGatewayModal() {
+    if (!currentSession || !currentAuthUser) {
+        sessionStorage.setItem('mv_pending_upgrade', '1');
+        closeModal('modal-upgrade');
+        showToast('🔐 Silakan daftar atau masuk akun terlebih dahulu untuk melanjutkan pembayaran via Xendit!');
+        switchView('register');
+        return;
+    }
+
     const modal = document.getElementById('modal-payment-gateway');
     if (!modal) return;
 
@@ -1553,21 +1568,20 @@ function openPaymentGatewayModal() {
     document.getElementById('pg-loading-view').style.display = 'none';
     document.getElementById('pg-success-view').style.display = 'none';
     showPaymentError('');
-    selectPaymentMethod('QRIS · All E-Wallet & M-Banking', 'qris');
 
     const buyerName = document.getElementById('pg-buyer-name');
     const buyerEmail = document.getElementById('pg-buyer-email');
     const modeBadge = document.getElementById('pg-mode-badge');
 
     if (buyerName) buyerName.textContent = state.student.name || 'Siswa Mathverse';
-    if (buyerEmail) buyerEmail.textContent = (currentAuthUser && currentAuthUser.email) || state.student.parentEmail || 'mode-demo@mathverse.id';
+    if (buyerEmail) buyerEmail.textContent = currentAuthUser.email || state.student.parentEmail || '-';
     if (modeBadge) {
         if (appConfig.xenditMode === 'production') {
             modeBadge.textContent = 'Xendit Live · Pembayaran Asli';
         } else if (appConfig.xenditMode === 'sandbox') {
-            modeBadge.textContent = 'Xendit Sandbox + Simulasi Instan';
+            modeBadge.textContent = 'Xendit Official Checkout (Sandbox)';
         } else {
-            modeBadge.textContent = 'Mode Simulasi Lokal & Xendit';
+            modeBadge.textContent = 'Xendit Official Checkout';
         }
     }
 }
@@ -1843,7 +1857,8 @@ async function verifyXenditPayment(externalId) {
                     paid_at: data.paid_at || new Date().toISOString(),
                     mode: 'xendit'
                 });
-                showToast('🎉 Pembayaran Xendit LUNAS! Akun kamu otomatis aktif menjadi Premium ⭐!');
+                if (typeof fetchMyTransactions === 'function') fetchMyTransactions(false);
+                showToast('🎉 Pembayaran Xendit PAID (LUNAS)! Akun kamu otomatis aktif menjadi Premium ⭐!');
                 return;
             }
 
@@ -1880,6 +1895,84 @@ function finishPaymentAndEnjoy() {
 
 function handleConfirmUpgrade() {
     openPaymentGatewayModal();
+}
+
+// =========================================================================
+// RIWAYAT TRANSAKSI XENDIT MILIK SISWA (REAL-TIME PENDING -> PAID)
+// Mengambil langsung dari Supabase /api/my-transactions untuk ditampilkan di Profil Siswa
+// =========================================================================
+async function fetchMyTransactions(showMsg) {
+    if (!supabaseClient) return;
+    try {
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        const session = sessionData && sessionData.session;
+        if (!session || !session.access_token) return;
+
+        const resp = await fetch('/api/my-transactions', {
+            method: 'GET',
+            cache: 'no-store',
+            headers: {
+                'Authorization': 'Bearer ' + session.access_token
+            }
+        });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (data && Array.isArray(data.transactions)) {
+            state.myTransactions = data.transactions;
+            renderMyTransactions();
+            if (showMsg) {
+                showToast('🔄 Status transaksi terbaru berhasil dimuat dari server!');
+            }
+        }
+    } catch (e) {
+        console.warn('Could not fetch student transactions:', e);
+    }
+}
+
+function renderMyTransactions() {
+    const tbody = document.getElementById('profile-transactions-tbody');
+    if (!tbody) return;
+
+    if (!Array.isArray(state.myTransactions) || state.myTransactions.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px;">Belum ada transaksi Xendit. Klik "Tingkatkan ke Premium" untuk memulai pembayaran.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = state.myTransactions.map(tx => {
+        const statusUpper = (tx.status || 'PENDING').toUpperCase();
+        const isPaid = statusUpper === 'PAID' || statusUpper === 'SETTLED';
+        const badgeStyle = isPaid
+            ? 'background:#ECFDF5; color:#059669; border:1px solid #A7F3D0;'
+            : (statusUpper === 'EXPIRED'
+                ? 'background:#FEF2F2; color:#DC2626; border:1px solid #FECACA;'
+                : 'background:#FFFBEB; color:#B45309; border:1px solid #FDE68A;');
+        const statusLabel = isPaid ? '✓ PAID (LUNAS)' : (statusUpper === 'EXPIRED' ? '✕ EXPIRED' : '⏳ PENDING');
+        const methodText = [tx.payment_method, tx.payment_channel].filter(Boolean).join(' · ') || 'Menunggu Pilihan';
+        const amountText = 'Rp ' + Number(tx.amount || 50000).toLocaleString('id-ID');
+
+        let actionHtml = '';
+        if (isPaid) {
+            actionHtml = '<span style="font-size:11.5px; color:#059669; font-weight:700;">✓ Terverifikasi</span>';
+        } else {
+            actionHtml = '<div style="display:flex; gap:6px; flex-wrap:wrap;">'
+                + (tx.invoice_url ? '<a href="' + tx.invoice_url + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:4px 10px; font-size:11px; text-decoration:none;">Bayar ↗</a>' : '')
+                + '<button type="button" onclick="verifyXenditPayment(\\'' + tx.external_id + '\\')" class="btn btn-outline" style="padding:4px 10px; font-size:11px;">Cek Status 🔄</button>'
+                + '</div>';
+        }
+
+        return \`
+            <tr>
+                <td>
+                    <code style="font-size:11.5px; font-weight:700; color:#18181B;">\${tx.external_id}</code>
+                    <div style="font-size:10.5px; color:var(--text-muted);">\${formatReceiptDateWIB(tx.paid_at || tx.created_at)}</div>
+                </td>
+                <td><strong style="color:var(--primary);">\${amountText}</strong></td>
+                <td style="font-size:12px;">\${methodText}</td>
+                <td><span class="badge-pill" style="font-size:10.5px; font-weight:800; \${badgeStyle}">\${statusLabel}</span></td>
+                <td>\${actionHtml}</td>
+            </tr>
+        \`;
+    }).join('');
 }
 
 // =========================================================================
@@ -2418,6 +2511,9 @@ async function fetchAdminUsersFromSupabase() {
                 xp: typeof p.xp === 'number' ? p.xp : 0,
                 streak: typeof p.streak === 'number' ? p.streak : 1
             }));
+            if (Array.isArray(data.transactions)) {
+                state.transactions = data.transactions;
+            }
             renderAdminPortal();
         }
     } catch (e) {
@@ -2538,6 +2634,40 @@ function renderAdminPortal() {
                 </td>
             </tr>
         \`).join('');
+    }
+
+    // Render Tabel Riwayat Transaksi Payment Gateway Xendit (PENDING -> PAID via Webhook)
+    const tbodyTx = document.getElementById('table-admin-transactions');
+    if (tbodyTx) {
+        if (!Array.isArray(state.transactions) || state.transactions.length === 0) {
+            tbodyTx.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:16px;">Belum ada transaksi Xendit tercatat.</td></tr>';
+        } else {
+            tbodyTx.innerHTML = state.transactions.map(tx => {
+                const st = (tx.status || 'PENDING').toUpperCase();
+                const isPaid = st === 'PAID' || st === 'SETTLED';
+                const badgeStyle = isPaid
+                    ? 'background:#ECFDF5; color:#059669; border:1px solid #A7F3D0;'
+                    : (st === 'EXPIRED'
+                        ? 'background:#FEF2F2; color:#DC2626; border:1px solid #FECACA;'
+                        : 'background:#FFFBEB; color:#B45309; border:1px solid #FDE68A;');
+                const statusText = isPaid ? '✓ PAID' : (st === 'EXPIRED' ? '✕ EXPIRED' : '⏳ PENDING');
+                const methodLabel = [tx.payment_method, tx.payment_channel].filter(Boolean).join(' · ') || '-';
+                const nominal = 'Rp ' + Number(tx.amount || 50000).toLocaleString('id-ID');
+                return \`
+                    <tr>
+                        <td><code style="font-size:11px; font-weight:700;">\${tx.external_id}</code></td>
+                        <td>
+                            <strong>\${tx.student_name || 'Siswa'}</strong>
+                            <div style="font-size:11px; color:var(--text-muted);">\${tx.email || '-'}</div>
+                        </td>
+                        <td><strong style="color:var(--primary);">\${nominal}</strong></td>
+                        <td style="font-size:12px;">\${methodLabel}</td>
+                        <td><span class="badge-pill" style="font-size:10.5px; font-weight:800; \${badgeStyle}">\${statusText}</span></td>
+                        <td style="font-size:11.5px; color:var(--text-muted);">\${formatReceiptDateWIB(tx.paid_at || tx.created_at)}</td>
+                    </tr>
+                \`;
+            }).join('');
+        }
     }
 }
 

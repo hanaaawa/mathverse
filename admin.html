@@ -2674,6 +2674,39 @@
                 </div>
             </div>
 
+            <!-- Riwayat Transaksi Pembayaran Xendit (Status Real-Time PENDING -> PAID) -->
+            <div class="mv-card" style="padding: 24px; margin-bottom: 24px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <span class="badge-pill badge-purple-soft" style="margin-bottom:4px;">Xendit Payment Gateway</span>
+                        <h2 style="font-size: 18px; font-weight: 800; margin: 0;">💳 Riwayat &amp; Status Transaksi Saya</h2>
+                        <span style="font-size: 12px; color: var(--text-muted);">Status otomatis berubah menjadi <strong>PAID</strong> setelah pembayaran Xendit terverifikasi Webhook.</span>
+                    </div>
+                    <button type="button" onclick="fetchMyTransactions(true)" class="btn btn-outline" style="padding: 7px 14px; font-size: 12px; font-weight: 700;">
+                        🔄 Cek Status Terbaru
+                    </button>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No. Invoice</th>
+                                <th>Nominal</th>
+                                <th>Metode</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="profile-transactions-tbody">
+                            <tr>
+                                <td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px;">Belum ada riwayat transaksi.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             <!-- Tombol Keluar & Aksi Bawah -->
             <div style="text-align: center;">
                 <button type="button" onclick="handleLogout()" class="btn btn-outline" style="padding: 12px 32px; font-weight: 800; border-radius: 12px; color: #DC2626; border-color: #FECACA;">
@@ -3199,6 +3232,42 @@
                         </table>
                     </div>
                 </div>
+
+                <!-- TABEL RIWAYAT TRANSAKSI XENDIT (REAL-TIME WEBHOOK PENDING -> PAID) -->
+                <div class="mv-card" style="padding: 24px; margin-top: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <span class="badge-pill badge-yellow" style="margin-bottom:4px;">Real-Time Webhook Xendit</span>
+                            <h2 style="font-size: 18px; font-weight: 800; margin: 0;">💳 Riwayat Transaksi Payment Gateway Xendit</h2>
+                            <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
+                                Pantau status pembayaran siswa secara langsung (<strong>PENDING → PAID</strong>) setelah Xendit mengirim Webhook ke server.
+                            </p>
+                        </div>
+                        <button type="button" onclick="fetchAdminUsersFromSupabase(); showToast('🔄 Memuat ulang status transaksi Xendit dari database...');" class="btn btn-primary" style="font-size: 12px; padding: 8px 16px; font-weight:800;">
+                            🔄 Refresh Transaksi
+                        </button>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>No. Invoice (External ID)</th>
+                                    <th>Siswa &amp; Email</th>
+                                    <th>Nominal</th>
+                                    <th>Metode Bayar</th>
+                                    <th>Status Transaksi</th>
+                                    <th>Waktu Bayar (WIB)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-admin-transactions">
+                                <tr>
+                                    <td colspan="6" style="text-align:center; color:var(--text-muted); padding:16px;">Memuat data transaksi Xendit...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
         </main>
@@ -3468,47 +3537,41 @@
                     </div>
                 </div>
 
-                <!-- Pilih Metode Pembayaran (QRIS / E-Wallet / Transfer Bank VA) -->
+                <!-- Daftar Metode Pembayaran Resmi Xendit -->
                 <div style="margin-bottom: 18px;">
                     <div style="font-size: 12.5px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px;">
-                        Pilih Metode Pembayaran:
+                        Metode Pembayaran Resmi yang Tersedia di Halaman Xendit:
                     </div>
                     <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
-                        <button type="button" id="pg-method-qris" onclick="selectPaymentMethod('QRIS · All E-Wallet & M-Banking', 'qris')" style="background:#FAF5FF; border:2px solid #6344E8; border-radius:14px; padding:12px; text-align:center; cursor:pointer; transition:all 0.2s;">
+                        <div style="background:#FAF5FF; border:1.5px solid #E9D5FF; border-radius:14px; padding:12px; text-align:center;">
                             <div style="font-size: 22px; margin-bottom:4px;">📱</div>
                             <div style="font-size: 12px; font-weight: 800; color: var(--primary);">QRIS</div>
                             <div style="font-size: 10.5px; color: var(--text-muted); margin-top:2px;">Scan semua E-Wallet &amp; M-Banking</div>
-                        </button>
-                        <button type="button" id="pg-method-ewallet" onclick="selectPaymentMethod('E-Wallet · OVO / DANA / ShopeePay', 'ewallet')" style="background:#F0FDF4; border:1.5px solid #BBF7D0; border-radius:14px; padding:12px; text-align:center; cursor:pointer; transition:all 0.2s;">
+                        </div>
+                        <div style="background:#F0FDF4; border:1.5px solid #BBF7D0; border-radius:14px; padding:12px; text-align:center;">
                             <div style="font-size: 22px; margin-bottom:4px;">👛</div>
                             <div style="font-size: 12px; font-weight: 800; color: #15803D;">E-Wallet</div>
                             <div style="font-size: 10.5px; color: var(--text-muted); margin-top:2px;">OVO, DANA, ShopeePay, LinkAja</div>
-                        </button>
-                        <button type="button" id="pg-method-va" onclick="selectPaymentMethod('Virtual Account · BCA / Mandiri / BRI / BNI', 'va')" style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:14px; padding:12px; text-align:center; cursor:pointer; transition:all 0.2s;">
+                        </div>
+                        <div style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:14px; padding:12px; text-align:center;">
                             <div style="font-size: 22px; margin-bottom:4px;">🏦</div>
                             <div style="font-size: 12px; font-weight: 800; color: #1D4ED8;">Transfer Bank</div>
                             <div style="font-size: 10.5px; color: var(--text-muted); margin-top:2px;">VA BCA, Mandiri, BRI, BNI, Permata</div>
-                        </button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Pesan Error / Status Konfigurasi -->
                 <div id="pg-error-box" style="display:none; background:#FEF2F2; border:1px solid #FECACA; color:#991B1B; padding:12px 14px; border-radius:12px; font-size:12.5px; margin-bottom:16px; line-height:1.45;"></div>
 
-                <!-- OPSI 1: PEMBAYARAN RESMI XENDIT (SANDBOX / LIVE) -->
+                <!-- PEMBAYARAN RESMI XENDIT (REDIRECT KE HALAMAN CHECKOUT XENDIT) -->
                 <button type="button" id="btn-pay-xendit" onclick="startXenditCheckout()" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 14.5px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(112,79,230,0.35);">
                     Bayar Sekarang via Xendit (Rp 50.000) 💳 ↗
                 </button>
 
-                <!-- OPSI 2: SIMULASI LOKAL INSTAN (DEMO PRESENTASI TANPA REDIRECT XENDIT) -->
-                <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed #E4E4E7;">
-                    <button type="button" id="btn-pay-simulate" onclick="startSimulatedInstantPayment()" class="btn btn-yellow" style="width: 100%; padding: 11px 14px; font-size: 13px; font-weight: 800; border-radius: 12px;">
-                        ⚡ Simulasi Bayar Lunas Instan (Tanpa Redirect Xendit) ✓
-                    </button>
-                    <p style="font-size: 11px; color: var(--text-muted); text-align: center; margin: 8px 0 0 0; line-height: 1.45;">
-                        Gunakan <strong>Xendit</strong> untuk alur pembayaran resmi (Sandbox/Live), atau klik <strong>Simulasi Instan</strong> untuk demo presentasi cepat langsung ke Kwitansi &amp; aktifkan Premium ⭐.
-                    </p>
-                </div>
+                <p style="font-size: 11.5px; color: var(--text-muted); text-align: center; margin: 12px 0 0 0; line-height: 1.5;">
+                    Kamu akan diarahkan langsung ke halaman pembayaran resmi <strong>Xendit</strong> untuk memilih QRIS, E-Wallet, atau Virtual Account. Setelah pembayaran diterima (Webhook Xendit <strong>PAID</strong>), akun otomatis menjadi <strong>Premium ⭐</strong>.
+                </p>
             </div>
 
             <!-- Tampilan Loading Verifikasi Gateway -->
@@ -4107,6 +4170,10 @@ const state = {
         }
     ],
 
+    // 9. Riwayat Transaksi Xendit (Live dari Supabase & Webhook Xendit)
+    transactions: [],
+    myTransactions: [],
+
     // Kuis Aktif
     currentQuiz: {
         materialId: 2,
@@ -4170,6 +4237,9 @@ function switchView(viewName, skipHashUpdate) {
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
     refreshAllUI();
+    if (viewName === 'profile' && typeof fetchMyTransactions === 'function') {
+        fetchMyTransactions(false);
+    }
 }
 
 function setLandingNavActive(navKey) {
@@ -5247,6 +5317,14 @@ function showPaymentError(msg) {
 }
 
 function openPaymentGatewayModal() {
+    if (!currentSession || !currentAuthUser) {
+        sessionStorage.setItem('mv_pending_upgrade', '1');
+        closeModal('modal-upgrade');
+        showToast('🔐 Silakan daftar atau masuk akun terlebih dahulu untuk melanjutkan pembayaran via Xendit!');
+        switchView('register');
+        return;
+    }
+
     const modal = document.getElementById('modal-payment-gateway');
     if (!modal) return;
 
@@ -5255,21 +5333,20 @@ function openPaymentGatewayModal() {
     document.getElementById('pg-loading-view').style.display = 'none';
     document.getElementById('pg-success-view').style.display = 'none';
     showPaymentError('');
-    selectPaymentMethod('QRIS · All E-Wallet & M-Banking', 'qris');
 
     const buyerName = document.getElementById('pg-buyer-name');
     const buyerEmail = document.getElementById('pg-buyer-email');
     const modeBadge = document.getElementById('pg-mode-badge');
 
     if (buyerName) buyerName.textContent = state.student.name || 'Siswa Mathverse';
-    if (buyerEmail) buyerEmail.textContent = (currentAuthUser && currentAuthUser.email) || state.student.parentEmail || 'mode-demo@mathverse.id';
+    if (buyerEmail) buyerEmail.textContent = currentAuthUser.email || state.student.parentEmail || '-';
     if (modeBadge) {
         if (appConfig.xenditMode === 'production') {
             modeBadge.textContent = 'Xendit Live · Pembayaran Asli';
         } else if (appConfig.xenditMode === 'sandbox') {
-            modeBadge.textContent = 'Xendit Sandbox + Simulasi Instan';
+            modeBadge.textContent = 'Xendit Official Checkout (Sandbox)';
         } else {
-            modeBadge.textContent = 'Mode Simulasi Lokal & Xendit';
+            modeBadge.textContent = 'Xendit Official Checkout';
         }
     }
 }
@@ -5545,7 +5622,8 @@ async function verifyXenditPayment(externalId) {
                     paid_at: data.paid_at || new Date().toISOString(),
                     mode: 'xendit'
                 });
-                showToast('🎉 Pembayaran Xendit LUNAS! Akun kamu otomatis aktif menjadi Premium ⭐!');
+                if (typeof fetchMyTransactions === 'function') fetchMyTransactions(false);
+                showToast('🎉 Pembayaran Xendit PAID (LUNAS)! Akun kamu otomatis aktif menjadi Premium ⭐!');
                 return;
             }
 
@@ -5582,6 +5660,84 @@ function finishPaymentAndEnjoy() {
 
 function handleConfirmUpgrade() {
     openPaymentGatewayModal();
+}
+
+// =========================================================================
+// RIWAYAT TRANSAKSI XENDIT MILIK SISWA (REAL-TIME PENDING -> PAID)
+// Mengambil langsung dari Supabase /api/my-transactions untuk ditampilkan di Profil Siswa
+// =========================================================================
+async function fetchMyTransactions(showMsg) {
+    if (!supabaseClient) return;
+    try {
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        const session = sessionData && sessionData.session;
+        if (!session || !session.access_token) return;
+
+        const resp = await fetch('/api/my-transactions', {
+            method: 'GET',
+            cache: 'no-store',
+            headers: {
+                'Authorization': 'Bearer ' + session.access_token
+            }
+        });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (data && Array.isArray(data.transactions)) {
+            state.myTransactions = data.transactions;
+            renderMyTransactions();
+            if (showMsg) {
+                showToast('🔄 Status transaksi terbaru berhasil dimuat dari server!');
+            }
+        }
+    } catch (e) {
+        console.warn('Could not fetch student transactions:', e);
+    }
+}
+
+function renderMyTransactions() {
+    const tbody = document.getElementById('profile-transactions-tbody');
+    if (!tbody) return;
+
+    if (!Array.isArray(state.myTransactions) || state.myTransactions.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px;">Belum ada transaksi Xendit. Klik "Tingkatkan ke Premium" untuk memulai pembayaran.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = state.myTransactions.map(tx => {
+        const statusUpper = (tx.status || 'PENDING').toUpperCase();
+        const isPaid = statusUpper === 'PAID' || statusUpper === 'SETTLED';
+        const badgeStyle = isPaid
+            ? 'background:#ECFDF5; color:#059669; border:1px solid #A7F3D0;'
+            : (statusUpper === 'EXPIRED'
+                ? 'background:#FEF2F2; color:#DC2626; border:1px solid #FECACA;'
+                : 'background:#FFFBEB; color:#B45309; border:1px solid #FDE68A;');
+        const statusLabel = isPaid ? '✓ PAID (LUNAS)' : (statusUpper === 'EXPIRED' ? '✕ EXPIRED' : '⏳ PENDING');
+        const methodText = [tx.payment_method, tx.payment_channel].filter(Boolean).join(' · ') || 'Menunggu Pilihan';
+        const amountText = 'Rp ' + Number(tx.amount || 50000).toLocaleString('id-ID');
+
+        let actionHtml = '';
+        if (isPaid) {
+            actionHtml = '<span style="font-size:11.5px; color:#059669; font-weight:700;">✓ Terverifikasi</span>';
+        } else {
+            actionHtml = '<div style="display:flex; gap:6px; flex-wrap:wrap;">'
+                + (tx.invoice_url ? '<a href="' + tx.invoice_url + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:4px 10px; font-size:11px; text-decoration:none;">Bayar ↗</a>' : '')
+                + '<button type="button" onclick="verifyXenditPayment(\'' + tx.external_id + '\')" class="btn btn-outline" style="padding:4px 10px; font-size:11px;">Cek Status 🔄</button>'
+                + '</div>';
+        }
+
+        return `
+            <tr>
+                <td>
+                    <code style="font-size:11.5px; font-weight:700; color:#18181B;">${tx.external_id}</code>
+                    <div style="font-size:10.5px; color:var(--text-muted);">${formatReceiptDateWIB(tx.paid_at || tx.created_at)}</div>
+                </td>
+                <td><strong style="color:var(--primary);">${amountText}</strong></td>
+                <td style="font-size:12px;">${methodText}</td>
+                <td><span class="badge-pill" style="font-size:10.5px; font-weight:800; ${badgeStyle}">${statusLabel}</span></td>
+                <td>${actionHtml}</td>
+            </tr>
+        `;
+    }).join('');
 }
 
 // =========================================================================
@@ -6120,6 +6276,9 @@ async function fetchAdminUsersFromSupabase() {
                 xp: typeof p.xp === 'number' ? p.xp : 0,
                 streak: typeof p.streak === 'number' ? p.streak : 1
             }));
+            if (Array.isArray(data.transactions)) {
+                state.transactions = data.transactions;
+            }
             renderAdminPortal();
         }
     } catch (e) {
@@ -6240,6 +6399,40 @@ function renderAdminPortal() {
                 </td>
             </tr>
         `).join('');
+    }
+
+    // Render Tabel Riwayat Transaksi Payment Gateway Xendit (PENDING -> PAID via Webhook)
+    const tbodyTx = document.getElementById('table-admin-transactions');
+    if (tbodyTx) {
+        if (!Array.isArray(state.transactions) || state.transactions.length === 0) {
+            tbodyTx.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:16px;">Belum ada transaksi Xendit tercatat.</td></tr>';
+        } else {
+            tbodyTx.innerHTML = state.transactions.map(tx => {
+                const st = (tx.status || 'PENDING').toUpperCase();
+                const isPaid = st === 'PAID' || st === 'SETTLED';
+                const badgeStyle = isPaid
+                    ? 'background:#ECFDF5; color:#059669; border:1px solid #A7F3D0;'
+                    : (st === 'EXPIRED'
+                        ? 'background:#FEF2F2; color:#DC2626; border:1px solid #FECACA;'
+                        : 'background:#FFFBEB; color:#B45309; border:1px solid #FDE68A;');
+                const statusText = isPaid ? '✓ PAID' : (st === 'EXPIRED' ? '✕ EXPIRED' : '⏳ PENDING');
+                const methodLabel = [tx.payment_method, tx.payment_channel].filter(Boolean).join(' · ') || '-';
+                const nominal = 'Rp ' + Number(tx.amount || 50000).toLocaleString('id-ID');
+                return `
+                    <tr>
+                        <td><code style="font-size:11px; font-weight:700;">${tx.external_id}</code></td>
+                        <td>
+                            <strong>${tx.student_name || 'Siswa'}</strong>
+                            <div style="font-size:11px; color:var(--text-muted);">${tx.email || '-'}</div>
+                        </td>
+                        <td><strong style="color:var(--primary);">${nominal}</strong></td>
+                        <td style="font-size:12px;">${methodLabel}</td>
+                        <td><span class="badge-pill" style="font-size:10.5px; font-weight:800; ${badgeStyle}">${statusText}</span></td>
+                        <td style="font-size:11.5px; color:var(--text-muted);">${formatReceiptDateWIB(tx.paid_at || tx.created_at)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
     }
 }
 

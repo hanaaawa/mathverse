@@ -162,6 +162,39 @@ module.exports = `
                 </div>
             </div>
 
+            <!-- Riwayat Transaksi Pembayaran Xendit (Status Real-Time PENDING -> PAID) -->
+            <div class="mv-card" style="padding: 24px; margin-bottom: 24px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <span class="badge-pill badge-purple-soft" style="margin-bottom:4px;">Xendit Payment Gateway</span>
+                        <h2 style="font-size: 18px; font-weight: 800; margin: 0;">💳 Riwayat &amp; Status Transaksi Saya</h2>
+                        <span style="font-size: 12px; color: var(--text-muted);">Status otomatis berubah menjadi <strong>PAID</strong> setelah pembayaran Xendit terverifikasi Webhook.</span>
+                    </div>
+                    <button type="button" onclick="fetchMyTransactions(true)" class="btn btn-outline" style="padding: 7px 14px; font-size: 12px; font-weight: 700;">
+                        🔄 Cek Status Terbaru
+                    </button>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No. Invoice</th>
+                                <th>Nominal</th>
+                                <th>Metode</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="profile-transactions-tbody">
+                            <tr>
+                                <td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px;">Belum ada riwayat transaksi.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             <!-- Tombol Keluar & Aksi Bawah -->
             <div style="text-align: center;">
                 <button type="button" onclick="handleLogout()" class="btn btn-outline" style="padding: 12px 32px; font-weight: 800; border-radius: 12px; color: #DC2626; border-color: #FECACA;">

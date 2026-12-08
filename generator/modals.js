@@ -263,47 +263,41 @@ module.exports = `
                     </div>
                 </div>
 
-                <!-- Pilih Metode Pembayaran (QRIS / E-Wallet / Transfer Bank VA) -->
+                <!-- Daftar Metode Pembayaran Resmi Xendit -->
                 <div style="margin-bottom: 18px;">
                     <div style="font-size: 12.5px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px;">
-                        Pilih Metode Pembayaran:
+                        Metode Pembayaran Resmi yang Tersedia di Halaman Xendit:
                     </div>
                     <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
-                        <button type="button" id="pg-method-qris" onclick="selectPaymentMethod('QRIS · All E-Wallet & M-Banking', 'qris')" style="background:#FAF5FF; border:2px solid #6344E8; border-radius:14px; padding:12px; text-align:center; cursor:pointer; transition:all 0.2s;">
+                        <div style="background:#FAF5FF; border:1.5px solid #E9D5FF; border-radius:14px; padding:12px; text-align:center;">
                             <div style="font-size: 22px; margin-bottom:4px;">📱</div>
                             <div style="font-size: 12px; font-weight: 800; color: var(--primary);">QRIS</div>
                             <div style="font-size: 10.5px; color: var(--text-muted); margin-top:2px;">Scan semua E-Wallet &amp; M-Banking</div>
-                        </button>
-                        <button type="button" id="pg-method-ewallet" onclick="selectPaymentMethod('E-Wallet · OVO / DANA / ShopeePay', 'ewallet')" style="background:#F0FDF4; border:1.5px solid #BBF7D0; border-radius:14px; padding:12px; text-align:center; cursor:pointer; transition:all 0.2s;">
+                        </div>
+                        <div style="background:#F0FDF4; border:1.5px solid #BBF7D0; border-radius:14px; padding:12px; text-align:center;">
                             <div style="font-size: 22px; margin-bottom:4px;">👛</div>
                             <div style="font-size: 12px; font-weight: 800; color: #15803D;">E-Wallet</div>
                             <div style="font-size: 10.5px; color: var(--text-muted); margin-top:2px;">OVO, DANA, ShopeePay, LinkAja</div>
-                        </button>
-                        <button type="button" id="pg-method-va" onclick="selectPaymentMethod('Virtual Account · BCA / Mandiri / BRI / BNI', 'va')" style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:14px; padding:12px; text-align:center; cursor:pointer; transition:all 0.2s;">
+                        </div>
+                        <div style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:14px; padding:12px; text-align:center;">
                             <div style="font-size: 22px; margin-bottom:4px;">🏦</div>
                             <div style="font-size: 12px; font-weight: 800; color: #1D4ED8;">Transfer Bank</div>
                             <div style="font-size: 10.5px; color: var(--text-muted); margin-top:2px;">VA BCA, Mandiri, BRI, BNI, Permata</div>
-                        </button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Pesan Error / Status Konfigurasi -->
                 <div id="pg-error-box" style="display:none; background:#FEF2F2; border:1px solid #FECACA; color:#991B1B; padding:12px 14px; border-radius:12px; font-size:12.5px; margin-bottom:16px; line-height:1.45;"></div>
 
-                <!-- OPSI 1: PEMBAYARAN RESMI XENDIT (SANDBOX / LIVE) -->
+                <!-- PEMBAYARAN RESMI XENDIT (REDIRECT KE HALAMAN CHECKOUT XENDIT) -->
                 <button type="button" id="btn-pay-xendit" onclick="startXenditCheckout()" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 14.5px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(112,79,230,0.35);">
                     Bayar Sekarang via Xendit (Rp 50.000) 💳 ↗
                 </button>
 
-                <!-- OPSI 2: SIMULASI LOKAL INSTAN (DEMO PRESENTASI TANPA REDIRECT XENDIT) -->
-                <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed #E4E4E7;">
-                    <button type="button" id="btn-pay-simulate" onclick="startSimulatedInstantPayment()" class="btn btn-yellow" style="width: 100%; padding: 11px 14px; font-size: 13px; font-weight: 800; border-radius: 12px;">
-                        ⚡ Simulasi Bayar Lunas Instan (Tanpa Redirect Xendit) ✓
-                    </button>
-                    <p style="font-size: 11px; color: var(--text-muted); text-align: center; margin: 8px 0 0 0; line-height: 1.45;">
-                        Gunakan <strong>Xendit</strong> untuk alur pembayaran resmi (Sandbox/Live), atau klik <strong>Simulasi Instan</strong> untuk demo presentasi cepat langsung ke Kwitansi &amp; aktifkan Premium ⭐.
-                    </p>
-                </div>
+                <p style="font-size: 11.5px; color: var(--text-muted); text-align: center; margin: 12px 0 0 0; line-height: 1.5;">
+                    Kamu akan diarahkan langsung ke halaman pembayaran resmi <strong>Xendit</strong> untuk memilih QRIS, E-Wallet, atau Virtual Account. Setelah pembayaran diterima (Webhook Xendit <strong>PAID</strong>), akun otomatis menjadi <strong>Premium ⭐</strong>.
+                </p>
             </div>
 
             <!-- Tampilan Loading Verifikasi Gateway -->
