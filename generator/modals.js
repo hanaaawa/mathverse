@@ -406,57 +406,67 @@ module.exports = `
     </div>
 
 
-    <!-- MODAL 8: SIMULASI EMAIL LAPORAN BULANAN KE ORANG TUA -->
+    <!-- MODAL 8: PREVIEW & KIRIM EMAIL LAPORAN BULANAN KE PESERTA / ORANG TUA -->
     <div id="modal-email-report" class="modal-backdrop" style="display:none;">
-        <div class="mv-card" style="width: 100%; max-width: 600px; padding: 0; overflow: hidden;">
+        <div class="mv-card" style="width: 100%; max-width: 620px; padding: 0; overflow: hidden;">
             <div style="background: #18181B; color: #FFFFFF; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
                 <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
-                    <span>✉️</span> <strong>Simulasi Email: Laporan Bulanan Siswa Mathverse</strong>
+                    <span>✉️</span> <strong>Preview Email Laporan Progres Bulanan Mathverse</strong>
                 </div>
                 <button type="button" onclick="closeModal('modal-email-report')" style="background: none; border: none; color: #FFFFFF; font-size: 18px; cursor: pointer;">✕</button>
             </div>
 
-            <div style="padding: 24px; max-height: 75vh; overflow-y: auto;">
-                <div style="padding-bottom: 12px; border-bottom: 1px solid var(--border-light); margin-bottom: 16px; font-size: 12px;">
-                    <div><strong>Dari:</strong> admin@mathverse.id (Super Administrator)</div>
-                    <div><strong>Kepada:</strong> <span id="email-preview-target">sinta.dewi@gmail.com</span></div>
-                    <div><strong>Subjek:</strong> 📊 Laporan Perkembangan Belajar Ananda — Periode Bulan Ini</div>
+            <div style="padding: 24px; max-height: 72vh; overflow-y: auto;">
+                <div style="padding-bottom: 12px; border-bottom: 1px solid var(--border-light); margin-bottom: 16px; font-size: 12px; line-height:1.6;">
+                    <div><strong>Dari:</strong> Mathverse EdTech (admin@mathverse.id)</div>
+                    <div><strong>Kepada:</strong> <span id="email-preview-target" style="color:var(--primary); font-weight:700;">-</span></div>
+                    <div><strong>Subjek:</strong> 📊 Laporan Progres Belajar Mathverse — <span id="email-preview-subject-name">Peserta</span> (<span id="email-preview-period">Desember 2026</span>)</div>
                 </div>
 
-                <div style="font-size: 13px; line-height: 1.6; color: var(--text-dark);">
-                    <p>Kepada Yth. <strong>Bunda Sinta Dewi</strong> (Orang Tua / Wali),</p>
+                <div style="font-size: 13px; line-height: 1.65; color: var(--text-dark);">
+                    <p style="margin-top:0;">Yth. Orang Tua / Wali dari <strong id="email-preview-student-name">Siswa</strong>,</p>
                     <p>
-                        Berikut kami sampaikan rangkuman perkembangan belajar ananda <strong>Alya Putri</strong> (Kelas 5 SD) di Mathverse:
+                        Berikut rangkuman perkembangan belajar ananda <strong id="email-preview-student-name-2">Siswa</strong> (<strong id="email-preview-grade">Kelas 5 SD</strong> · <span id="email-preview-plan-val" class="badge-pill badge-yellow" style="font-size:10.5px;">FREE</span>) selama periode <strong id="email-preview-period-2">Desember 2026</strong> di Mathverse:
                     </p>
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0;">
-                        <div style="padding: 12px; background: #F8FAFC; border-radius: 8px;">
-                            <div style="font-size: 11px; color: var(--text-muted);">TOTAL XP BELAJAR</div>
-                            <div style="font-size: 18px; font-weight: 800; color: var(--primary);" id="email-preview-xp-val">1500 XP</div>
+                        <div style="padding: 12px; background: #F5F3FF; border: 1px solid #DDD6FE; border-radius: 12px;">
+                            <div style="font-size: 11px; color: #6D28D9; font-weight:700;">TOTAL XP BELAJAR</div>
+                            <div style="font-size: 20px; font-weight: 800; color: var(--primary);" id="email-preview-xp-val">100 XP</div>
                         </div>
-                        <div style="padding: 12px; background: #F8FAFC; border-radius: 8px;">
-                            <div style="font-size: 11px; color: var(--text-muted);">STREAK BELAJAR</div>
-                            <div style="font-size: 18px; font-weight: 800; color: #F59E0B;" id="email-preview-streak-val">5 Hari 🔥</div>
+                        <div style="padding: 12px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px;">
+                            <div style="font-size: 11px; color: #B45309; font-weight:700;">STREAK BELAJAR</div>
+                            <div style="font-size: 20px; font-weight: 800; color: #D97706;" id="email-preview-streak-val">1 Hari 🔥</div>
                         </div>
                     </div>
 
-                    <div style="padding: 12px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; margin-bottom: 16px;">
-                        <div style="font-weight: 800; color: #166534; font-size: 12px; margin-bottom: 4px;">Catatan Fasilitator:</div>
-                        <p style="margin: 0; font-size: 11.5px; color: #15803D;">
-                            Ananda Alya sangat antusias dan konsisten dalam menyelesaikan misi belajar mingguan. Konsep pecahan senilai dan KPK telah dikuasai dengan sangat baik.
+                    <div style="padding: 14px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 12px; margin-bottom: 16px;">
+                        <div style="font-weight: 800; color: #065F46; font-size: 12px; margin-bottom: 4px;">
+                            Catatan Fasilitator (<span id="email-preview-facilitator">Kak Farhana Wahidiyah</span>):
+                        </div>
+                        <p id="email-preview-note" style="margin: 0; font-size: 12px; color: #047857;">
+                            Ananda menunjukkan perkembangan belajar yang sangat baik bulan ini.
                         </p>
                     </div>
 
                     <p style="font-size: 11px; color: var(--text-muted); margin: 0;">
-                        Laporan otomatis ini diterbitkan oleh Super Admin Mathverse sesuai email yang didaftarkan orang tua.
+                        Laporan bulanan resmi ini diterbitkan melalui Super Admin Mathverse sesuai email yang terdaftar.
                     </p>
                 </div>
             </div>
 
-            <div style="background: #F4F4F5; padding: 12px 20px; display: flex; justify-content: flex-end;">
-                <button type="button" onclick="closeModal('modal-email-report')" class="btn btn-outline" style="font-size: 12px; padding: 6px 16px;">
-                    Tutup Preview Email
-                </button>
+            <div style="background: #F4F4F5; padding: 12px 20px; display: flex; justify-content: space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <a id="email-preview-gmail-btn" href="mailto:" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px; text-decoration:none; font-weight:700;">
+                    📧 Buka di Aplikasi Email / Gmail
+                </a>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" onclick="closeModal('modal-email-report')" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px;">
+                        Tutup
+                    </button>
+                    <button type="button" id="email-preview-send-btn" onclick="sendPreviewedMonthlyReport()" class="btn btn-primary" style="font-size: 12px; padding: 7px 16px; font-weight:800;">
+                        ✉️ Kirim Email Sekarang
+                    </button>
+                </div>
             </div>
         </div>
     </div>

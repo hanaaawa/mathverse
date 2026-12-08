@@ -765,6 +765,7 @@ async function initBackend() {
         const resp = await fetch('/api/config', { cache: 'no-store' });
         if (resp.ok) {
             appConfig = await resp.json();
+            if (typeof renderAdminReportsTab === 'function') renderAdminReportsTab();
         }
     } catch (e) {
         console.warn('Config endpoint unavailable (offline/local file mode).');
@@ -2386,7 +2387,7 @@ function handleAdminLoginSubmit(event) {
 }
 
 function switchAdminSubTab(tab) {
-    const pages = ['jadwal', 'video', 'users'];
+    const pages = ['jadwal', 'video', 'users', 'laporan'];
     pages.forEach(p => {
         const pageEl = document.getElementById('adm-subpage-' + p);
         const btnEl = document.getElementById('adm-tab-btn-' + p);
@@ -2398,8 +2399,11 @@ function switchAdminSubTab(tab) {
             if (btnEl) btnEl.classList.remove('active');
         }
     });
-    if (tab === 'users') {
+    if (tab === 'users' || tab === 'laporan') {
         fetchAdminUsersFromSupabase();
+    }
+    if (tab === 'laporan' && typeof renderAdminReportsTab === 'function') {
+        renderAdminReportsTab();
     }
 }
 
@@ -2552,12 +2556,333 @@ async function handleAdminToggleUserPremium(username) {
     showToast('Status paket user ' + u.name + ' diubah menjadi ' + u.plan.toUpperCase() + '!');
 }
 
-function handleAdminSendAllMonthlyEmails() {
-    const modal = document.getElementById('modal-email-report');
-    if (modal) {
-        modal.style.display = 'flex';
-        showToast('Preview laporan bulanan ke orang tua dibuka.');
+/* =========================================================================
+   LAPORAN PROGRES BULANAN KE EMAIL PESERTA (TAB 4 PORTAL ADMIN)
+   - Mengirim laporan bulanan (XP, Streak, Paket, Catatan Fasilitator) ke email peserta
+   - Mendukung kirim otomatis via /api/send-monthly-report (Brevo / Resend) + fallback Gmail
+   ========================================================================= */
+let adminReportLogs = [];
+let currentPreviewStudentIdx = 0;
+
+try {
+    const savedLogs = localStorage.getItem('mv_report_logs_v1');
+    if (savedLogs) {
+        const parsed = JSON.parse(savedLogs);
+        if (Array.isArray(parsed)) adminReportLogs = parsed;
     }
+} catch (e) {}
+
+function saveAdminReportLogs() {
+    try {
+        localStorage.setItem('mv_report_logs_v1', JSON.stringify(adminReportLogs.slice(0, 50)));
+    } catch (e) {}
+}
+
+function getFacilitatorNameForGrade(grade) {
+    if (grade === 'Kelas 4 SD') return 'Kak Mourin Aulia Renata (Fasilitator Kelas 4 SD)';
+    if (grade === 'Kelas 6 SD') return 'Kak Rifalsya Dwi Putra S (Fasilitator Kelas 6 SD)';
+    return 'Kak Farhana Wahidiyah (Fasilitator Kelas 5 SD)';
+}
+
+function getReportPeriodValue() {
+    const el = document.getElementById('adm-report-period');
+    return el ? el.value : 'Desember 2026';
+}
+
+function getReportCustomNote() {
+    const el = document.getElementById('adm-report-note');
+    return el ? el.value.trim() : '';
+}
+
+function buildReportNoteText(student, period) {
+    const custom = getReportCustomNote();
+    if (custom) return custom;
+    return 'Ananda ' + (student.name || 'Siswa') + ' menunjukkan perkembangan belajar yang sangat baik pada periode ' + period + ' dengan capaian ' + (student.xp || 0) + ' XP dan streak ' + (student.streak || 1) + ' hari. Terus semangat berlatih kuis di Mathverse!';
+}
+
+function buildMailtoReportLink(student, period) {
+    const email = student.parentEmail || student.email || '';
+    const subject = 'Laporan Progres Belajar Mathverse - ' + (student.name || 'Siswa') + ' (' + period + ')';
+    const note = buildReportNoteText(student, period);
+    const fac = getFacilitatorNameForGrade(student.grade);
+    const bodyText =
+        'Yth. Orang Tua / Wali dari ' + (student.name || 'Siswa') + ',\\n\\n'
+        + 'Berikut laporan progres belajar bulanan Mathverse periode ' + period + ':\\n'
+        + '- Nama Peserta: ' + (student.name || '-') + '\\n'
+        + '- Tingkat Kelas: ' + (student.grade || '-') + '\\n'
+        + '- Paket Langganan: ' + ((student.plan || 'free').toUpperCase()) + '\\n'
+        + '- Total XP Belajar: ' + (student.xp || 0) + ' XP\\n'
+        + '- Streak Belajar: ' + (student.streak || 1) + ' Hari\\n\\n'
+        + 'Catatan Fasilitator (' + fac + '):\\n'
+        + note + '\\n\\n'
+        + 'Salam hangat,\\nTim Super Admin Mathverse (https://mathverse-src.vercel.app)';
+    return 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+}
+
+function getFilteredReportStudents() {
+    const filterEl = document.getElementById('adm-report-filter');
+    const filterVal = filterEl ? filterEl.value : 'all';
+    return state.users
+        .map((u, idx) => ({ ...u, _idx: idx }))
+        .filter(u => {
+            if (!u.parentEmail || !u.parentEmail.includes('@')) return false;
+            if (filterVal === 'premium') return u.plan === 'premium';
+            if (filterVal === 'Kelas 4 SD' || filterVal === 'Kelas 5 SD' || filterVal === 'Kelas 6 SD') {
+                return u.grade === filterVal;
+            }
+            return true;
+        });
+}
+
+function hasSentReportFor(email, period) {
+    return adminReportLogs.some(l => l.email === email && l.period === period && l.ok);
+}
+
+function showAdminReportBanner(htmlMsg, type) {
+    const el = document.getElementById('adm-report-status-banner');
+    if (!el) return;
+    if (!htmlMsg) {
+        el.style.display = 'none';
+        el.innerHTML = '';
+        return;
+    }
+    el.style.display = 'block';
+    el.innerHTML = htmlMsg;
+    if (type === 'success') {
+        el.style.background = '#ECFDF5';
+        el.style.color = '#065F46';
+        el.style.border = '1px solid #A7F3D0';
+    } else if (type === 'error') {
+        el.style.background = '#FEF2F2';
+        el.style.color = '#991B1B';
+        el.style.border = '1px solid #FECACA';
+    } else {
+        el.style.background = '#FFFBEB';
+        el.style.color = '#92400E';
+        el.style.border = '1px solid #FDE68A';
+    }
+}
+
+function renderAdminReportsTab() {
+    const period = getReportPeriodValue();
+    const periodBadge = document.getElementById('adm-report-period-badge');
+    if (periodBadge) periodBadge.textContent = 'Periode: ' + period;
+
+    const providerBadge = document.getElementById('adm-email-provider-badge');
+    if (providerBadge) {
+        if (appConfig.emailConfigured) {
+            providerBadge.className = 'badge-pill badge-success';
+            providerBadge.textContent = '✓ Email Server Aktif (' + (appConfig.emailProvider || 'API').toUpperCase() + ')';
+        } else {
+            providerBadge.className = 'badge-pill badge-yellow';
+            providerBadge.textContent = '📧 Mode Preview & Gmail (Siap API Key Email)';
+        }
+    }
+
+    const targets = getFilteredReportStudents();
+    const countEl = document.getElementById('adm-report-target-count');
+    if (countEl) countEl.textContent = targets.length + ' peserta dengan email valid siap dikirimi laporan (' + period + ')';
+
+    const tbody = document.getElementById('table-admin-reports');
+    if (tbody) {
+        if (targets.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px;">Tidak ada peserta yang cocok dengan filter ini.</td></tr>';
+        } else {
+            tbody.innerHTML = targets.map(u => {
+                const alreadySent = hasSentReportFor(u.parentEmail, period);
+                const statusBadge = alreadySent
+                    ? '<span class="badge-pill" style="background:#ECFDF5; color:#059669; border:1px solid #A7F3D0; font-size:10.5px; font-weight:800;">✓ Terkirim</span>'
+                    : '<span class="badge-pill badge-yellow" style="font-size:10.5px;">Belum Dikirim</span>';
+
+                return \`
+                    <tr>
+                        <td>
+                            <strong style="color:#18181B; display:block;">\${u.name}</strong>
+                            <span style="font-size:11px; color:var(--primary); font-weight:700;">\${u.grade}</span>
+                        </td>
+                        <td><code style="font-size:11.5px;">\${u.parentEmail}</code></td>
+                        <td>
+                            <div style="font-size:12px; font-weight:700; color:#18181B;">⚡ \${u.xp} XP · 🔥 \${u.streak} Hari</div>
+                            <span class="badge-pill \${u.plan === 'premium' ? 'badge-purple-soft' : 'badge-yellow'}" style="font-size:9.5px; margin-top:2px;">\${(u.plan || 'free').toUpperCase()}</span>
+                        </td>
+                        <td>\${statusBadge}</td>
+                        <td>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button type="button" onclick="openStudentReportPreview(\${u._idx})" class="btn btn-outline" style="padding:5px 10px; font-size:11px; font-weight:700;">
+                                    👁️ Preview
+                                </button>
+                                <button type="button" onclick="sendSingleMonthlyReport(\${u._idx})" class="btn btn-primary" style="padding:5px 10px; font-size:11px; font-weight:800;">
+                                    ✉️ Kirim
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                \`;
+            }).join('');
+        }
+    }
+
+    const histEl = document.getElementById('admin-report-history');
+    const histCount = document.getElementById('adm-report-log-count');
+    if (histCount) histCount.textContent = adminReportLogs.length + ' pengiriman tercatat';
+    if (histEl) {
+        if (adminReportLogs.length === 0) {
+            histEl.innerHTML = 'Belum ada laporan bulanan yang dikirim. Klik "Preview" atau "Kirim" pada salah satu peserta di atas.';
+        } else {
+            histEl.innerHTML = adminReportLogs.slice(0, 10).map(l => \`
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 14px; background:#F8FAFC; border:1px solid #E4E4E7; border-radius:10px;">
+                    <div>
+                        <strong style="color:#18181B;">\${l.name}</strong> (<code style="font-size:11px;">\${l.email}</code>)
+                        <span style="color:var(--text-muted);"> · Periode \${l.period}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="badge-pill" style="font-size:10px; font-weight:800; \${l.ok ? 'background:#ECFDF5; color:#059669; border:1px solid #A7F3D0;' : 'background:#FEF2F2; color:#DC2626; border:1px solid #FECACA;'}">
+                            \${l.ok ? '✓ Terkirim (' + l.channel + ')' : '✕ Gagal'}
+                        </span>
+                        <span style="font-size:11px; color:var(--text-muted);">\${l.time}</span>
+                    </div>
+                </div>
+            \`).join('');
+        }
+    }
+}
+
+function openStudentReportPreview(userIdx) {
+    const u = state.users[userIdx] || state.users[0];
+    if (!u) return;
+    currentPreviewStudentIdx = userIdx;
+
+    const period = getReportPeriodValue();
+    const note = buildReportNoteText(u, period);
+    const fac = getFacilitatorNameForGrade(u.grade);
+
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setTxt('email-preview-target', u.parentEmail || '-');
+    setTxt('email-preview-subject-name', u.name || 'Peserta');
+    setTxt('email-preview-period', period);
+    setTxt('email-preview-period-2', period);
+    setTxt('email-preview-student-name', u.name || 'Siswa');
+    setTxt('email-preview-student-name-2', u.name || 'Siswa');
+    setTxt('email-preview-grade', u.grade || 'Kelas 5 SD');
+    setTxt('email-preview-xp-val', (u.xp || 0) + ' XP');
+    setTxt('email-preview-streak-val', (u.streak || 1) + ' Hari 🔥');
+    setTxt('email-preview-facilitator', fac);
+    setTxt('email-preview-note', note);
+
+    const planEl = document.getElementById('email-preview-plan-val');
+    if (planEl) {
+        planEl.className = 'badge-pill ' + (u.plan === 'premium' ? 'badge-purple-soft' : 'badge-yellow');
+        planEl.textContent = u.plan === 'premium' ? 'PREMIUM ⭐' : 'FREE';
+    }
+
+    const gmailBtn = document.getElementById('email-preview-gmail-btn');
+    if (gmailBtn) gmailBtn.href = buildMailtoReportLink(u, period);
+
+    const modal = document.getElementById('modal-email-report');
+    if (modal) modal.style.display = 'flex';
+}
+
+async function sendPreviewedMonthlyReport() {
+    closeModal('modal-email-report');
+    await sendSingleMonthlyReport(currentPreviewStudentIdx);
+}
+
+async function sendSingleMonthlyReport(userIdx) {
+    const u = state.users[userIdx];
+    if (!u || !u.parentEmail || !u.parentEmail.includes('@')) {
+        showToast('⚠️ Alamat email peserta tidak valid.');
+        return;
+    }
+    await executeSendMonthlyReports([u], false);
+}
+
+async function handleAdminSendBulkReports() {
+    const targets = getFilteredReportStudents();
+    if (targets.length === 0) {
+        showToast('⚠️ Tidak ada peserta target untuk dikirimi laporan.');
+        return;
+    }
+    await executeSendMonthlyReports(targets, true);
+}
+
+async function executeSendMonthlyReports(studentList, isBulk) {
+    const period = getReportPeriodValue();
+    const customNote = getReportCustomNote();
+    const bulkBtn = document.getElementById('btn-adm-send-bulk');
+    const origText = bulkBtn ? bulkBtn.innerHTML : '';
+    if (bulkBtn) {
+        bulkBtn.disabled = true;
+        bulkBtn.innerHTML = '⏳ Mengirim Laporan Bulanan...';
+    }
+
+    try {
+        const resp = await fetch('/api/send-monthly-report', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                period: period,
+                customNote: customNote,
+                students: studentList.map(u => ({
+                    name: u.name,
+                    email: u.parentEmail,
+                    grade: u.grade,
+                    plan: u.plan,
+                    xp: u.xp,
+                    streak: u.streak
+                }))
+            })
+        });
+
+        const data = await resp.json();
+        const nowStr = formatReceiptDateWIB(new Date().toISOString());
+
+        if (resp.ok && data.configured) {
+            (data.results || []).forEach(r => {
+                adminReportLogs.unshift({
+                    name: r.name,
+                    email: r.email,
+                    period: period,
+                    ok: Boolean(r.ok),
+                    channel: (data.provider || 'EMAIL').toUpperCase(),
+                    time: nowStr
+                });
+            });
+            saveAdminReportLogs();
+            renderAdminReportsTab();
+            showAdminReportBanner(
+                '✓ <strong>' + data.sentCount + ' dari ' + data.totalCount + ' email laporan bulanan (' + period + ')</strong> berhasil dikirim langsung ke kotak masuk peserta via <strong>' + (data.provider || 'Email').toUpperCase() + '</strong>!',
+                data.sentCount > 0 ? 'success' : 'error'
+            );
+            showToast('✉️ ' + data.sentCount + ' email laporan progres bulanan berhasil terkirim!');
+        } else if (resp.ok && data.configured === false) {
+            const first = studentList[0];
+            const mailtoUrl = first ? buildMailtoReportLink(first, period) : 'mailto:';
+            showAdminReportBanner(
+                '⚠️ <strong>Email server otomatis (Brevo / Resend) belum dihubungkan di Vercel.</strong><br>'
+                + 'Agar email terkirim otomatis 1-klik langsung ke Inbox peserta, tambahkan <code>BREVO_API_KEY</code> + <code>BREVO_SENDER_EMAIL</code> (gratis 300 email/hari, bisa pakai Gmail) di <strong>Vercel → Settings → Environment Variables</strong>.<br>'
+                + (isBulk
+                    ? 'Sementara itu, kamu bisa klik <strong>👁️ Preview</strong> pada masing-masing peserta untuk mengirim langsung lewat Gmail.'
+                    : '<a href="' + mailtoUrl + '" class="btn btn-primary" style="display:inline-flex; margin-top:8px; padding:6px 14px; font-size:12px; text-decoration:none;">📧 Kirim Sekarang via Gmail (' + first.parentEmail + ')</a>'),
+                'info'
+            );
+            showToast('ℹ️ Tambahkan BREVO_API_KEY di Vercel untuk kirim otomatis, atau kirim via Gmail!');
+        } else {
+            showAdminReportBanner('❌ Gagal mengirim laporan: ' + (data.error || data.message || 'Server error'), 'error');
+            showToast('❌ Gagal mengirim email laporan bulanan.');
+        }
+    } catch (err) {
+        showAdminReportBanner('❌ Gagal menghubungi server email: ' + (err.message || err), 'error');
+        showToast('❌ Error koneksi ke server email.');
+    } finally {
+        if (bulkBtn) {
+            bulkBtn.disabled = false;
+            bulkBtn.innerHTML = origText;
+        }
+    }
+}
+
+function handleAdminSendAllMonthlyEmails() {
+    switchAdminSubTab('laporan');
 }
 
 function renderAdminPortal() {
@@ -2668,6 +2993,10 @@ function renderAdminPortal() {
                 \`;
             }).join('');
         }
+    }
+
+    if (typeof renderAdminReportsTab === 'function') {
+        renderAdminReportsTab();
     }
 }
 

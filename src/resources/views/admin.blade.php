@@ -3059,6 +3059,9 @@
                     <button id="adm-tab-btn-users" type="button" onclick="switchAdminSubTab('users')" class="nav-pill">
                         👥 3. Kelola User &amp; ACC Premium
                     </button>
+                    <button id="adm-tab-btn-laporan" type="button" onclick="switchAdminSubTab('laporan')" class="nav-pill">
+                        ✉️ 4. Laporan Bulanan Email
+                    </button>
                 </div>
             </div>
         </div>
@@ -3208,8 +3211,8 @@
                                 Lihat seluruh akun siswa yang terdaftar oleh orang tua, dan ubah / ACC status paket langganan ke Premium.
                             </p>
                         </div>
-                        <button type="button" onclick="handleAdminSendAllMonthlyEmails()" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px; font-weight:700;">
-                            ✉️ Kirim Laporan Bulanan ke Semua Ortu
+                        <button type="button" onclick="switchAdminSubTab('laporan')" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px; font-weight:700;">
+                            ✉️ Buka Menu Laporan Bulanan
                         </button>
                     </div>
 
@@ -3266,6 +3269,107 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ==================== TABEL 4: LAPORAN PROGRES BULANAN KE EMAIL PESERTA ==================== -->
+            <div id="adm-subpage-laporan" class="admin-subpage" style="display:none;">
+                <!-- Panel Pengaturan & Kirim Massal Laporan Bulanan -->
+                <div class="mv-card" style="padding: 24px; margin-bottom: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                        <div>
+                            <span class="badge-pill badge-purple-soft" style="margin-bottom:4px;">Laporan Progres Bulanan</span>
+                            <h2 style="font-size: 18px; font-weight: 800; margin: 0;">✉️ 4. Kirim Laporan Progres Peserta Bulanan ke Email</h2>
+                            <p style="font-size: 12.5px; color: var(--text-muted); margin: 4px 0 0 0;">
+                                Kirim rangkuman perkembangan belajar bulanan (XP, Streak, Paket, dan Catatan Fasilitator) langsung ke email peserta / orang tua.
+                            </p>
+                        </div>
+                        <span id="adm-email-provider-badge" class="badge-pill badge-yellow" style="font-size:11px;">
+                            ✉️ Memeriksa status email server...
+                        </span>
+                    </div>
+
+                    <div class="grid-2" style="gap:14px; margin-top:16px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Periode Laporan Bulanan</label>
+                            <select id="adm-report-period" class="form-input" onchange="renderAdminReportsTab()">
+                                <option value="Desember 2026" selected>Desember 2026</option>
+                                <option value="November 2026">November 2026</option>
+                                <option value="Januari 2027">Januari 2027</option>
+                                <option value="Februari 2027">Februari 2027</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Filter Target Peserta</label>
+                            <select id="adm-report-filter" class="form-input" onchange="renderAdminReportsTab()">
+                                <option value="all" selected>Semua Peserta Terdaftar</option>
+                                <option value="premium">Hanya Peserta Premium ⭐</option>
+                                <option value="Kelas 4 SD">Khusus Kelas 4 SD</option>
+                                <option value="Kelas 5 SD">Khusus Kelas 5 SD</option>
+                                <option value="Kelas 6 SD">Khusus Kelas 6 SD</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top:14px;">
+                        <label class="form-label">Catatan Umum Admin / Fasilitator (Opsional)</label>
+                        <input type="text" id="adm-report-note" class="form-input" placeholder="Kosongkan untuk catatan otomatis sesuai progres masing-masing siswa...">
+                    </div>
+
+                    <div id="adm-report-status-banner" style="display:none; padding:12px 14px; border-radius:12px; font-size:12.5px; margin-bottom:14px; line-height:1.5;"></div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <span id="adm-report-target-count" style="font-size:12.5px; font-weight:700; color:var(--text-muted);">
+                            0 peserta siap dikirimi laporan
+                        </span>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" onclick="fetchAdminUsersFromSupabase(); showToast('🔄 Data progres peserta terbaru dimuat!');" class="btn btn-outline" style="padding: 9px 14px; font-size: 12px; font-weight: 700;">
+                                🔄 Refresh Peserta
+                            </button>
+                            <button type="button" id="btn-adm-send-bulk" onclick="handleAdminSendBulkReports()" class="btn btn-primary" style="padding: 9px 20px; font-size: 12.5px; font-weight: 800;">
+                                📨 Kirim Laporan ke Semua Target
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Peserta & Pengiriman Laporan Per Siswa -->
+                <div class="mv-card" style="padding: 24px; margin-bottom: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px; flex-wrap:wrap; gap:8px;">
+                        <h3 style="font-size: 16px; font-weight: 800; margin: 0;">Daftar Peserta &amp; Status Laporan Bulanan</h3>
+                        <span class="badge-pill badge-yellow" id="adm-report-period-badge">Periode: Desember 2026</span>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Peserta</th>
+                                    <th>Email Tujuan</th>
+                                    <th>Ringkasan Progres</th>
+                                    <th>Status Kirim</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-admin-reports">
+                                <tr>
+                                    <td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px;">Memuat daftar peserta...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Log Riwayat Pengiriman Email Bulanan -->
+                <div class="mv-card" style="padding: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; flex-wrap:wrap; gap:8px;">
+                        <h3 style="font-size: 15.5px; font-weight: 800; margin: 0;">📋 Riwayat Pengiriman Laporan Bulanan</h3>
+                        <span style="font-size:11.5px; color:var(--text-muted);" id="adm-report-log-count">0 pengiriman tercatat</span>
+                    </div>
+                    <div id="admin-report-history" style="display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:var(--text-muted);">
+                        Belum ada laporan bulanan yang dikirim pada sesi ini.
                     </div>
                 </div>
             </div>
@@ -3680,57 +3784,67 @@
     </div>
 
 
-    <!-- MODAL 8: SIMULASI EMAIL LAPORAN BULANAN KE ORANG TUA -->
+    <!-- MODAL 8: PREVIEW & KIRIM EMAIL LAPORAN BULANAN KE PESERTA / ORANG TUA -->
     <div id="modal-email-report" class="modal-backdrop" style="display:none;">
-        <div class="mv-card" style="width: 100%; max-width: 600px; padding: 0; overflow: hidden;">
+        <div class="mv-card" style="width: 100%; max-width: 620px; padding: 0; overflow: hidden;">
             <div style="background: #18181B; color: #FFFFFF; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;">
                 <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
-                    <span>✉️</span> <strong>Simulasi Email: Laporan Bulanan Siswa Mathverse</strong>
+                    <span>✉️</span> <strong>Preview Email Laporan Progres Bulanan Mathverse</strong>
                 </div>
                 <button type="button" onclick="closeModal('modal-email-report')" style="background: none; border: none; color: #FFFFFF; font-size: 18px; cursor: pointer;">✕</button>
             </div>
 
-            <div style="padding: 24px; max-height: 75vh; overflow-y: auto;">
-                <div style="padding-bottom: 12px; border-bottom: 1px solid var(--border-light); margin-bottom: 16px; font-size: 12px;">
-                    <div><strong>Dari:</strong> admin@mathverse.id (Super Administrator)</div>
-                    <div><strong>Kepada:</strong> <span id="email-preview-target">sinta.dewi@gmail.com</span></div>
-                    <div><strong>Subjek:</strong> 📊 Laporan Perkembangan Belajar Ananda — Periode Bulan Ini</div>
+            <div style="padding: 24px; max-height: 72vh; overflow-y: auto;">
+                <div style="padding-bottom: 12px; border-bottom: 1px solid var(--border-light); margin-bottom: 16px; font-size: 12px; line-height:1.6;">
+                    <div><strong>Dari:</strong> Mathverse EdTech (admin@mathverse.id)</div>
+                    <div><strong>Kepada:</strong> <span id="email-preview-target" style="color:var(--primary); font-weight:700;">-</span></div>
+                    <div><strong>Subjek:</strong> 📊 Laporan Progres Belajar Mathverse — <span id="email-preview-subject-name">Peserta</span> (<span id="email-preview-period">Desember 2026</span>)</div>
                 </div>
 
-                <div style="font-size: 13px; line-height: 1.6; color: var(--text-dark);">
-                    <p>Kepada Yth. <strong>Bunda Sinta Dewi</strong> (Orang Tua / Wali),</p>
+                <div style="font-size: 13px; line-height: 1.65; color: var(--text-dark);">
+                    <p style="margin-top:0;">Yth. Orang Tua / Wali dari <strong id="email-preview-student-name">Siswa</strong>,</p>
                     <p>
-                        Berikut kami sampaikan rangkuman perkembangan belajar ananda <strong>Alya Putri</strong> (Kelas 5 SD) di Mathverse:
+                        Berikut rangkuman perkembangan belajar ananda <strong id="email-preview-student-name-2">Siswa</strong> (<strong id="email-preview-grade">Kelas 5 SD</strong> · <span id="email-preview-plan-val" class="badge-pill badge-yellow" style="font-size:10.5px;">FREE</span>) selama periode <strong id="email-preview-period-2">Desember 2026</strong> di Mathverse:
                     </p>
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0;">
-                        <div style="padding: 12px; background: #F8FAFC; border-radius: 8px;">
-                            <div style="font-size: 11px; color: var(--text-muted);">TOTAL XP BELAJAR</div>
-                            <div style="font-size: 18px; font-weight: 800; color: var(--primary);" id="email-preview-xp-val">1500 XP</div>
+                        <div style="padding: 12px; background: #F5F3FF; border: 1px solid #DDD6FE; border-radius: 12px;">
+                            <div style="font-size: 11px; color: #6D28D9; font-weight:700;">TOTAL XP BELAJAR</div>
+                            <div style="font-size: 20px; font-weight: 800; color: var(--primary);" id="email-preview-xp-val">100 XP</div>
                         </div>
-                        <div style="padding: 12px; background: #F8FAFC; border-radius: 8px;">
-                            <div style="font-size: 11px; color: var(--text-muted);">STREAK BELAJAR</div>
-                            <div style="font-size: 18px; font-weight: 800; color: #F59E0B;" id="email-preview-streak-val">5 Hari 🔥</div>
+                        <div style="padding: 12px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px;">
+                            <div style="font-size: 11px; color: #B45309; font-weight:700;">STREAK BELAJAR</div>
+                            <div style="font-size: 20px; font-weight: 800; color: #D97706;" id="email-preview-streak-val">1 Hari 🔥</div>
                         </div>
                     </div>
 
-                    <div style="padding: 12px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; margin-bottom: 16px;">
-                        <div style="font-weight: 800; color: #166534; font-size: 12px; margin-bottom: 4px;">Catatan Fasilitator:</div>
-                        <p style="margin: 0; font-size: 11.5px; color: #15803D;">
-                            Ananda Alya sangat antusias dan konsisten dalam menyelesaikan misi belajar mingguan. Konsep pecahan senilai dan KPK telah dikuasai dengan sangat baik.
+                    <div style="padding: 14px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 12px; margin-bottom: 16px;">
+                        <div style="font-weight: 800; color: #065F46; font-size: 12px; margin-bottom: 4px;">
+                            Catatan Fasilitator (<span id="email-preview-facilitator">Kak Farhana Wahidiyah</span>):
+                        </div>
+                        <p id="email-preview-note" style="margin: 0; font-size: 12px; color: #047857;">
+                            Ananda menunjukkan perkembangan belajar yang sangat baik bulan ini.
                         </p>
                     </div>
 
                     <p style="font-size: 11px; color: var(--text-muted); margin: 0;">
-                        Laporan otomatis ini diterbitkan oleh Super Admin Mathverse sesuai email yang didaftarkan orang tua.
+                        Laporan bulanan resmi ini diterbitkan melalui Super Admin Mathverse sesuai email yang terdaftar.
                     </p>
                 </div>
             </div>
 
-            <div style="background: #F4F4F5; padding: 12px 20px; display: flex; justify-content: flex-end;">
-                <button type="button" onclick="closeModal('modal-email-report')" class="btn btn-outline" style="font-size: 12px; padding: 6px 16px;">
-                    Tutup Preview Email
-                </button>
+            <div style="background: #F4F4F5; padding: 12px 20px; display: flex; justify-content: space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <a id="email-preview-gmail-btn" href="mailto:" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px; text-decoration:none; font-weight:700;">
+                    📧 Buka di Aplikasi Email / Gmail
+                </a>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" onclick="closeModal('modal-email-report')" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px;">
+                        Tutup
+                    </button>
+                    <button type="button" id="email-preview-send-btn" onclick="sendPreviewedMonthlyReport()" class="btn btn-primary" style="font-size: 12px; padding: 7px 16px; font-weight:800;">
+                        ✉️ Kirim Email Sekarang
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -4530,6 +4644,7 @@ async function initBackend() {
         const resp = await fetch('/api/config', { cache: 'no-store' });
         if (resp.ok) {
             appConfig = await resp.json();
+            if (typeof renderAdminReportsTab === 'function') renderAdminReportsTab();
         }
     } catch (e) {
         console.warn('Config endpoint unavailable (offline/local file mode).');
@@ -6151,7 +6266,7 @@ function handleAdminLoginSubmit(event) {
 }
 
 function switchAdminSubTab(tab) {
-    const pages = ['jadwal', 'video', 'users'];
+    const pages = ['jadwal', 'video', 'users', 'laporan'];
     pages.forEach(p => {
         const pageEl = document.getElementById('adm-subpage-' + p);
         const btnEl = document.getElementById('adm-tab-btn-' + p);
@@ -6163,8 +6278,11 @@ function switchAdminSubTab(tab) {
             if (btnEl) btnEl.classList.remove('active');
         }
     });
-    if (tab === 'users') {
+    if (tab === 'users' || tab === 'laporan') {
         fetchAdminUsersFromSupabase();
+    }
+    if (tab === 'laporan' && typeof renderAdminReportsTab === 'function') {
+        renderAdminReportsTab();
     }
 }
 
@@ -6317,12 +6435,333 @@ async function handleAdminToggleUserPremium(username) {
     showToast('Status paket user ' + u.name + ' diubah menjadi ' + u.plan.toUpperCase() + '!');
 }
 
-function handleAdminSendAllMonthlyEmails() {
-    const modal = document.getElementById('modal-email-report');
-    if (modal) {
-        modal.style.display = 'flex';
-        showToast('Preview laporan bulanan ke orang tua dibuka.');
+/* =========================================================================
+   LAPORAN PROGRES BULANAN KE EMAIL PESERTA (TAB 4 PORTAL ADMIN)
+   - Mengirim laporan bulanan (XP, Streak, Paket, Catatan Fasilitator) ke email peserta
+   - Mendukung kirim otomatis via /api/send-monthly-report (Brevo / Resend) + fallback Gmail
+   ========================================================================= */
+let adminReportLogs = [];
+let currentPreviewStudentIdx = 0;
+
+try {
+    const savedLogs = localStorage.getItem('mv_report_logs_v1');
+    if (savedLogs) {
+        const parsed = JSON.parse(savedLogs);
+        if (Array.isArray(parsed)) adminReportLogs = parsed;
     }
+} catch (e) {}
+
+function saveAdminReportLogs() {
+    try {
+        localStorage.setItem('mv_report_logs_v1', JSON.stringify(adminReportLogs.slice(0, 50)));
+    } catch (e) {}
+}
+
+function getFacilitatorNameForGrade(grade) {
+    if (grade === 'Kelas 4 SD') return 'Kak Mourin Aulia Renata (Fasilitator Kelas 4 SD)';
+    if (grade === 'Kelas 6 SD') return 'Kak Rifalsya Dwi Putra S (Fasilitator Kelas 6 SD)';
+    return 'Kak Farhana Wahidiyah (Fasilitator Kelas 5 SD)';
+}
+
+function getReportPeriodValue() {
+    const el = document.getElementById('adm-report-period');
+    return el ? el.value : 'Desember 2026';
+}
+
+function getReportCustomNote() {
+    const el = document.getElementById('adm-report-note');
+    return el ? el.value.trim() : '';
+}
+
+function buildReportNoteText(student, period) {
+    const custom = getReportCustomNote();
+    if (custom) return custom;
+    return 'Ananda ' + (student.name || 'Siswa') + ' menunjukkan perkembangan belajar yang sangat baik pada periode ' + period + ' dengan capaian ' + (student.xp || 0) + ' XP dan streak ' + (student.streak || 1) + ' hari. Terus semangat berlatih kuis di Mathverse!';
+}
+
+function buildMailtoReportLink(student, period) {
+    const email = student.parentEmail || student.email || '';
+    const subject = 'Laporan Progres Belajar Mathverse - ' + (student.name || 'Siswa') + ' (' + period + ')';
+    const note = buildReportNoteText(student, period);
+    const fac = getFacilitatorNameForGrade(student.grade);
+    const bodyText =
+        'Yth. Orang Tua / Wali dari ' + (student.name || 'Siswa') + ',\n\n'
+        + 'Berikut laporan progres belajar bulanan Mathverse periode ' + period + ':\n'
+        + '- Nama Peserta: ' + (student.name || '-') + '\n'
+        + '- Tingkat Kelas: ' + (student.grade || '-') + '\n'
+        + '- Paket Langganan: ' + ((student.plan || 'free').toUpperCase()) + '\n'
+        + '- Total XP Belajar: ' + (student.xp || 0) + ' XP\n'
+        + '- Streak Belajar: ' + (student.streak || 1) + ' Hari\n\n'
+        + 'Catatan Fasilitator (' + fac + '):\n'
+        + note + '\n\n'
+        + 'Salam hangat,\nTim Super Admin Mathverse (https://mathverse-src.vercel.app)';
+    return 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+}
+
+function getFilteredReportStudents() {
+    const filterEl = document.getElementById('adm-report-filter');
+    const filterVal = filterEl ? filterEl.value : 'all';
+    return state.users
+        .map((u, idx) => ({ ...u, _idx: idx }))
+        .filter(u => {
+            if (!u.parentEmail || !u.parentEmail.includes('@')) return false;
+            if (filterVal === 'premium') return u.plan === 'premium';
+            if (filterVal === 'Kelas 4 SD' || filterVal === 'Kelas 5 SD' || filterVal === 'Kelas 6 SD') {
+                return u.grade === filterVal;
+            }
+            return true;
+        });
+}
+
+function hasSentReportFor(email, period) {
+    return adminReportLogs.some(l => l.email === email && l.period === period && l.ok);
+}
+
+function showAdminReportBanner(htmlMsg, type) {
+    const el = document.getElementById('adm-report-status-banner');
+    if (!el) return;
+    if (!htmlMsg) {
+        el.style.display = 'none';
+        el.innerHTML = '';
+        return;
+    }
+    el.style.display = 'block';
+    el.innerHTML = htmlMsg;
+    if (type === 'success') {
+        el.style.background = '#ECFDF5';
+        el.style.color = '#065F46';
+        el.style.border = '1px solid #A7F3D0';
+    } else if (type === 'error') {
+        el.style.background = '#FEF2F2';
+        el.style.color = '#991B1B';
+        el.style.border = '1px solid #FECACA';
+    } else {
+        el.style.background = '#FFFBEB';
+        el.style.color = '#92400E';
+        el.style.border = '1px solid #FDE68A';
+    }
+}
+
+function renderAdminReportsTab() {
+    const period = getReportPeriodValue();
+    const periodBadge = document.getElementById('adm-report-period-badge');
+    if (periodBadge) periodBadge.textContent = 'Periode: ' + period;
+
+    const providerBadge = document.getElementById('adm-email-provider-badge');
+    if (providerBadge) {
+        if (appConfig.emailConfigured) {
+            providerBadge.className = 'badge-pill badge-success';
+            providerBadge.textContent = '✓ Email Server Aktif (' + (appConfig.emailProvider || 'API').toUpperCase() + ')';
+        } else {
+            providerBadge.className = 'badge-pill badge-yellow';
+            providerBadge.textContent = '📧 Mode Preview & Gmail (Siap API Key Email)';
+        }
+    }
+
+    const targets = getFilteredReportStudents();
+    const countEl = document.getElementById('adm-report-target-count');
+    if (countEl) countEl.textContent = targets.length + ' peserta dengan email valid siap dikirimi laporan (' + period + ')';
+
+    const tbody = document.getElementById('table-admin-reports');
+    if (tbody) {
+        if (targets.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px;">Tidak ada peserta yang cocok dengan filter ini.</td></tr>';
+        } else {
+            tbody.innerHTML = targets.map(u => {
+                const alreadySent = hasSentReportFor(u.parentEmail, period);
+                const statusBadge = alreadySent
+                    ? '<span class="badge-pill" style="background:#ECFDF5; color:#059669; border:1px solid #A7F3D0; font-size:10.5px; font-weight:800;">✓ Terkirim</span>'
+                    : '<span class="badge-pill badge-yellow" style="font-size:10.5px;">Belum Dikirim</span>';
+
+                return `
+                    <tr>
+                        <td>
+                            <strong style="color:#18181B; display:block;">${u.name}</strong>
+                            <span style="font-size:11px; color:var(--primary); font-weight:700;">${u.grade}</span>
+                        </td>
+                        <td><code style="font-size:11.5px;">${u.parentEmail}</code></td>
+                        <td>
+                            <div style="font-size:12px; font-weight:700; color:#18181B;">⚡ ${u.xp} XP · 🔥 ${u.streak} Hari</div>
+                            <span class="badge-pill ${u.plan === 'premium' ? 'badge-purple-soft' : 'badge-yellow'}" style="font-size:9.5px; margin-top:2px;">${(u.plan || 'free').toUpperCase()}</span>
+                        </td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button type="button" onclick="openStudentReportPreview(${u._idx})" class="btn btn-outline" style="padding:5px 10px; font-size:11px; font-weight:700;">
+                                    👁️ Preview
+                                </button>
+                                <button type="button" onclick="sendSingleMonthlyReport(${u._idx})" class="btn btn-primary" style="padding:5px 10px; font-size:11px; font-weight:800;">
+                                    ✉️ Kirim
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+    }
+
+    const histEl = document.getElementById('admin-report-history');
+    const histCount = document.getElementById('adm-report-log-count');
+    if (histCount) histCount.textContent = adminReportLogs.length + ' pengiriman tercatat';
+    if (histEl) {
+        if (adminReportLogs.length === 0) {
+            histEl.innerHTML = 'Belum ada laporan bulanan yang dikirim. Klik "Preview" atau "Kirim" pada salah satu peserta di atas.';
+        } else {
+            histEl.innerHTML = adminReportLogs.slice(0, 10).map(l => `
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 14px; background:#F8FAFC; border:1px solid #E4E4E7; border-radius:10px;">
+                    <div>
+                        <strong style="color:#18181B;">${l.name}</strong> (<code style="font-size:11px;">${l.email}</code>)
+                        <span style="color:var(--text-muted);"> · Periode ${l.period}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="badge-pill" style="font-size:10px; font-weight:800; ${l.ok ? 'background:#ECFDF5; color:#059669; border:1px solid #A7F3D0;' : 'background:#FEF2F2; color:#DC2626; border:1px solid #FECACA;'}">
+                            ${l.ok ? '✓ Terkirim (' + l.channel + ')' : '✕ Gagal'}
+                        </span>
+                        <span style="font-size:11px; color:var(--text-muted);">${l.time}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+}
+
+function openStudentReportPreview(userIdx) {
+    const u = state.users[userIdx] || state.users[0];
+    if (!u) return;
+    currentPreviewStudentIdx = userIdx;
+
+    const period = getReportPeriodValue();
+    const note = buildReportNoteText(u, period);
+    const fac = getFacilitatorNameForGrade(u.grade);
+
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setTxt('email-preview-target', u.parentEmail || '-');
+    setTxt('email-preview-subject-name', u.name || 'Peserta');
+    setTxt('email-preview-period', period);
+    setTxt('email-preview-period-2', period);
+    setTxt('email-preview-student-name', u.name || 'Siswa');
+    setTxt('email-preview-student-name-2', u.name || 'Siswa');
+    setTxt('email-preview-grade', u.grade || 'Kelas 5 SD');
+    setTxt('email-preview-xp-val', (u.xp || 0) + ' XP');
+    setTxt('email-preview-streak-val', (u.streak || 1) + ' Hari 🔥');
+    setTxt('email-preview-facilitator', fac);
+    setTxt('email-preview-note', note);
+
+    const planEl = document.getElementById('email-preview-plan-val');
+    if (planEl) {
+        planEl.className = 'badge-pill ' + (u.plan === 'premium' ? 'badge-purple-soft' : 'badge-yellow');
+        planEl.textContent = u.plan === 'premium' ? 'PREMIUM ⭐' : 'FREE';
+    }
+
+    const gmailBtn = document.getElementById('email-preview-gmail-btn');
+    if (gmailBtn) gmailBtn.href = buildMailtoReportLink(u, period);
+
+    const modal = document.getElementById('modal-email-report');
+    if (modal) modal.style.display = 'flex';
+}
+
+async function sendPreviewedMonthlyReport() {
+    closeModal('modal-email-report');
+    await sendSingleMonthlyReport(currentPreviewStudentIdx);
+}
+
+async function sendSingleMonthlyReport(userIdx) {
+    const u = state.users[userIdx];
+    if (!u || !u.parentEmail || !u.parentEmail.includes('@')) {
+        showToast('⚠️ Alamat email peserta tidak valid.');
+        return;
+    }
+    await executeSendMonthlyReports([u], false);
+}
+
+async function handleAdminSendBulkReports() {
+    const targets = getFilteredReportStudents();
+    if (targets.length === 0) {
+        showToast('⚠️ Tidak ada peserta target untuk dikirimi laporan.');
+        return;
+    }
+    await executeSendMonthlyReports(targets, true);
+}
+
+async function executeSendMonthlyReports(studentList, isBulk) {
+    const period = getReportPeriodValue();
+    const customNote = getReportCustomNote();
+    const bulkBtn = document.getElementById('btn-adm-send-bulk');
+    const origText = bulkBtn ? bulkBtn.innerHTML : '';
+    if (bulkBtn) {
+        bulkBtn.disabled = true;
+        bulkBtn.innerHTML = '⏳ Mengirim Laporan Bulanan...';
+    }
+
+    try {
+        const resp = await fetch('/api/send-monthly-report', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                period: period,
+                customNote: customNote,
+                students: studentList.map(u => ({
+                    name: u.name,
+                    email: u.parentEmail,
+                    grade: u.grade,
+                    plan: u.plan,
+                    xp: u.xp,
+                    streak: u.streak
+                }))
+            })
+        });
+
+        const data = await resp.json();
+        const nowStr = formatReceiptDateWIB(new Date().toISOString());
+
+        if (resp.ok && data.configured) {
+            (data.results || []).forEach(r => {
+                adminReportLogs.unshift({
+                    name: r.name,
+                    email: r.email,
+                    period: period,
+                    ok: Boolean(r.ok),
+                    channel: (data.provider || 'EMAIL').toUpperCase(),
+                    time: nowStr
+                });
+            });
+            saveAdminReportLogs();
+            renderAdminReportsTab();
+            showAdminReportBanner(
+                '✓ <strong>' + data.sentCount + ' dari ' + data.totalCount + ' email laporan bulanan (' + period + ')</strong> berhasil dikirim langsung ke kotak masuk peserta via <strong>' + (data.provider || 'Email').toUpperCase() + '</strong>!',
+                data.sentCount > 0 ? 'success' : 'error'
+            );
+            showToast('✉️ ' + data.sentCount + ' email laporan progres bulanan berhasil terkirim!');
+        } else if (resp.ok && data.configured === false) {
+            const first = studentList[0];
+            const mailtoUrl = first ? buildMailtoReportLink(first, period) : 'mailto:';
+            showAdminReportBanner(
+                '⚠️ <strong>Email server otomatis (Brevo / Resend) belum dihubungkan di Vercel.</strong><br>'
+                + 'Agar email terkirim otomatis 1-klik langsung ke Inbox peserta, tambahkan <code>BREVO_API_KEY</code> + <code>BREVO_SENDER_EMAIL</code> (gratis 300 email/hari, bisa pakai Gmail) di <strong>Vercel → Settings → Environment Variables</strong>.<br>'
+                + (isBulk
+                    ? 'Sementara itu, kamu bisa klik <strong>👁️ Preview</strong> pada masing-masing peserta untuk mengirim langsung lewat Gmail.'
+                    : '<a href="' + mailtoUrl + '" class="btn btn-primary" style="display:inline-flex; margin-top:8px; padding:6px 14px; font-size:12px; text-decoration:none;">📧 Kirim Sekarang via Gmail (' + first.parentEmail + ')</a>'),
+                'info'
+            );
+            showToast('ℹ️ Tambahkan BREVO_API_KEY di Vercel untuk kirim otomatis, atau kirim via Gmail!');
+        } else {
+            showAdminReportBanner('❌ Gagal mengirim laporan: ' + (data.error || data.message || 'Server error'), 'error');
+            showToast('❌ Gagal mengirim email laporan bulanan.');
+        }
+    } catch (err) {
+        showAdminReportBanner('❌ Gagal menghubungi server email: ' + (err.message || err), 'error');
+        showToast('❌ Error koneksi ke server email.');
+    } finally {
+        if (bulkBtn) {
+            bulkBtn.disabled = false;
+            bulkBtn.innerHTML = origText;
+        }
+    }
+}
+
+function handleAdminSendAllMonthlyEmails() {
+    switchAdminSubTab('laporan');
 }
 
 function renderAdminPortal() {
@@ -6433,6 +6872,10 @@ function renderAdminPortal() {
                 `;
             }).join('');
         }
+    }
+
+    if (typeof renderAdminReportsTab === 'function') {
+        renderAdminReportsTab();
     }
 }
 

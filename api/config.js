@@ -13,11 +13,17 @@ module.exports = async function handler(req, res) {
         ? 'production'
         : (xenditConfigured ? 'sandbox' : 'unconfigured');
 
+    const brevoReady = Boolean((process.env.BREVO_API_KEY || '').trim() && (process.env.BREVO_SENDER_EMAIL || process.env.EMAIL_FROM || '').trim());
+    const resendReady = Boolean((process.env.RESEND_API_KEY || '').trim());
+    const emailProvider = brevoReady ? 'brevo' : (resendReady ? 'resend' : 'none');
+
     return res.status(200).json({
         supabaseUrl,
         supabaseAnonKey,
         supabaseConfigured: Boolean(supabaseUrl && supabaseAnonKey),
         xenditConfigured,
-        xenditMode
+        xenditMode,
+        emailConfigured: brevoReady || resendReady,
+        emailProvider
     });
 };

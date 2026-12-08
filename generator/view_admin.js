@@ -121,6 +121,9 @@ module.exports = `
                     <button id="adm-tab-btn-users" type="button" onclick="switchAdminSubTab('users')" class="nav-pill">
                         👥 3. Kelola User &amp; ACC Premium
                     </button>
+                    <button id="adm-tab-btn-laporan" type="button" onclick="switchAdminSubTab('laporan')" class="nav-pill">
+                        ✉️ 4. Laporan Bulanan Email
+                    </button>
                 </div>
             </div>
         </div>
@@ -270,8 +273,8 @@ module.exports = `
                                 Lihat seluruh akun siswa yang terdaftar oleh orang tua, dan ubah / ACC status paket langganan ke Premium.
                             </p>
                         </div>
-                        <button type="button" onclick="handleAdminSendAllMonthlyEmails()" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px; font-weight:700;">
-                            ✉️ Kirim Laporan Bulanan ke Semua Ortu
+                        <button type="button" onclick="switchAdminSubTab('laporan')" class="btn btn-outline" style="font-size: 12px; padding: 7px 14px; font-weight:700;">
+                            ✉️ Buka Menu Laporan Bulanan
                         </button>
                     </div>
 
@@ -328,6 +331,107 @@ module.exports = `
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ==================== TABEL 4: LAPORAN PROGRES BULANAN KE EMAIL PESERTA ==================== -->
+            <div id="adm-subpage-laporan" class="admin-subpage" style="display:none;">
+                <!-- Panel Pengaturan & Kirim Massal Laporan Bulanan -->
+                <div class="mv-card" style="padding: 24px; margin-bottom: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                        <div>
+                            <span class="badge-pill badge-purple-soft" style="margin-bottom:4px;">Laporan Progres Bulanan</span>
+                            <h2 style="font-size: 18px; font-weight: 800; margin: 0;">✉️ 4. Kirim Laporan Progres Peserta Bulanan ke Email</h2>
+                            <p style="font-size: 12.5px; color: var(--text-muted); margin: 4px 0 0 0;">
+                                Kirim rangkuman perkembangan belajar bulanan (XP, Streak, Paket, dan Catatan Fasilitator) langsung ke email peserta / orang tua.
+                            </p>
+                        </div>
+                        <span id="adm-email-provider-badge" class="badge-pill badge-yellow" style="font-size:11px;">
+                            ✉️ Memeriksa status email server...
+                        </span>
+                    </div>
+
+                    <div class="grid-2" style="gap:14px; margin-top:16px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Periode Laporan Bulanan</label>
+                            <select id="adm-report-period" class="form-input" onchange="renderAdminReportsTab()">
+                                <option value="Desember 2026" selected>Desember 2026</option>
+                                <option value="November 2026">November 2026</option>
+                                <option value="Januari 2027">Januari 2027</option>
+                                <option value="Februari 2027">Februari 2027</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Filter Target Peserta</label>
+                            <select id="adm-report-filter" class="form-input" onchange="renderAdminReportsTab()">
+                                <option value="all" selected>Semua Peserta Terdaftar</option>
+                                <option value="premium">Hanya Peserta Premium ⭐</option>
+                                <option value="Kelas 4 SD">Khusus Kelas 4 SD</option>
+                                <option value="Kelas 5 SD">Khusus Kelas 5 SD</option>
+                                <option value="Kelas 6 SD">Khusus Kelas 6 SD</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top:14px;">
+                        <label class="form-label">Catatan Umum Admin / Fasilitator (Opsional)</label>
+                        <input type="text" id="adm-report-note" class="form-input" placeholder="Kosongkan untuk catatan otomatis sesuai progres masing-masing siswa...">
+                    </div>
+
+                    <div id="adm-report-status-banner" style="display:none; padding:12px 14px; border-radius:12px; font-size:12.5px; margin-bottom:14px; line-height:1.5;"></div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <span id="adm-report-target-count" style="font-size:12.5px; font-weight:700; color:var(--text-muted);">
+                            0 peserta siap dikirimi laporan
+                        </span>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" onclick="fetchAdminUsersFromSupabase(); showToast('🔄 Data progres peserta terbaru dimuat!');" class="btn btn-outline" style="padding: 9px 14px; font-size: 12px; font-weight: 700;">
+                                🔄 Refresh Peserta
+                            </button>
+                            <button type="button" id="btn-adm-send-bulk" onclick="handleAdminSendBulkReports()" class="btn btn-primary" style="padding: 9px 20px; font-size: 12.5px; font-weight: 800;">
+                                📨 Kirim Laporan ke Semua Target
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Peserta & Pengiriman Laporan Per Siswa -->
+                <div class="mv-card" style="padding: 24px; margin-bottom: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px; flex-wrap:wrap; gap:8px;">
+                        <h3 style="font-size: 16px; font-weight: 800; margin: 0;">Daftar Peserta &amp; Status Laporan Bulanan</h3>
+                        <span class="badge-pill badge-yellow" id="adm-report-period-badge">Periode: Desember 2026</span>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Peserta</th>
+                                    <th>Email Tujuan</th>
+                                    <th>Ringkasan Progres</th>
+                                    <th>Status Kirim</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-admin-reports">
+                                <tr>
+                                    <td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px;">Memuat daftar peserta...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Log Riwayat Pengiriman Email Bulanan -->
+                <div class="mv-card" style="padding: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; flex-wrap:wrap; gap:8px;">
+                        <h3 style="font-size: 15.5px; font-weight: 800; margin: 0;">📋 Riwayat Pengiriman Laporan Bulanan</h3>
+                        <span style="font-size:11.5px; color:var(--text-muted);" id="adm-report-log-count">0 pengiriman tercatat</span>
+                    </div>
+                    <div id="admin-report-history" style="display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:var(--text-muted);">
+                        Belum ada laporan bulanan yang dikirim pada sesi ini.
                     </div>
                 </div>
             </div>
