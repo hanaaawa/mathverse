@@ -45,6 +45,34 @@ function saveDuoProgress() {
     } catch (e) {}
 }
 
+// =========================================================================
+// SUMBER MATERI & BANK SOAL RESMI KEMENTERIAN PENDIDIKAN (KURIKULUM MERDEKA)
+// Referensi resmi .go.id untuk Kelas 4, 5, dan 6 SD
+// =========================================================================
+window.OFFICIAL_CURRICULUM_SOURCES = {
+    'Kelas 4 SD': {
+        grade: 'Kelas 4 SD',
+        bookTitle: 'Buku Panduan Guru Matematika SD/MI Kelas IV (Kurikulum Merdeka)',
+        publisher: 'Repositori Kemendikdasmen RI',
+        domain: 'repositori.kemendikdasmen.go.id',
+        url: 'https://repositori.kemendikdasmen.go.id/35851/1/Matematika-BG-KLS-IV.pdf'
+    },
+    'Kelas 5 SD': {
+        grade: 'Kelas 5 SD',
+        bookTitle: 'Buku Panduan Guru Matematika SD/MI Kelas V (Kurikulum Merdeka)',
+        publisher: 'LMS SPADA Kemdiktisaintek RI',
+        domain: 'lmsspada.kemdiktisaintek.go.id',
+        url: 'https://lmsspada.kemdiktisaintek.go.id/pluginfile.php/777067/mod_resource/content/5/Matematika_BG%20Kelas%205.pdf'
+    },
+    'Kelas 6 SD': {
+        grade: 'Kelas 6 SD',
+        bookTitle: 'Buku Panduan Guru Matematika SD/MI Kelas VI (Kurikulum Merdeka)',
+        publisher: 'LMS SPADA Kemdiktisaintek RI',
+        domain: 'lmsspada.kemdiktisaintek.go.id',
+        url: 'https://lmsspada.kemdiktisaintek.go.id/pluginfile.php/763096/mod_resource/content/1/Matematika_BG%20Kelas%206.pdf'
+    }
+};
+
 function getCurriculumData(grade) {
     const all = window.MATHVERSE_CURRICULUM || {};
     return all[grade] || all['Kelas 5 SD'] || all['Kelas 4 SD'];
@@ -205,6 +233,18 @@ function renderMateriGrid() {
         subTitle.textContent = 'Khusus ' + gradeData.grade + ' · ' + gradeData.chapters.length + ' Bab Lengkap (' + totalSub + ' Sub-Bab · ' + (totalSub * 5) + ' Soal Quiz).';
     }
 
+    // Update kotak sitasi sumber resmi Kementerian Pendidikan sesuai kelas siswa
+    const srcInfo = (window.OFFICIAL_CURRICULUM_SOURCES && window.OFFICIAL_CURRICULUM_SOURCES[gradeData.grade]) || window.OFFICIAL_CURRICULUM_SOURCES['Kelas 4 SD'];
+    const srcTextEl = document.getElementById('materi-official-source-text');
+    const srcLinkEl = document.getElementById('materi-official-source-link');
+    if (srcInfo) {
+        if (srcTextEl) srcTextEl.textContent = srcInfo.bookTitle + ' · ' + srcInfo.publisher + ' (' + srcInfo.domain + ')';
+        if (srcLinkEl) {
+            srcLinkEl.href = srcInfo.url;
+            srcLinkEl.textContent = '📄 Buka PDF Resmi (' + srcInfo.grade + ') ↗';
+        }
+    }
+
     grid.innerHTML = gradeData.chapters.map((ch, idx) => {
         const isCurrent = (ch.id === duolingoQuizState.activeChapterId);
         const subListHtml = ch.subChapters.map(sub => {
@@ -246,10 +286,18 @@ function openChapterGuide(chapterId) {
     const heading = document.getElementById('modal-reading-heading');
     const story = document.getElementById('modal-reading-story');
 
+    const srcInfo = (window.OFFICIAL_CURRICULUM_SOURCES && window.OFFICIAL_CURRICULUM_SOURCES[found.grade]) || null;
+    const citationHtml = srcInfo
+        ? '<div style="margin-top:16px; padding:12px 14px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; font-size:12px; color:#475569;">'
+          + '<strong>🏛️ Referensi Resmi (Kurikulum Merdeka):</strong> ' + srcInfo.bookTitle + ' — <em>' + srcInfo.publisher + '</em>. '
+          + '<a href="' + srcInfo.url + '" target="_blank" rel="noopener noreferrer" style="color:#6344E8; font-weight:800; text-decoration:none;">Buka PDF Resmi ↗</a>'
+          + '</div>'
+        : '';
+
     if (tagTitle) tagTitle.textContent = found.grade + ' · ' + ch.bab + ' — ' + ch.title;
     if (illu) illu.innerHTML = '<div style="font-size:52px;">' + ch.icon + '</div>';
     if (heading) heading.textContent = ch.bab + ': ' + ch.title;
-    if (story) story.innerHTML = ch.guide;
+    if (story) story.innerHTML = ch.guide + citationHtml;
 
     const modal = document.getElementById('modal-reading');
     if (modal) modal.style.display = 'flex';

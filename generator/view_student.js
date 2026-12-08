@@ -298,6 +298,17 @@ module.exports = `
                         </span>
                     </div>
 
+                    <!-- Kotak Sumber Referensi Resmi Kurikulum Merdeka (Otomatis sesuai kelas siswa) -->
+                    <div id="materi-official-source-box" class="mv-card" style="padding: 14px 18px; margin-bottom: 18px; border-radius: 16px; background: linear-gradient(135deg, #FAF5FF 0%, #FFFBEB 100%); border: 1.5px solid #DDD6FE; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 12px;">
+                        <div style="font-size: 12.5px; color: #18181B; line-height: 1.5;">
+                            <strong style="color: var(--primary);">🏛️ Sumber Resmi Kurikulum Merdeka:</strong>
+                            <span id="materi-official-source-text">Buku Matematika SD/MI — Kementerian Pendidikan RI</span>
+                        </div>
+                        <a id="materi-official-source-link" href="https://repositori.kemendikdasmen.go.id/35851/1/Matematika-BG-KLS-IV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 7px 14px; font-size: 11.5px; font-weight: 800; border-radius: 999px; text-decoration:none; white-space:nowrap;">
+                            📄 Lihat PDF Resmi Kemendikdasmen ↗
+                        </a>
+                    </div>
+
                     <!-- Grid Bab & Sub-Bab (Khusus Kelas yang Dipilih Siswa) -->
                     <div id="materi-chapters-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;"></div>
                 </div>

@@ -478,7 +478,7 @@ function switchView(viewName, skipHashUpdate) {
 }
 
 function setLandingNavActive(navKey) {
-    const keys = ['beranda', 'tentang', 'paket'];
+    const keys = ['beranda', 'kurikulum', 'tentang', 'paket'];
     keys.forEach(k => {
         const btn = document.getElementById('landing-nav-' + k);
         if (btn) {
@@ -500,9 +500,10 @@ function scrollToElement(elemId, navKey) {
     }
 }
 
-// Otomatis ubah warna menu navbar (Beranda / Tentang Kami / Paket Belajar) saat user scroll
+// Otomatis ubah warna menu navbar (Beranda / Kurikulum & Sumber / Tentang Kami / Paket Belajar) saat user scroll
 window.addEventListener('scroll', () => {
     if (state.currentView !== 'landing' || Date.now() < landingScrollLockUntil) return;
+    const secKurikulum = document.getElementById('sec-kurikulum');
     const secTentang = document.getElementById('sec-tentang');
     const secPaket = document.getElementById('sec-paket');
     if (!secTentang || !secPaket) return;
@@ -512,6 +513,8 @@ window.addEventListener('scroll', () => {
         setLandingNavActive('paket');
     } else if (scrollPos >= secTentang.offsetTop) {
         setLandingNavActive('tentang');
+    } else if (secKurikulum && scrollPos >= secKurikulum.offsetTop) {
+        setLandingNavActive('kurikulum');
     } else {
         setLandingNavActive('beranda');
     }
@@ -2387,7 +2390,7 @@ function handleAdminLoginSubmit(event) {
 }
 
 function switchAdminSubTab(tab) {
-    const pages = ['jadwal', 'video', 'users', 'laporan'];
+    const pages = ['jadwal', 'video', 'users', 'laporan', 'banksoal'];
     pages.forEach(p => {
         const pageEl = document.getElementById('adm-subpage-' + p);
         const btnEl = document.getElementById('adm-tab-btn-' + p);
@@ -2404,6 +2407,9 @@ function switchAdminSubTab(tab) {
     }
     if (tab === 'laporan' && typeof renderAdminReportsTab === 'function') {
         renderAdminReportsTab();
+    }
+    if (tab === 'banksoal' && typeof handleAdminBankSoalGradeChange === 'function') {
+        handleAdminBankSoalGradeChange();
     }
 }
 
@@ -2930,6 +2936,94 @@ async function executeSendMonthlyReports(studentList, isBulk) {
 
 function handleAdminSendAllMonthlyEmails() {
     switchAdminSubTab('laporan');
+}
+
+/* =========================================================================
+   TAB 5 PORTAL ADMIN: BANK SOAL & SUMBER KURIKULUM MERDEKA (465 SOAL RESMI)
+   Menampilkan seluruh bank soal dari window.MATHVERSE_CURRICULUM beserta link PDF resmi .go.id
+   ========================================================================= */
+function handleAdminBankSoalGradeChange() {
+    const gradeEl = document.getElementById('adm-banksoal-grade');
+    const chSel = document.getElementById('adm-banksoal-chapter');
+    if (!gradeEl || !chSel) return;
+
+    const grade = gradeEl.value;
+    const all = window.MATHVERSE_CURRICULUM || {};
+    const gradeData = all[grade];
+
+    let opts = '<option value="all">Semua Bab (' + (gradeData ? gradeData.chapters.length : 0) + ' Bab)</option>';
+    if (gradeData && Array.isArray(gradeData.chapters)) {
+        gradeData.chapters.forEach(ch => {
+            const qCount = ch.subChapters.reduce((sum, sc) => sum + sc.questions.length, 0);
+            opts += '<option value="' + ch.id + '">' + ch.bab + ': ' + ch.title + ' (' + qCount + ' Soal)</option>';
+        });
+    }
+    chSel.innerHTML = opts;
+    renderAdminBankSoalTab();
+}
+
+function renderAdminBankSoalTab() {
+    const gradeEl = document.getElementById('adm-banksoal-grade');
+    const chSel = document.getElementById('adm-banksoal-chapter');
+    const tbody = document.getElementById('table-admin-banksoal');
+    if (!gradeEl || !tbody) return;
+
+    const grade = gradeEl.value;
+    const selectedCh = chSel ? chSel.value : 'all';
+    const all = window.MATHVERSE_CURRICULUM || {};
+    const gradeData = all[grade];
+
+    // Update kartu sumber PDF resmi Kementerian Pendidikan sesuai kelas yang dipilih
+    const srcMap = window.OFFICIAL_CURRICULUM_SOURCES || {};
+    const srcInfo = srcMap[grade];
+    if (srcInfo) {
+        const titleEl = document.getElementById('adm-banksoal-source-title');
+        const domEl = document.getElementById('adm-banksoal-source-domain');
+        const linkEl = document.getElementById('adm-banksoal-source-link');
+        if (titleEl) titleEl.textContent = srcInfo.bookTitle;
+        if (domEl) domEl.textContent = srcInfo.publisher + ' · ' + srcInfo.domain;
+        if (linkEl) linkEl.href = srcInfo.url;
+    }
+
+    if (!gradeData || !Array.isArray(gradeData.chapters)) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px;">Data bank soal tidak ditemukan.</td></tr>';
+        return;
+    }
+
+    const chapters = selectedCh === 'all'
+        ? gradeData.chapters
+        : gradeData.chapters.filter(c => c.id === selectedCh);
+
+    const rows = [];
+    const letters = ['A', 'B', 'C', 'D'];
+    let num = 1;
+
+    chapters.forEach(ch => {
+        ch.subChapters.forEach(sub => {
+            sub.questions.forEach(raw => {
+                const qText = Array.isArray(raw) ? raw[0] : raw.question;
+                const opts = Array.isArray(raw) ? raw[1] : raw.options;
+                const ansIdx = Array.isArray(raw) ? raw[2] : raw.correctIndex;
+                const expText = Array.isArray(raw) ? raw[3] : raw.explanation;
+                const optSummary = opts.map((o, i) => '<span style="display:inline-block; margin-right:8px; font-size:11.5px; color:' + (i === ansIdx ? '#059669; font-weight:800;' : '#52525B;') + '">' + letters[i] + '. ' + o + '</span>').join('');
+
+                rows.push(
+                    '<tr>'
+                    + '<td style="font-weight:800; color:var(--text-muted);">' + (num++) + '</td>'
+                    + '<td><span class="badge-pill badge-yellow" style="font-size:10px; margin-bottom:3px;">' + ch.bab + '</span><div style="font-size:12px; font-weight:800; color:#18181B;">' + ch.title + '</div><div style="font-size:11px; color:var(--primary); font-weight:700;">' + sub.code + '. ' + sub.title + '</div></td>'
+                    + '<td><div style="font-size:12.5px; font-weight:700; color:#18181B; margin-bottom:4px;">' + qText + '</div><div>' + optSummary + '</div></td>'
+                    + '<td><span class="badge-pill" style="background:#ECFDF5; color:#059669; border:1px solid #A7F3D0; font-size:11px; font-weight:800;">✓ ' + letters[ansIdx] + '. ' + opts[ansIdx] + '</span></td>'
+                    + '<td style="font-size:11.5px; color:#52525B; line-height:1.45;">' + expText + '</td>'
+                    + '</tr>'
+                );
+            });
+        });
+    });
+
+    const showingEl = document.getElementById('adm-banksoal-showing-badge');
+    if (showingEl) showingEl.textContent = 'Menampilkan ' + rows.length + ' soal (' + grade + ')';
+
+    tbody.innerHTML = rows.join('');
 }
 
 function renderAdminPortal() {

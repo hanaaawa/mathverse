@@ -124,6 +124,9 @@ module.exports = `
                     <button id="adm-tab-btn-laporan" type="button" onclick="switchAdminSubTab('laporan')" class="nav-pill">
                         ✉️ 4. Laporan Bulanan Email
                     </button>
+                    <button id="adm-tab-btn-banksoal" type="button" onclick="switchAdminSubTab('banksoal')" class="nav-pill">
+                        📚 5. Bank Soal &amp; Sumber
+                    </button>
                 </div>
             </div>
         </div>
@@ -432,6 +435,78 @@ module.exports = `
                     </div>
                     <div id="admin-report-history" style="display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:var(--text-muted);">
                         Belum ada laporan bulanan yang dikirim pada sesi ini.
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ==================== TABEL 5: BANK SOAL & SUMBER KURIKULUM MERDEKA ==================== -->
+            <div id="adm-subpage-banksoal" class="admin-subpage" style="display:none;">
+                <div class="mv-card" style="padding: 24px; margin-bottom: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                        <div>
+                            <span class="badge-pill badge-purple-soft" style="margin-bottom:4px;">🏛️ Referensi Resmi Kementerian Pendidikan · Kurikulum Merdeka</span>
+                            <h2 style="font-size: 18px; font-weight: 800; margin: 0;">📚 5. Bank Soal Quiz &amp; Sumber Materi Resmi</h2>
+                            <p style="font-size: 12.5px; color: var(--text-muted); margin: 4px 0 0 0;">
+                                Seluruh <strong>465 Bank Soal</strong> (24 Bab · 93 Sub-Bab) disusun mengacu pada Buku Resmi Pemerintah (Kemendikdasmen &amp; SPADA Kemdiktisaintek).
+                            </p>
+                        </div>
+                        <span class="badge-pill badge-yellow" id="adm-banksoal-total-badge">465 Soal Terverifikasi</span>
+                    </div>
+
+                    <!-- Filter Kelas & Bab -->
+                    <div class="grid-2" style="gap: 14px; margin-bottom: 16px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Pilih Tingkat Kelas</label>
+                            <select id="adm-banksoal-grade" class="form-input" onchange="handleAdminBankSoalGradeChange()">
+                                <option value="Kelas 4 SD" selected>Kelas 4 SD (8 Bab · 140 Soal)</option>
+                                <option value="Kelas 5 SD">Kelas 5 SD (9 Bab · 165 Soal)</option>
+                                <option value="Kelas 6 SD">Kelas 6 SD (7 Bab · 160 Soal)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Filter Bab Materi</label>
+                            <select id="adm-banksoal-chapter" class="form-input" onchange="renderAdminBankSoalTab()">
+                                <option value="all">Semua Bab</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Referensi Dokumen PDF Resmi Pemerintah untuk Kelas yang Dipilih -->
+                    <div id="adm-banksoal-source-card" style="padding: 16px 18px; border-radius: 14px; background: linear-gradient(135deg, #FAF5FF 0%, #FFFBEB 100%); border: 1.5px solid #DDD6FE; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <div style="font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase;">Sumber Dokumen Resmi (.go.id)</div>
+                            <div id="adm-banksoal-source-title" style="font-size: 14px; font-weight: 800; color: #18181B; margin-top: 2px;">Buku Panduan Guru Matematika SD/MI Kelas IV (Kurikulum Merdeka)</div>
+                            <div id="adm-banksoal-source-domain" style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">Repositori Kemendikdasmen RI · repositori.kemendikdasmen.go.id</div>
+                        </div>
+                        <a id="adm-banksoal-source-link" href="https://repositori.kemendikdasmen.go.id/35851/1/Matematika-BG-KLS-IV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 16px; font-size: 12px; font-weight: 800; text-decoration:none; white-space:nowrap;">
+                            📄 Buka PDF Resmi ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tabel Daftar Bank Soal -->
+                <div class="mv-card" style="padding: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px; flex-wrap:wrap; gap:8px;">
+                        <h3 style="font-size: 16px; font-weight: 800; margin: 0;">Daftar Pertanyaan Bank Soal</h3>
+                        <span class="badge-pill badge-purple-soft" id="adm-banksoal-showing-badge">Menampilkan 140 soal</span>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 44px;">No</th>
+                                    <th style="min-width: 170px;">Bab &amp; Sub-Bab</th>
+                                    <th style="min-width: 240px;">Pertanyaan &amp; Opsi</th>
+                                    <th style="min-width: 130px;">Kunci Jawaban</th>
+                                    <th style="min-width: 200px;">Pembahasan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-admin-banksoal">
+                                <!-- Populated dynamically from window.MATHVERSE_CURRICULUM -->
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>

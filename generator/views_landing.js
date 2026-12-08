@@ -18,6 +18,9 @@ module.exports = `
                     <button type="button" id="landing-nav-beranda" onclick="switchView('landing'); setLandingNavActive('beranda'); window.scrollTo({top:0, behavior:'smooth'});" class="nav-pill active">
                         Beranda
                     </button>
+                    <button type="button" id="landing-nav-kurikulum" onclick="scrollToElement('sec-kurikulum', 'kurikulum')" class="nav-pill">
+                        Kurikulum &amp; Sumber
+                    </button>
                     <button type="button" id="landing-nav-tentang" onclick="scrollToElement('sec-tentang', 'tentang')" class="nav-pill">
                         Tentang Kami
                     </button>
@@ -43,7 +46,7 @@ module.exports = `
             <div style="max-width: 820px; margin: 0 auto;">
                 <div style="margin-bottom: 16px;">
                     <span class="badge-pill badge-yellow" style="font-size: 13px; padding: 6px 18px;">
-                        ✨ Platform Belajar Matematika SD Kelas 4–6
+                        🏛️ Kurikulum Merdeka · Matematika SD Kelas 4–6 (Sumber Resmi Kementerian Pendidikan)
                     </span>
                 </div>
 
@@ -64,15 +67,114 @@ module.exports = `
                     </button>
                 </div>
 
-                <!-- Banner Ilustrasi Duolingo Planet -->
+                <!-- Banner Ilustrasi Planet Mathverse -->
                 <div style="display:flex; justify-content:center; align-items:center; margin-bottom: 70px;">
                     <div style="background: linear-gradient(135deg, #704fe6 0%, #a78bfa 100%); border-radius: 28px; padding: 32px 40px; box-shadow: 0 20px 40px rgba(112,79,230,0.22); max-width: 540px; width: 100%;">
                         <div style="font-size: 64px; margin-bottom: 8px;">🪐 🦉 ⚡</div>
                         <div style="color: #FFFFFF; font-weight: 800; font-size: 22px;">Zona Petualang Matematika</div>
-                        <div style="color: #EDE9FE; font-size: 13.5px; margin-top: 6px;">Pecahan Senilai · KPK &amp; FPB · Bangun Ruang Kubus &amp; Balok</div>
+                        <div style="color: #EDE9FE; font-size: 13.5px; margin-top: 6px;">24 Bab Lengkap · 465 Bank Soal · Mengacu Kurikulum Merdeka Kemendikdasmen RI</div>
                     </div>
                 </div>
             </div>
+
+            <!-- SECTION: KURIKULUM MERDEKA & SUMBER MATERI / BANK SOAL RESMI KEMENTERIAN PENDIDIKAN -->
+            <section id="sec-kurikulum" style="padding-top: 40px; margin-bottom: 80px; scroll-margin-top: 80px;">
+                <div style="text-align: center; margin-bottom: 36px;">
+                    <span class="badge-pill badge-purple-soft" style="margin-bottom: 8px;">🏛️ Standar Akademik Resmi · Kurikulum Merdeka</span>
+                    <h2 style="font-size: 30px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px;">
+                        Kurikulum &amp; Sumber Materi Resmi Kementerian Pendidikan
+                    </h2>
+                    <p style="font-size: 14px; color: var(--text-muted); max-width: 700px; margin: 0 auto; line-height: 1.65;">
+                        Seluruh <strong>24 Bab Materi</strong>, <strong>93 Sub-Bab</strong>, dan <strong>465 Bank Soal Quiz</strong> di Mathverse disusun dan diadaptasi langsung dari <strong>Buku Resmi Kementerian Pendidikan (Kurikulum Merdeka)</strong> melalui portal resmi pemerintah (<code>.go.id</code>) untuk menjamin akurasi dan kredibilitas akademik.
+                    </p>
+                </div>
+
+                <!-- 3 Kartu Sumber Resmi Buku Matematika SD Kelas 4, 5, 6 -->
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; text-align: left; margin-bottom: 24px;">
+                    <!-- Sumber Kelas 4 SD -->
+                    <div class="mv-card" style="padding: 24px; border-radius: 22px; border: 2px solid #DDD6FE; background: #FFFFFF; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+                                <span class="badge-pill badge-purple-soft" style="font-size:11px; font-weight:800;">🧭 Kelas 4 SD</span>
+                                <span class="badge-pill badge-yellow" style="font-size:10.5px;">8 Bab · 140 Soal</span>
+                            </div>
+                            <h3 style="font-size: 17px; font-weight: 800; color: #18181B; margin: 0 0 6px 0;">
+                                Buku Matematika SD/MI Kelas IV
+                            </h3>
+                            <div style="font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">
+                                Sumber: Repositori Kemendikdasmen RI
+                            </div>
+                            <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.55; margin: 0 0 10px 0;">
+                                Mencakup Operasi Hitung Bilangan, Kelipatan &amp; Faktor, Pengukuran, Segitiga &amp; Jajargenjang, Bilangan Bulat, Pecahan, Bilangan Romawi, hingga Bangun Ruang &amp; Datar.
+                            </p>
+                            <div style="font-size: 11px; color: #64748B; background: #F8FAFC; padding: 6px 10px; border-radius: 8px; border: 1px solid #E2E8F0; word-break: break-all;">
+                                🏛️ <code>repositori.kemendikdasmen.go.id</code>
+                            </div>
+                        </div>
+                        <a href="https://repositori.kemendikdasmen.go.id/35851/1/Matematika-BG-KLS-IV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; padding: 10px 14px; font-size: 12.5px; font-weight: 800; border-radius: 12px; text-decoration:none; justify-content:center;">
+                            📄 Buka Dokumen Resmi PDF ↗
+                        </a>
+                    </div>
+
+                    <!-- Sumber Kelas 5 SD -->
+                    <div class="mv-card" style="padding: 24px; border-radius: 22px; border: 2px solid #FDE68A; background: #FFFDF5; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+                                <span class="badge-pill badge-yellow" style="font-size:11px; font-weight:800;">🚩 Kelas 5 SD</span>
+                                <span class="badge-pill badge-purple-soft" style="font-size:10.5px;">9 Bab · 165 Soal</span>
+                            </div>
+                            <h3 style="font-size: 17px; font-weight: 800; color: #18181B; margin: 0 0 6px 0;">
+                                Buku Matematika SD/MI Kelas V
+                            </h3>
+                            <div style="font-size: 12px; font-weight: 700; color: #B45309; margin-bottom: 8px;">
+                                Sumber: LMS SPADA Kemdiktisaintek RI
+                            </div>
+                            <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.55; margin: 0 0 10px 0;">
+                                Mencakup Bilangan Cacah s.d. 100.000, KPK &amp; FPB, Bilangan Pecahan, Keliling &amp; Luas Bangun Datar, Sudut, Ciri Bangun Datar, Penyajian Data, hingga Bilangan 1.000.000.
+                            </p>
+                            <div style="font-size: 11px; color: #64748B; background: #FFFFFF; padding: 6px 10px; border-radius: 8px; border: 1px solid #FDE68A; word-break: break-all;">
+                                🏛️ <code>lmsspada.kemdiktisaintek.go.id</code>
+                            </div>
+                        </div>
+                        <a href="https://lmsspada.kemdiktisaintek.go.id/pluginfile.php/777067/mod_resource/content/5/Matematika_BG%20Kelas%205.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-yellow" style="width:100%; padding: 10px 14px; font-size: 12.5px; font-weight: 800; border-radius: 12px; text-decoration:none; justify-content:center;">
+                            📄 Buka Dokumen Resmi PDF ↗
+                        </a>
+                    </div>
+
+                    <!-- Sumber Kelas 6 SD -->
+                    <div class="mv-card" style="padding: 24px; border-radius: 22px; border: 2px solid #DDD6FE; background: #FFFFFF; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+                                <span class="badge-pill badge-purple-soft" style="font-size:11px; font-weight:800;">👑 Kelas 6 SD</span>
+                                <span class="badge-pill badge-yellow" style="font-size:10.5px;">7 Bab · 160 Soal</span>
+                            </div>
+                            <h3 style="font-size: 17px; font-weight: 800; color: #18181B; margin: 0 0 6px 0;">
+                                Buku Matematika SD/MI Kelas VI
+                            </h3>
+                            <div style="font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">
+                                Sumber: LMS SPADA Kemdiktisaintek RI
+                            </div>
+                            <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.55; margin: 0 0 10px 0;">
+                                Mencakup Bilangan Bulat &amp; Akar Pangkat Tiga, Satuan Volume &amp; Debit, Bangun Datar &amp; Ruang, Penyajian Data, Pecahan, Sistem Koordinat, dan Pengolahan Data.
+                            </p>
+                            <div style="font-size: 11px; color: #64748B; background: #F8FAFC; padding: 6px 10px; border-radius: 8px; border: 1px solid #E2E8F0; word-break: break-all;">
+                                🏛️ <code>lmsspada.kemdiktisaintek.go.id</code>
+                            </div>
+                        </div>
+                        <a href="https://lmsspada.kemdiktisaintek.go.id/pluginfile.php/763096/mod_resource/content/1/Matematika_BG%20Kelas%206.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; padding: 10px 14px; font-size: 12.5px; font-weight: 800; border-radius: 12px; text-decoration:none; justify-content:center;">
+                            📄 Buka Dokumen Resmi PDF ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Banner Kredibilitas Akademik -->
+                <div class="mv-card" style="padding: 16px 22px; border-radius: 16px; background: linear-gradient(135deg, #FAF5FF 0%, #FFFBEB 100%); border: 1.5px solid #DDD6FE; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; text-align:left;">
+                    <div style="font-size: 12.5px; color: #18181B; line-height: 1.5; flex:1; min-width: 240px;">
+                        <strong style="color: var(--primary);">✓ Terverifikasi Kurikulum Merdeka:</strong> Materi pembelajaran dan bank soal Mathverse bersumber dari buku resmi pemerintah (Kemendikdasmen &amp; SPADA Kemdiktisaintek) yang disajikan ulang menjadi kuis interaktif berlevel untuk siswa SD.
+                    </div>
+                    <span class="badge-pill badge-success" style="font-size: 11px; font-weight: 800;">📚 24 Bab · 465 Soal Resmi</span>
+                </div>
+            </section>
 
             <!-- SECTION: TENTANG KAMI (PENDIRI) -->
             <section id="sec-tentang" style="padding-top: 40px; margin-bottom: 80px; scroll-margin-top: 80px;">
@@ -233,7 +335,7 @@ module.exports = `
         <footer style="border-top: 1px solid var(--border-light); background: #FFFFFF; padding: 28px 16px; text-align: center;">
             <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 14px; font-size: 12px; color: var(--text-muted);">
                 <div>
-                    © 2026 <strong>Mathverse EdTech</strong>. Tugas Mata Kuliah E-Bisnis.
+                    © 2026 <strong>Mathverse EdTech</strong>. Tugas Mata Kuliah E-Bisnis · Kurikulum &amp; Bank Soal mengacu pada Buku Resmi <strong>Kemendikdasmen &amp; SPADA Kemdiktisaintek RI</strong> (Kurikulum Merdeka).
                 </div>
                 <div style="display:flex; gap: 16px; align-items:center;">
                     <a href="javascript:void(0)" onclick="switchView('guru-login')" style="color: var(--text-muted); text-decoration: none; font-size: 12px; font-weight: 600;">
