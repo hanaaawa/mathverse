@@ -263,40 +263,47 @@ module.exports = `
                     </div>
                 </div>
 
-                <!-- Daftar Metode Pembayaran Resmi Xendit -->
+                <!-- Pilih Metode Pembayaran (QRIS / E-Wallet / Transfer Bank VA) -->
                 <div style="margin-bottom: 18px;">
                     <div style="font-size: 12.5px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px;">
-                        Metode Pembayaran yang Tersedia di Halaman Xendit:
+                        Pilih Metode Pembayaran:
                     </div>
                     <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
-                        <div style="background:#FAF5FF; border:1.5px solid #E9D5FF; border-radius:14px; padding:12px; text-align:center;">
+                        <button type="button" id="pg-method-qris" onclick="selectPaymentMethod('QRIS · All E-Wallet & M-Banking', 'qris')" style="background:#FAF5FF; border:2px solid #6344E8; border-radius:14px; padding:12px; text-align:center; cursor:pointer; transition:all 0.2s;">
                             <div style="font-size: 22px; margin-bottom:4px;">📱</div>
                             <div style="font-size: 12px; font-weight: 800; color: var(--primary);">QRIS</div>
                             <div style="font-size: 10.5px; color: var(--text-muted); margin-top:2px;">Scan semua E-Wallet &amp; M-Banking</div>
-                        </div>
-                        <div style="background:#F0FDF4; border:1.5px solid #BBF7D0; border-radius:14px; padding:12px; text-align:center;">
+                        </button>
+                        <button type="button" id="pg-method-ewallet" onclick="selectPaymentMethod('E-Wallet · OVO / DANA / ShopeePay', 'ewallet')" style="background:#F0FDF4; border:1.5px solid #BBF7D0; border-radius:14px; padding:12px; text-align:center; cursor:pointer; transition:all 0.2s;">
                             <div style="font-size: 22px; margin-bottom:4px;">👛</div>
                             <div style="font-size: 12px; font-weight: 800; color: #15803D;">E-Wallet</div>
                             <div style="font-size: 10.5px; color: var(--text-muted); margin-top:2px;">OVO, DANA, ShopeePay, LinkAja</div>
-                        </div>
-                        <div style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:14px; padding:12px; text-align:center;">
+                        </button>
+                        <button type="button" id="pg-method-va" onclick="selectPaymentMethod('Virtual Account · BCA / Mandiri / BRI / BNI', 'va')" style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:14px; padding:12px; text-align:center; cursor:pointer; transition:all 0.2s;">
                             <div style="font-size: 22px; margin-bottom:4px;">🏦</div>
                             <div style="font-size: 12px; font-weight: 800; color: #1D4ED8;">Transfer Bank</div>
                             <div style="font-size: 10.5px; color: var(--text-muted); margin-top:2px;">VA BCA, Mandiri, BRI, BNI, Permata</div>
-                        </div>
+                        </button>
                     </div>
                 </div>
 
                 <!-- Pesan Error / Status Konfigurasi -->
                 <div id="pg-error-box" style="display:none; background:#FEF2F2; border:1px solid #FECACA; color:#991B1B; padding:12px 14px; border-radius:12px; font-size:12.5px; margin-bottom:16px; line-height:1.45;"></div>
 
+                <!-- OPSI 1: PEMBAYARAN RESMI XENDIT (SANDBOX / LIVE) -->
                 <button type="button" id="btn-pay-xendit" onclick="startXenditCheckout()" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 14.5px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(112,79,230,0.35);">
                     Bayar Sekarang via Xendit (Rp 50.000) 💳 ↗
                 </button>
 
-                <p style="font-size: 11.5px; color: var(--text-muted); text-align: center; margin: 12px 0 0 0; line-height: 1.45;">
-                    Kamu akan diarahkan ke halaman checkout resmi <strong>Xendit</strong> untuk memilih QRIS, E-Wallet, atau Virtual Account Bank. Setelah pembayaran terverifikasi, akun otomatis menjadi <strong>Premium ⭐</strong>.
-                </p>
+                <!-- OPSI 2: SIMULASI LOKAL INSTAN (DEMO PRESENTASI TANPA REDIRECT XENDIT) -->
+                <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed #E4E4E7;">
+                    <button type="button" id="btn-pay-simulate" onclick="startSimulatedInstantPayment()" class="btn btn-yellow" style="width: 100%; padding: 11px 14px; font-size: 13px; font-weight: 800; border-radius: 12px;">
+                        ⚡ Simulasi Bayar Lunas Instan (Tanpa Redirect Xendit) ✓
+                    </button>
+                    <p style="font-size: 11px; color: var(--text-muted); text-align: center; margin: 8px 0 0 0; line-height: 1.45;">
+                        Gunakan <strong>Xendit</strong> untuk alur pembayaran resmi (Sandbox/Live), atau klik <strong>Simulasi Instan</strong> untuk demo presentasi cepat langsung ke Kwitansi &amp; aktifkan Premium ⭐.
+                    </p>
+                </div>
             </div>
 
             <!-- Tampilan Loading Verifikasi Gateway -->
@@ -306,47 +313,67 @@ module.exports = `
                     Menghubungkan ke Xendit Payment Gateway...
                 </h3>
                 <p id="pg-loading-desc" style="font-size: 13px; color: var(--text-muted); margin: 0;">
-                    Mohon tunggu sebentar, sedang membuat tagihan pembayaran resmi Anda.
+                    Mohon tunggu sebentar, sedang memverifikasi status pembayaran &amp; mengaktifkan Premium Anda.
                 </p>
             </div>
 
-            <!-- Tampilan Berhasil / Kwitansi Lunas -->
-            <div id="pg-success-view" style="display:none; padding: 36px 28px; text-align:center;">
-                <div style="width: 72px; height: 72px; border-radius: 50%; background: #ECFDF5; border: 3px solid #10B981; color: #10B981; font-size: 38px; display:flex; align-items:center; justify-content:center; margin: 0 auto 16px;">
+            <!-- Tampilan Berhasil / Kwitansi Lunas Lengkap -->
+            <div id="pg-success-view" style="display:none; padding: 30px 26px; text-align:center;">
+                <div style="width: 68px; height: 68px; border-radius: 50%; background: #ECFDF5; border: 3px solid #10B981; color: #10B981; font-size: 36px; display:flex; align-items:center; justify-content:center; margin: 0 auto 14px;">
                     ✓
                 </div>
 
-                <span class="badge-pill badge-success" style="font-size:11px; margin-bottom:8px;">Transaksi Xendit Berhasil · LUNAS</span>
-                <h2 style="font-size: 24px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px;">
-                    Selamat! Akun Anda Telah Premium ⭐
+                <span id="pg-receipt-badge" class="badge-pill badge-success" style="font-size:11px; margin-bottom:8px;">Transaksi Berhasil · LUNAS</span>
+                <h2 style="font-size: 22px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px;">
+                    Selamat! Akun Anda Kini Premium ⭐
                 </h2>
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
-                    Pembayaran sebesar <strong>Rp 50.000</strong> telah diverifikasi resmi oleh Xendit. Seluruh fitur bimbingan Live Zoom dan Video Pembahasan kini aktif!
+                <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px;">
+                    Pembayaran sebesar <strong>Rp 50.000</strong> telah terverifikasi. Akses <strong>Video YouTube Pembahasan</strong> &amp; <strong>Live Class Zoom</strong> otomatis terbuka!
                 </p>
 
-                <!-- Kwitansi / Bukti Pembayaran -->
-                <div style="background: #F8FAFC; border: 1.5px dashed #CBD5E1; border-radius: 16px; padding: 16px 20px; text-align:left; font-size:12.5px; margin-bottom: 24px; line-height: 1.6;">
+                <!-- Kwitansi / Bukti Pembayaran Resmi -->
+                <div id="pg-receipt-card" style="background: #F8FAFC; border: 1.5px dashed #CBD5E1; border-radius: 16px; padding: 16px 20px; text-align:left; font-size:12.5px; margin-bottom: 20px; line-height: 1.7;">
+                    <div style="text-align:center; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid #E2E8F0; font-weight:800; color:var(--primary); font-size:12px; letter-spacing:0.6px; text-transform:uppercase;">
+                        🧾 KWITANSI PEMBAYARAN RESMI MATHVERSE
+                    </div>
                     <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:8px;">
                         <span style="color:var(--text-muted);">No. Invoice:</span>
-                        <strong id="pg-receipt-trx">-</strong>
+                        <strong id="pg-receipt-trx" style="color:#18181B;">-</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:8px;">
+                        <span style="color:var(--text-muted);">Nama Siswa:</span>
+                        <strong id="pg-receipt-name" style="color:#18181B;">-</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:8px;">
+                        <span style="color:var(--text-muted);">Email Akun:</span>
+                        <strong id="pg-receipt-email" style="color:#18181B;">-</strong>
                     </div>
                     <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:8px;">
                         <span style="color:var(--text-muted);">Metode Bayar:</span>
-                        <strong id="pg-receipt-method">Xendit</strong>
+                        <strong id="pg-receipt-method" style="color:#18181B;">QRIS</strong>
                     </div>
                     <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:8px;">
-                        <span style="color:var(--text-muted);">Status Langganan:</span>
-                        <span style="color:#10B981; font-weight:800;">AKTIF (30 Hari)</span>
+                        <span style="color:var(--text-muted);">Waktu Lunas:</span>
+                        <strong id="pg-receipt-date" style="color:#18181B;">-</strong>
                     </div>
-                    <div style="display:flex; justify-content:space-between; gap:8px;">
-                        <span style="color:var(--text-muted);">Email Akun:</span>
-                        <strong id="pg-receipt-email">-</strong>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:8px;">
+                        <span style="color:var(--text-muted);">Total Pembayaran:</span>
+                        <strong style="color:var(--primary); font-size:14px;">Rp 50.000</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; gap:8px; padding-top:6px; border-top:1px dashed #E2E8F0; margin-top:4px;">
+                        <span style="color:var(--text-muted);">Status Langganan:</span>
+                        <span style="color:#059669; font-weight:800;">✓ PREMIUM AKTIF (30 Hari)</span>
                     </div>
                 </div>
 
-                <button type="button" onclick="finishPaymentAndEnjoy()" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(112,79,230,0.35);">
-                    Buka Akses Belajar Premium Sekarang 🚀
-                </button>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" onclick="printPaymentReceipt()" class="btn btn-outline" style="flex:1; min-width:140px; padding: 12px; font-size: 13px; font-weight: 800; border-radius: 14px;">
+                        🖨️ Cetak Kwitansi
+                    </button>
+                    <button type="button" onclick="finishPaymentAndEnjoy()" class="btn btn-primary" style="flex:2; min-width:190px; padding: 12px; font-size: 13.5px; font-weight: 800; border-radius: 14px; box-shadow: 0 6px 18px rgba(112,79,230,0.35);">
+                        Buka Akses Premium Sekarang 🚀
+                    </button>
+                </div>
             </div>
         </div>
     </div>

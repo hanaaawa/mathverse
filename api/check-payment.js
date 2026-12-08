@@ -93,9 +93,10 @@ module.exports = async function handler(req, res) {
             return res.status(403).json({ error: 'FORBIDDEN' });
         }
 
-        if (status === 'PAID' || status === 'SETTLED') {
-            const premiumUntil = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+        let profileUpdated = false;
+        const premiumUntil = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
 
+        if (status === 'PAID' || status === 'SETTLED') {
             // Update tabel transactions
             await supabaseAdminFetch(
                 `/rest/v1/transactions?external_id=eq.${encodeURIComponent(externalId)}`,
@@ -110,11 +111,12 @@ module.exports = async function handler(req, res) {
                 }
             );
 
-            // Aktifkan status Premium di tabel profiles user
-            await supabaseAdminFetch(
+            // Aktifkan status Premium di tabel profiles user (PATCH + fallback UPSERT agar 100% pasti tersimpan!)
+            const patchResp = await supabaseAdminFetch(
                 `/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}`,
                 {
                     method: 'PATCH',
+                    headers: { 'Prefer': 'return=representation' },
                     body: JSON.stringify({
                         plan: 'premium',
                         premium_until: premiumUntil,
@@ -122,6 +124,31 @@ module.exports = async function handler(req, res) {
                     })
                 }
             );
+
+            const patchedRows = patchResp && patchResp.ok ? await patchResp.json() : [];
+            if (Array.isArray(patchedRows) && patchedRows.length > 0) {
+                profileUpdated = true;
+            } else {
+                // Fallback UPSERT jika baris profil belum terbuat di tabel profiles
+                const metaName = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || (user.email ? user.email.split('@')[0] : 'Siswa Mathverse');
+                const upsertResp = await supabaseAdminFetch(
+                    `/rest/v1/profiles`,
+                    {
+                        method: 'POST',
+                        headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' },
+                        body: JSON.stringify({
+                            id: user.id,
+                            email: user.email,
+                            name: metaName,
+                            username: metaName.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+                            plan: 'premium',
+                            premium_until: premiumUntil,
+                            updated_at: new Date().toISOString()
+                        })
+                    }
+                );
+                profileUpdated = Boolean(upsertResp && upsertResp.ok);
+            }
         }
 
         return res.status(200).json({
@@ -131,7 +158,9 @@ module.exports = async function handler(req, res) {
             amount: inv.amount,
             payment_method: paymentMethod,
             payment_channel: paymentChannel,
-            paid_at: paidAt,
+            paid_at: paidAt || new Date().toISOString(),
+            premium_until: (status === 'PAID' || status === 'SETTLED') ? premiumUntil : null,
+            profile_updated: profileUpdated,
             invoice_url: inv.invoice_url
         });
     } catch (err) {

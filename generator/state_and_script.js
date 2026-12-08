@@ -554,6 +554,23 @@ function refreshAllUI() {
         }
     }
 
+    const btnSidebarUpgrade = document.getElementById('btn-sidebar-upgrade');
+    if (btnSidebarUpgrade) {
+        if (state.student.plan === 'premium') {
+            btnSidebarUpgrade.className = 'btn btn-outline lms-sidebar-btn';
+            btnSidebarUpgrade.style.color = '#059669';
+            btnSidebarUpgrade.style.borderColor = '#A7F3D0';
+            btnSidebarUpgrade.style.background = '#ECFDF5';
+            btnSidebarUpgrade.textContent = '✓ Premium Aktif ⭐ (Kwitansi)';
+        } else {
+            btnSidebarUpgrade.className = 'btn btn-yellow lms-sidebar-btn';
+            btnSidebarUpgrade.style.color = '';
+            btnSidebarUpgrade.style.borderColor = '';
+            btnSidebarUpgrade.style.background = '';
+            btnSidebarUpgrade.textContent = '⭐ Langganan Premium';
+        }
+    }
+
     const duniaSubWorld = document.getElementById('dunia-sub-world');
     if (duniaSubWorld) duniaSubWorld.textContent = state.student.world;
 
@@ -755,6 +772,8 @@ async function initBackend() {
             }
         });
 
+let paymentReturnHandled = false;
+
         supabaseClient.auth.onAuthStateChange(async (event, session) => {
             currentSession = session || null;
             currentAuthUser = session ? session.user : null;
@@ -771,11 +790,12 @@ async function initBackend() {
 
                 const params = new URLSearchParams(window.location.search);
                 const payStatus = params.get('payment');
-                const extId = params.get('external_id');
+                const extId = params.get('external_id') || sessionStorage.getItem('mv_last_external_id');
 
-                if (payStatus === 'success' && extId) {
+                if (payStatus && !paymentReturnHandled) {
+                    paymentReturnHandled = true;
                     handlePaymentReturnUrl(payStatus, extId);
-                } else if (state.currentView === 'login' || state.currentView === 'register' || state.currentView === 'landing') {
+                } else if (!payStatus && (state.currentView === 'login' || state.currentView === 'register' || state.currentView === 'landing')) {
                     if (!state.student.onboarded) {
                         switchView('onboard-1');
                     } else {
@@ -800,10 +820,11 @@ async function initBackend() {
 
             const params = new URLSearchParams(window.location.search);
             const payStatus = params.get('payment');
-            const extId = params.get('external_id');
-            if (payStatus) {
+            const extId = params.get('external_id') || sessionStorage.getItem('mv_last_external_id');
+            if (payStatus && !paymentReturnHandled) {
+                paymentReturnHandled = true;
                 handlePaymentReturnUrl(payStatus, extId);
-            } else if (state.currentView === 'landing' || state.currentView === 'login' || state.currentView === 'register') {
+            } else if (!payStatus && (state.currentView === 'landing' || state.currentView === 'login' || state.currentView === 'register')) {
                 if (!state.student.onboarded) {
                     switchView('onboard-1');
                 } else {
@@ -1437,8 +1458,75 @@ function openVideoById(materialId) {
 
 
 /* =========================================================================
-   REAL PAYMENT GATEWAY: XENDIT INVOICE (QRIS, E-WALLET, TRANSFER BANK VA)
+   PAYMENT GATEWAY: XENDIT RESMI (SANDBOX / LIVE) + SIMULASI LOKAL INSTAN
+   - Mendukung pembayaran asli via Xendit (auto-polling verifikasi lunas + auto-aktif Premium)
+   - Mendukung Simulasi Bayar Lunas Instan untuk presentasi / demo tanpa redirect
+   - Kwitansi pembayaran lengkap + bisa dicetak / dilihat kembali kapan saja
    ========================================================================= */
+let selectedPaymentMethodLabel = 'QRIS · All E-Wallet & M-Banking';
+let lastSavedReceipt = null;
+
+function formatReceiptDateWIB(isoStr) {
+    try {
+        const d = isoStr ? new Date(isoStr) : new Date();
+        return d.toLocaleString('id-ID', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        }) + ' WIB';
+    } catch (e) {
+        return new Date().toLocaleDateString('id-ID');
+    }
+}
+
+function selectPaymentMethod(label, key) {
+    selectedPaymentMethodLabel = label;
+    const keys = ['qris', 'ewallet', 'va'];
+    const defaultBorders = { qris: '#E9D5FF', ewallet: '#BBF7D0', va: '#BFDBFE' };
+    keys.forEach(k => {
+        const el = document.getElementById('pg-method-' + k);
+        if (!el) return;
+        if (k === key) {
+            el.style.border = '2px solid #6344E8';
+            el.style.boxShadow = '0 4px 12px rgba(99,68,232,0.16)';
+        } else {
+            el.style.border = '1.5px solid ' + defaultBorders[k];
+            el.style.boxShadow = 'none';
+        }
+    });
+}
+
+function handleSidebarPremiumClick() {
+    if (state.student.plan === 'premium') {
+        let saved = lastSavedReceipt;
+        if (!saved) {
+            try {
+                const raw = localStorage.getItem('mv_last_receipt_v1');
+                if (raw) saved = JSON.parse(raw);
+            } catch (e) {}
+        }
+        if (!saved) {
+            saved = {
+                external_id: 'MV-PREM-' + (state.student.username || 'USER').toUpperCase(),
+                student_name: state.student.name || 'Siswa Mathverse',
+                email: (currentAuthUser && currentAuthUser.email) || state.student.parentEmail || '-',
+                method: 'Mathverse Premium Aktif',
+                paid_at: new Date().toISOString(),
+                mode: 'premium'
+            };
+        }
+        const modal = document.getElementById('modal-payment-gateway');
+        if (modal) {
+            modal.style.display = 'flex';
+            renderPaymentSuccessReceipt(saved);
+        }
+        return;
+    }
+    openUpgradeModal();
+}
+
 function openUpgradeModal() {
     const modal = document.getElementById('modal-upgrade');
     if (modal) modal.style.display = 'flex';
@@ -1457,14 +1545,6 @@ function showPaymentError(msg) {
 }
 
 function openPaymentGatewayModal() {
-    if (!currentSession || !currentAuthUser) {
-        sessionStorage.setItem('mv_pending_upgrade', '1');
-        closeModal('modal-upgrade');
-        showToast('🔐 Silakan daftar atau masuk akun terlebih dahulu untuk berlangganan Premium!');
-        switchView('register');
-        return;
-    }
-
     const modal = document.getElementById('modal-payment-gateway');
     if (!modal) return;
 
@@ -1473,29 +1553,104 @@ function openPaymentGatewayModal() {
     document.getElementById('pg-loading-view').style.display = 'none';
     document.getElementById('pg-success-view').style.display = 'none';
     showPaymentError('');
+    selectPaymentMethod('QRIS · All E-Wallet & M-Banking', 'qris');
 
     const buyerName = document.getElementById('pg-buyer-name');
     const buyerEmail = document.getElementById('pg-buyer-email');
     const modeBadge = document.getElementById('pg-mode-badge');
 
     if (buyerName) buyerName.textContent = state.student.name || 'Siswa Mathverse';
-    if (buyerEmail) buyerEmail.textContent = currentAuthUser.email || state.student.parentEmail || '-';
+    if (buyerEmail) buyerEmail.textContent = (currentAuthUser && currentAuthUser.email) || state.student.parentEmail || 'mode-demo@mathverse.id';
     if (modeBadge) {
         if (appConfig.xenditMode === 'production') {
             modeBadge.textContent = 'Xendit Live · Pembayaran Asli';
         } else if (appConfig.xenditMode === 'sandbox') {
-            modeBadge.textContent = 'Xendit Test Mode (Sandbox)';
+            modeBadge.textContent = 'Xendit Sandbox + Simulasi Instan';
         } else {
-            modeBadge.textContent = 'Xendit Official Checkout';
+            modeBadge.textContent = 'Mode Simulasi Lokal & Xendit';
         }
     }
 }
 
+function renderPaymentSuccessReceipt(receipt) {
+    lastSavedReceipt = receipt;
+    try {
+        localStorage.setItem('mv_last_receipt_v1', JSON.stringify(receipt));
+    } catch (e) {}
+
+    document.getElementById('pg-checkout-view').style.display = 'none';
+    document.getElementById('pg-loading-view').style.display = 'none';
+    document.getElementById('pg-success-view').style.display = 'block';
+
+    const badgeEl = document.getElementById('pg-receipt-badge');
+    const trxEl = document.getElementById('pg-receipt-trx');
+    const nameEl = document.getElementById('pg-receipt-name');
+    const emailEl = document.getElementById('pg-receipt-email');
+    const methodEl = document.getElementById('pg-receipt-method');
+    const dateEl = document.getElementById('pg-receipt-date');
+
+    if (badgeEl) {
+        badgeEl.textContent = receipt.mode === 'simulation'
+            ? 'Simulasi Pembayaran Berhasil · LUNAS'
+            : 'Transaksi Xendit Berhasil · LUNAS';
+    }
+    if (trxEl) trxEl.textContent = receipt.external_id || '-';
+    if (nameEl) nameEl.textContent = receipt.student_name || state.student.name || '-';
+    if (emailEl) emailEl.textContent = receipt.email || state.student.parentEmail || '-';
+    if (methodEl) methodEl.textContent = receipt.method || 'QRIS / Xendit';
+    if (dateEl) dateEl.textContent = formatReceiptDateWIB(receipt.paid_at);
+}
+
+function printPaymentReceipt() {
+    const r = lastSavedReceipt || {
+        external_id: document.getElementById('pg-receipt-trx') ? document.getElementById('pg-receipt-trx').textContent : '-',
+        student_name: document.getElementById('pg-receipt-name') ? document.getElementById('pg-receipt-name').textContent : state.student.name,
+        email: document.getElementById('pg-receipt-email') ? document.getElementById('pg-receipt-email').textContent : state.student.parentEmail,
+        method: document.getElementById('pg-receipt-method') ? document.getElementById('pg-receipt-method').textContent : selectedPaymentMethodLabel,
+        paid_at: new Date().toISOString()
+    };
+
+    const win = window.open('', '_blank', 'width=520,height=640');
+    if (!win) {
+        window.print();
+        return;
+    }
+    win.document.write(
+        '<!DOCTYPE html><html><head><title>Kwitansi Pembayaran Mathverse - ' + r.external_id + '</title>'
+        + '<style>body{font-family:Arial,sans-serif;padding:28px;color:#18181B;} .box{max-width:440px;margin:0 auto;border:2px dashed #CBD5E1;border-radius:14px;padding:22px;} h2{color:#6344E8;margin:0 0 6px 0;} .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F1F5F9;font-size:13px;} .lunas{display:inline-block;background:#ECFDF5;color:#059669;padding:4px 12px;border-radius:99px;font-weight:800;font-size:12px;margin:10px 0;}</style>'
+        + '</head><body><div class="box">'
+        + '<h2>Mathverse EdTech</h2><div style="font-size:12px;color:#64748B;">Kwitansi Resmi Langganan Paket Premium</div>'
+        + '<div class="lunas">✓ LUNAS · PREMIUM AKTIF (30 HARI)</div>'
+        + '<div class="row"><span>No. Invoice</span><strong>' + r.external_id + '</strong></div>'
+        + '<div class="row"><span>Nama Siswa</span><strong>' + (r.student_name || '-') + '</strong></div>'
+        + '<div class="row"><span>Email Akun</span><strong>' + (r.email || '-') + '</strong></div>'
+        + '<div class="row"><span>Paket</span><strong>Mathverse Premium (30 Hari)</strong></div>'
+        + '<div class="row"><span>Metode Bayar</span><strong>' + (r.method || 'Xendit') + '</strong></div>'
+        + '<div class="row"><span>Waktu Lunas</span><strong>' + formatReceiptDateWIB(r.paid_at) + '</strong></div>'
+        + '<div class="row" style="border:none;font-size:15px;"><span>Total Bayar</span><strong style="color:#6344E8;">Rp 50.000</strong></div>'
+        + '<p style="font-size:11px;color:#94A3B8;margin-top:16px;text-align:center;">Terima kasih telah belajar bersama Mathverse!</p>'
+        + '</div><' + 'script>window.onload=function(){window.print();};<' + '/script></body></html>'
+    );
+    win.document.close();
+}
+
+// =========================================================================
+// OPSI 1: CHECKOUT RESMI XENDIT (SANDBOX / LIVE)
+// =========================================================================
 async function startXenditCheckout() {
     showPaymentError('');
 
+    if (!currentSession || !currentAuthUser) {
+        sessionStorage.setItem('mv_pending_upgrade', '1');
+        closeModal('modal-payment-gateway');
+        closeModal('modal-upgrade');
+        showToast('🔐 Untuk checkout resmi Xendit, silakan daftar/masuk akun dulu (atau pakai tombol Simulasi Instan).');
+        switchView('register');
+        return;
+    }
+
     if (!supabaseClient) {
-        showPaymentError('⚠️ Supabase belum dikonfigurasi di Vercel Environment Variables.');
+        showPaymentError('⚠️ Supabase belum terhubung. Gunakan tombol <strong>Simulasi Bayar Lunas Instan</strong> di bawah untuk demo lokal.');
         return;
     }
 
@@ -1530,22 +1685,78 @@ async function startXenditCheckout() {
             document.getElementById('pg-loading-view').style.display = 'none';
             document.getElementById('pg-checkout-view').style.display = 'block';
             const errMsg = result && result.error === 'XENDIT_NOT_CONFIGURED'
-                ? '⚠️ <strong>XENDIT_SECRET_KEY</strong> belum ditambahkan di Vercel Environment Variables. Masukkan API Key Xendit di Vercel terlebih dahulu lalu Redeploy.'
+                ? '⚠️ <strong>XENDIT_SECRET_KEY</strong> belum ditambahkan di Vercel. Kamu tetap bisa menggunakan tombol <strong>Simulasi Bayar Lunas Instan</strong> di bawah!'
                 : '❌ ' + (result.message || result.error || 'Gagal membuat tagihan Xendit.');
             showPaymentError(errMsg);
             return;
         }
 
+        // Simpan external_id sebelum redirect agar verifikasi pasca-bayar selalu akurat
+        if (result.external_id) {
+            try { sessionStorage.setItem('mv_last_external_id', result.external_id); } catch (e) {}
+        }
+
         if (titleEl) titleEl.textContent = 'Mengarahkan ke Xendit Checkout...';
         if (descEl) descEl.textContent = 'Silakan selesaikan pembayaran via QRIS, E-Wallet, atau Transfer Bank di halaman Xendit.';
 
-        // Redirect ke halaman pembayaran resmi Xendit
         window.location.href = result.invoice_url;
     } catch (err) {
         document.getElementById('pg-loading-view').style.display = 'none';
         document.getElementById('pg-checkout-view').style.display = 'block';
         showPaymentError('❌ Gagal menghubungi server pembayaran: ' + (err.message || err));
     }
+}
+
+// =========================================================================
+// OPSI 2: SIMULASI BAYAR LUNAS INSTAN (LOKAL / PRESENTASI TANPA REDIRECT)
+// =========================================================================
+async function startSimulatedInstantPayment() {
+    showPaymentError('');
+    document.getElementById('pg-checkout-view').style.display = 'none';
+    document.getElementById('pg-loading-view').style.display = 'block';
+    document.getElementById('pg-success-view').style.display = 'none';
+
+    const titleEl = document.getElementById('pg-loading-title');
+    const descEl = document.getElementById('pg-loading-desc');
+    if (titleEl) titleEl.textContent = 'Memverifikasi Pembayaran (' + selectedPaymentMethodLabel.split('·')[0].trim() + ')...';
+    if (descEl) descEl.textContent = 'Mengonfirmasi status lunas dan mengaktifkan paket Mathverse Premium ⭐ secara otomatis.';
+
+    // Simulasi proses verifikasi gateway 1.2 detik agar realistis saat presentasi
+    await new Promise(resolve => setTimeout(resolve, 1200));
+
+    // 1. Aktifkan status Premium di state aplikasi & localStorage
+    state.student.plan = 'premium';
+    const matchedUser = state.users.find(u => u.username === state.student.username || (state.student.id && u.id === state.student.id));
+    if (matchedUser) matchedUser.plan = 'premium';
+    saveToStorage();
+
+    // 2. Sinkronkan juga ke database Supabase (jika user sedang login akun Supabase)
+    if (currentAuthUser && currentAuthUser.id) {
+        try {
+            await fetch('/api/admin-users', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: currentAuthUser.id, plan: 'premium' })
+            });
+        } catch (e) {
+            console.warn('Simulasi lokal: skip sync Supabase offline', e);
+        }
+    }
+
+    // 3. Perbarui seluruh UI (sidebar, profil, tombol Video & Zoom langsung terbuka!)
+    refreshAllUI();
+
+    // 4. Tampilkan Kwitansi Pembayaran Lunas
+    const simInvoiceId = 'MV-SIM-' + Date.now().toString().slice(-8);
+    renderPaymentSuccessReceipt({
+        external_id: simInvoiceId,
+        student_name: state.student.name || 'Siswa Mathverse',
+        email: (currentAuthUser && currentAuthUser.email) || state.student.parentEmail || 'siswa@mathverse.id',
+        method: selectedPaymentMethodLabel + ' (Simulasi)',
+        paid_at: new Date().toISOString(),
+        mode: 'simulation'
+    });
+    showToast('🎉 Pembayaran berhasil! Akun kamu otomatis menjadi Premium ⭐!');
 }
 
 async function handlePaymentReturnUrl(payStatus, externalId) {
@@ -1555,6 +1766,7 @@ async function handlePaymentReturnUrl(payStatus, externalId) {
     } catch (e) {}
 
     if (payStatus === 'failed') {
+        try { sessionStorage.removeItem('mv_last_external_id'); } catch (e) {}
         switchView('student');
         showToast('⚠️ Pembayaran belum selesai atau dibatalkan. Kamu bisa mencoba lagi kapan saja.');
         return;
@@ -1566,6 +1778,8 @@ async function handlePaymentReturnUrl(payStatus, externalId) {
     }
 }
 
+// Verifikasi pasca-bayar Xendit dengan Auto-Retry Polling (maks 4x tiap 2 detik)
+// agar status PAID/SETTLED yang baru diproses Xendit langsung mengaktifkan Premium otomatis!
 async function verifyXenditPayment(externalId) {
     const modal = document.getElementById('modal-payment-gateway');
     if (modal) modal.style.display = 'flex';
@@ -1575,8 +1789,6 @@ async function verifyXenditPayment(externalId) {
 
     const titleEl = document.getElementById('pg-loading-title');
     const descEl = document.getElementById('pg-loading-desc');
-    if (titleEl) titleEl.textContent = 'Memverifikasi Pembayaran Xendit...';
-    if (descEl) descEl.textContent = 'Mengecek status lunas resmi dari server Xendit & mengaktifkan paket Premium kamu.';
 
     try {
         const { data: sessionData } = await supabaseClient.auth.getSession();
@@ -1587,39 +1799,69 @@ async function verifyXenditPayment(externalId) {
             return;
         }
 
-        const resp = await fetch('/api/check-payment?external_id=' + encodeURIComponent(externalId), {
-            method: 'GET',
-            headers: {
-                'Authorization': 'Bearer ' + session.access_token
+        const maxAttempts = 4;
+        let lastData = null;
+
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+            if (titleEl) {
+                titleEl.textContent = attempt === 1
+                    ? 'Memverifikasi Pembayaran Xendit...'
+                    : 'Menunggu Konfirmasi Lunas Xendit (' + attempt + '/' + maxAttempts + ')...';
             }
-        });
-
-        const data = await resp.json();
-        if (resp.ok && (data.status === 'PAID' || data.status === 'SETTLED')) {
-            await loadUserProfileFromSupabase(session.user);
-            state.student.plan = 'premium';
-            saveToStorage();
-            refreshAllUI();
-
-            document.getElementById('pg-loading-view').style.display = 'none';
-            document.getElementById('pg-success-view').style.display = 'block';
-
-            const receiptTrx = document.getElementById('pg-receipt-trx');
-            const receiptMethod = document.getElementById('pg-receipt-method');
-            const receiptEmail = document.getElementById('pg-receipt-email');
-
-            if (receiptTrx) receiptTrx.textContent = data.external_id || externalId;
-            if (receiptMethod) {
-                const methodLabel = [data.payment_method, data.payment_channel].filter(Boolean).join(' · ') || 'Xendit Payment';
-                receiptMethod.textContent = methodLabel;
+            if (descEl) {
+                descEl.textContent = 'Mengecek status lunas resmi dari server Xendit & mengaktifkan paket Premium kamu secara otomatis.';
             }
-            if (receiptEmail) receiptEmail.textContent = session.user.email || state.student.parentEmail || '-';
-        } else {
-            document.getElementById('pg-loading-view').style.display = 'none';
-            document.getElementById('pg-checkout-view').style.display = 'block';
-            const statusText = (data && data.status) ? data.status : 'PENDING';
-            showPaymentError('ℹ️ Status pembayaran untuk <strong>' + externalId + '</strong> saat ini masih <strong>' + statusText + '</strong>. Jika kamu sudah membayar via Transfer Bank/QRIS, tunggu beberapa detik lalu muat ulang halaman.');
+
+            const resp = await fetch('/api/check-payment?external_id=' + encodeURIComponent(externalId), {
+                method: 'GET',
+                cache: 'no-store',
+                headers: {
+                    'Authorization': 'Bearer ' + session.access_token
+                }
+            });
+
+            const data = await resp.json();
+            lastData = data;
+
+            if (resp.ok && (data.status === 'PAID' || data.status === 'SETTLED')) {
+                try { sessionStorage.removeItem('mv_last_external_id'); } catch (e) {}
+
+                // Pastikan status Premium langsung aktif di state, localStorage, & UI
+                await loadUserProfileFromSupabase(session.user);
+                state.student.plan = 'premium';
+                const matchedUser = state.users.find(u => u.username === state.student.username || (state.student.id && u.id === state.student.id));
+                if (matchedUser) matchedUser.plan = 'premium';
+                saveToStorage();
+                refreshAllUI();
+
+                const methodLabel = [data.payment_method, data.payment_channel].filter(Boolean).join(' · ') || 'Xendit Official Payment';
+                renderPaymentSuccessReceipt({
+                    external_id: data.external_id || externalId,
+                    student_name: state.student.name || 'Siswa Mathverse',
+                    email: session.user.email || state.student.parentEmail || '-',
+                    method: methodLabel,
+                    paid_at: data.paid_at || new Date().toISOString(),
+                    mode: 'xendit'
+                });
+                showToast('🎉 Pembayaran Xendit LUNAS! Akun kamu otomatis aktif menjadi Premium ⭐!');
+                return;
+            }
+
+            // Jika Xendit masih memproses status PENDING, tunggu 2 detik lalu cek ulang otomatis
+            if (attempt < maxAttempts) {
+                await new Promise(resolve => setTimeout(resolve, 2000));
+            }
         }
+
+        // Jika setelah 4x pengecekan masih PENDING, tampilkan tombol Cek Ulang 1-klik
+        document.getElementById('pg-loading-view').style.display = 'none';
+        document.getElementById('pg-checkout-view').style.display = 'block';
+        const statusText = (lastData && lastData.status) ? lastData.status : 'PENDING';
+        showPaymentError(
+            'ℹ️ Status pembayaran <strong>' + externalId + '</strong> saat ini masih <strong>' + statusText + '</strong>. '
+            + 'Jika kamu sudah menyelesaikan pembayaran, klik tombol di bawah untuk cek ulang status:<br>'
+            + '<button type="button" onclick="verifyXenditPayment(\\'' + externalId + '\\')" class="btn btn-primary" style="margin-top:8px; padding:7px 14px; font-size:12px;">🔄 Cek Status Pembayaran Lagi</button>'
+        );
     } catch (err) {
         document.getElementById('pg-loading-view').style.display = 'none';
         document.getElementById('pg-checkout-view').style.display = 'block';
@@ -1630,7 +1872,7 @@ async function verifyXenditPayment(externalId) {
 function finishPaymentAndEnjoy() {
     closeModal('modal-payment-gateway');
     refreshAllUI();
-    showToast('🎉 Selamat! Paket Premium Aktif! Akses Zoom dan Video Terbuka!');
+    showToast('🎉 Selamat! Paket Premium Aktif! Akses Zoom dan Video YouTube sudah terbuka!');
     if (state.currentView !== 'student') {
         switchView('student');
     }

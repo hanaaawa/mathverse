@@ -69,7 +69,7 @@ module.exports = `
 
                 <!-- Tombol Aksi Bawah Sidebar: Upgrade Premium (Xendit) & Keluar -->
                 <div style="display:flex; flex-direction:column; gap: 8px; border-top: 1px solid var(--border-light); padding-top: 16px;">
-                    <button type="button" onclick="openUpgradeModal()" class="btn btn-yellow lms-sidebar-btn" style="width:100%; padding: 10px 14px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">
+                    <button type="button" id="btn-sidebar-upgrade" onclick="handleSidebarPremiumClick()" class="btn btn-yellow lms-sidebar-btn" style="width:100%; padding: 10px 14px; font-size: 12.5px; font-weight: 800; border-radius: 12px;">
                         ⭐ Langganan Premium
                     </button>
                     <button type="button" onclick="handleLogout()" class="btn btn-outline lms-sidebar-btn" style="width:100%; padding: 9px 14px; font-size: 12.5px; font-weight: 700; border-radius: 12px; color: #DC2626; border-color: #FECACA;">
