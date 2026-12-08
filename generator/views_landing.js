@@ -52,7 +52,7 @@ module.exports = `
                 </h1>
 
                 <p style="font-size: 17.5px; color: var(--text-muted); line-height: 1.6; max-width: 660px; margin: 0 auto 36px;">
-                    Petualangan matematika interaktif bergaya Duolingo. Taklukkan level bertingkat, kumpulkan XP &amp; koin, dan ikuti sesi Live Class Zoom mingguan bersama pengajar asyik!
+                    Ubah matematika jadi petualangan seru penuh tantangan! Taklukkan misi berlevel, kumpulkan XP &amp; koin, dan ikuti sesi Live Class Zoom mingguan bersama pengajar favoritmu!
                 </p>
 
                 <div style="display:flex; justify-content:center; gap: 16px; flex-wrap:wrap; margin-bottom: 60px;">
